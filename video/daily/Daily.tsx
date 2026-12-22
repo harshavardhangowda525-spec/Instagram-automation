@@ -26,11 +26,19 @@ const Scene: React.FC<{s: SceneSpec; t: Timed}> = ({s, t}) => {
       const messages = s.messages.map((text, i) => ({text, time: `${9 + Math.floor(i / 12)}:${String((i * 5 + 1) % 60).padStart(2, '0')} PM`, x: (i % 2 ? 1 : -1) * (0.4 + r() * 1.1), tone: tones[i % 4], at: messageAt(i, n, len) + PILE_LEAD}));
       return <><Stage3D shot={L.messageWall} props={{messages, seconds: len, lead: PILE_LEAD}} /><Headline text={s.headline} len={len} note="Example messages" /></>;
     }
-    case 'thrown': return <><Stage3D shot={L.thrownMessage} props={{text: s.text, time: s.time, at: 0}} /><Headline text={s.headline} len={len} note="Example message" /></>;
-    case 'chat': return <><Stage3D shot={L.phoneChat} props={{customer: s.customer, reply: s.reply, yes: s.confirm, booked: s.booked, shop: `Orbit, for ${s.shop} (example)`, at: t.chat!}} /><Headline text={s.headline} len={len} /></>;
+    case 'thrown': return <><Stage3D shot={L.thrownMessage} props={{text: s.text, time: s.time, at: 0, seconds: len, beat: t.says[1].start}} /><Headline text={s.headline} len={len} note="Example message" /></>;
+    case 'chat': return <><Stage3D shot={L.phoneChat} props={{customer: s.customer, reply: s.reply, yes: s.confirm, booked: s.booked, shop: `Orbit, for ${s.shop} (example)`, at: t.chat!, talk: t.says}} /><Headline text={s.headline} len={len} /></>;
     case 'street': return <><Stage3D shot={L.streetIgnite} props={{hero: {name: s.name, kind: s.kind, icon: isDental(s.kind) ? 'tooth' : undefined}, at: s.lightsOn ? 0.7 : 99}} /><Headline text={s.headline} len={len} note="Example business" /></>;
     case 'site': return <><Stage3D shot={L.phoneSite} props={{query: s.search, results: s.others.slice(0, 3), missing: 'No website to visit.', dental: isDental(s.kind), toast: 'Website is live', site: {name: s.name, kind: s.kind, headline: s.siteHeadline, open: s.open}, at: t.site!}} /><Headline text={s.headline} len={len} note="Example businesses" out={t.site!.build - 0.15} /><Headline text={s.after} len={len} at={t.site!.build + 0.25} scrim={false} /></>;
   }
+};
+/** The narrator's words, a few at a time, each lit as it is spoken. */
+const Captions: React.FC<{t: Timed; top?: number; accent: string}> = ({t, top = 1420, accent}) => {
+  const now = useCurrentFrame() / useVideoConfig().fps, l = t.says.find((s) => s.who === 'narrator' && now >= s.start - 0.05 && now < s.start + s.seconds + 0.25); if (!l) return null;
+  const words = l.text.split(' '), total = words.reduce((a, w) => a + w.length + 1, 0); let c = 0; const timed = words.map((w) => { const at = l.start + (c / total) * l.seconds; c += w.length + 1; return {w, at}; });
+  const groups: (typeof timed)[] = [[]]; for (const x of timed) { const g = groups[groups.length - 1]; if (g.length && (g.map((y) => y.w).join(' ').length + x.w.length > 20 || /[.,?:]$/.test(g[g.length - 1].w))) groups.push([x]); else g.push(x); }
+  const g = groups.filter((x) => x[0].at <= now + 0.05).pop() ?? groups[0], p = ease.out(seg(now, g[0].at - 0.05, g[0].at + 0.14));
+  return <div style={{position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center'}}><div style={{transform: `scale(${0.86 + 0.14 * p})`, opacity: p, background: 'rgba(6,5,18,.86)', borderRadius: 30, padding: '16px 34px', fontFamily: 'Jakarta', fontWeight: 800, fontSize: 62, whiteSpace: 'nowrap'}}>{g.map((x, i) => <span key={i} style={{color: now >= x.at ? accent : '#8f8ba8', marginRight: i < g.length - 1 ? 16 : 0}}>{x.w}</span>)}</div></div>;
 };
 const isDental = (kind: string) => /dent/i.test(kind);
 const End: React.FC<{project: Reel['project']}> = ({project}) => project === 'orbit' ? (
@@ -58,6 +66,7 @@ export const Daily: React.FC<DailyProps> = ({reel, audio}) => (
     {timeline(reel).map((t, i) => (
       <Sequence key={i} from={Math.round(t.at * FPS)} durationInFrames={Math.round((t.at + t.len) * FPS) - Math.round(t.at * FPS)}>
         <Whip len={t.len} first={i === 0} last={t.type === 'end'}>{t.type === 'end' ? <End project={reel.project} /> : <Scene s={reel.scenes[i]} t={t} />}</Whip>
+        {t.type === 'end' ? null : <Captions t={t} top={['messages', 'chat', 'site'].includes(t.type) ? 462 : 1410} accent={reel.project === 'orbit' ? orbit.mint : '#ffd84d'} />}
       </Sequence>
     ))}
     {audio ? <Html5Audio src={staticFile(audio)} /> : null}

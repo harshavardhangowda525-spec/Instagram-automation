@@ -4,7 +4,7 @@ import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync} f
 import {join, resolve} from 'node:path';
 import {dailySound} from '../scripts/audio.ts';
 import {voiceReel} from '../scripts/voice.ts';
-import {type Reel, totalSeconds} from '../video/daily/spec.ts';
+import {type Reel, timeline, totalSeconds} from '../video/daily/spec.ts';
 
 const cli = resolve('node_modules/@remotion/cli/remotion-cli.js');
 const remotion = (args: string[], timeout: number) => new Promise<void>((ok, no) => {
@@ -14,13 +14,15 @@ const remotion = (args: string[], timeout: number) => new Promise<void>((ok, no)
   p.on('close', (code) => { clearTimeout(timer); if (code === 0) ok(); else no(new Error(`Video step "${args[0]}" failed: ${log.slice(-700)}`)); });
 });
 /** Two small stills a second. The reviewer scores these, so a weak script never costs a full render. */
-export const renderFrames = async (id: number, script: Reel): Promise<string> => {
+export const renderFrames = async (id: number, script: Reel): Promise<{dir: string; spoken: string}> => {
   const {reel} = await voiceReel(script), dir = resolve('data/posts', String(id)), frames = join(dir, 'frames'), props = join(dir, 'props.json'), n = Math.round(totalSeconds(reel) * 30);
   rmSync(frames, {recursive: true, force: true}); mkdirSync(frames, {recursive: true}); writeFileSync(props, JSON.stringify({reel, samples: 4, scale3d: 0.45}));
   await remotion(['render', 'video/index.ts', 'daily', frames, `--props=${props}`, `--frames=${Array.from({length: Math.ceil(n / 15)}, (_, i) => i * 15).join(',')}`, '--image-format=jpeg', '--scale=0.5', '--log=error'], 3_600_000);
   const made = readdirSync(frames).filter((f) => f.endsWith('.jpeg')); if (!made.length) throw new Error('The review frames were not created');
   for (const f of made) renameSync(join(frames, f), join(frames, f.replace(/\.jpeg$/, '.jpg')));
-  return frames;
+  // The reviewer cannot hear, so it is told what is spoken over which stills.
+  const still = (s: number) => String(Math.max(0, Math.round(s * 2) * 15)).padStart(3, '0');
+  return {dir: frames, spoken: timeline(reel).flatMap((t) => t.says.map((l) => `stills ${still(t.at + l.start)} to ${still(t.at + l.start + l.seconds)}, ${l.who}: "${l.text}"`)).join('\n')};
 };
 /** The full video with sound. Returns its path. */
 export const renderReel = async (id: number, script: Reel, samples: number, scale3d = 0.75): Promise<string> => {

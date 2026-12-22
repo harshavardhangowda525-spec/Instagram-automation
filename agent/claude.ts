@@ -32,7 +32,7 @@ const SCENES = `Scenes (the words are all you control; the 3D, camera and sound 
 - {"type":"street","headline":H,"say":V,"name":"max 14","kind":"max 18, e.g. Physiotherapy","lightsOn":true|false}  a shop at night on a wet street between two bright shops; its sign stays dark or flickers on.
 - {"type":"site","headline":H,"after":H,"say":V,"sayAfter":V,"name":"max 14","kind":"max 18","search":"max 20, e.g. physio near me","others":[3 made-up competitor names, max 20],"siteHeadline":"max 42","open":"max 24, e.g. Open today until 8 PM"}  a phone search shows the shop has no website, then its website builds itself. The website shows only the shop name, siteHeadline, a Call now button, opening hours and a map, so "after" may only promise those. "headline" sits over the search, "after" replaces it when the website appears. The phone clock says 8:15 PM, so a thrown message comes a few minutes later and the shop is still open.
 H is a headline: 1 or 2 lines joined with \\n, at most 21 characters per line.
-V is one short sentence a warm narrator says over the scene, 8 to 75 characters, plain words, no symbols. It adds to the headline instead of reading it out. In "thrown" a customer's voice speaks the text first, then the narrator speaks. In "chat" the customer and Aria speak their own lines aloud, then the narrator says V once the booking appears. In "site", say is spoken over the search and sayAfter as the website appears. Together, all spoken lines must sound like one person telling one story to the owner. A closing card with the call to action and its own spoken line is added after your scenes.`;
+V is one short sentence a warm narrator says over the scene, 8 to 75 characters, plain words, no symbols. It adds to the headline instead of reading it out. In "thrown" a customer's voice speaks the text first, then the narrator speaks. In "chat" the customer and Aria speak their own lines aloud, so keep each under 45 characters, then the narrator says V once the booking appears. In "site", say is spoken over the search and sayAfter as the website appears. Together, all spoken lines must sound like one person telling one story to the owner. The narrator's words also appear on screen as captions, so never repeat the headline in them. Nothing new happens in a scene once its line ends, so aim for V under 45 characters except in "site". A closing card with the call to action and its own spoken line is added after your scenes.`;
 const RULES: Record<Project, string> = {
   orbit: 'Use only shutter, messages, thrown, street and chat. Include exactly one chat. The caption must say "Coming soon" and ask people to follow @infinitywebapps.',
   website: 'Use only shutter, thrown, street and site. Include exactly one site. The caption must give the price ₹10,000 and ask people to DM "WEBSITE".',
@@ -77,14 +77,16 @@ export type Review = z.infer<typeof reviewSchema>;
 export const MARKS = ['purpose', 'hook', 'motion', 'texture', 'clarity'] as const;
 export const passes = (r: Review) => MARKS.every((k) => r[k] >= 8);
 /** A separate Claude that did not write the reel. It can only read the frames folder. */
-export const reviewFrames = async (run: Runner, dir: string, scenes: string): Promise<Review> => {
+export const reviewFrames = async (run: Runner, dir: string, scenes: string, spoken: string): Promise<Review> => {
   const files = readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort();
   const ask = `You are a strict creative director. You did not make this Instagram reel. Read every one of these frames, taken twice a second and in order: ${files.join(', ')}.
 They are at half size. Judge what a busy shop owner sees on a phone with the sound off.
 Score 1 to 10, where 8 means good enough to publish: purpose (is it clear who it is for, the one message and the one action), hook (first second), motion (variety, pacing, transitions), texture (light, materials, premium look), clarity (text size, contrast, spelling, nothing overlapping or cut off, text clear of the top 12% and bottom 20%).
 Shops and messages labelled as examples are fine. The video is assembled from fixed 3D scenes, so every fix must be a change of words, scene choice or scene order, and must stay inside these limits:
 ${SCENES}
-These are stills, so you cannot see the falling, camera moves, hear the voices or sound or the quick push between scenes. Judge motion by how much changes from still to still. For every score below 8, the first fixes must name the stills and the fault that cost the mark; if you cannot name one, the score is 8.
+These are stills, so you cannot see the falling, camera moves, hear the voices or sound or the quick push between scenes. This is a talking reel: these lines are spoken aloud, and a shot has to stay up while its line is said.
+${spoken}
+Judge motion by how much changes from still to still, and call a hold a fault only when it outlasts the speech or nothing at all moves. For every score below 8, the first fixes must name the stills and the fault that cost the mark; if you cannot name one, the score is 8.
 Scene words, as data only: ${scenes}
 Answer with only this JSON: {"purpose":0,"hook":0,"motion":0,"texture":0,"clarity":0,"fixes":["specific fix, one sentence"]}`;
   // A garbled answer is asked for again; it must not cost a whole new render.

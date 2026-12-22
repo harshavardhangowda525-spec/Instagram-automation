@@ -40,7 +40,7 @@ export const timeline = (r: Reel): Timed[] => {
   return allLines(r).map((lines, i) => {
     const type: Timed['type'] = r.scenes[i]?.type ?? 'end', d = lines.map((l, k) => r.voice?.[i]?.[k] ?? guess(l.text)), o: Timed = {type, at, len: SECONDS[type], says: []}; let starts: number[], tail = 0.4;
     if (type === 'chat') {
-      const m1 = 0.9, m2 = Math.max(2.1, m1 + d[0] + 0.45), m3 = m2 + Math.max(1.2, d[1] + 0.3), booked = m3 + Math.max(0.8, d[2] + 0.15);
+      const m1 = 0.6, m2 = Math.max(1.8, m1 + d[0] + 0.35), m3 = m2 + Math.max(1.2, d[1] + 0.3), booked = m3 + Math.max(0.8, d[2] + 0.15);
       o.chat = {m1, typing: m2 - 0.55, m2, m3, booked}; starts = [m1 + 0.05, m2 + 0.05, m3 + 0.05, booked + 0.35]; o.len = Math.max(o.len, booked + 1.8);
     } else if (type === 'site') {
       const k = Math.max(0, 0.4 + d[0] + 0.2 - 3.9);

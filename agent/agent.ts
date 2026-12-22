@@ -8,7 +8,7 @@ import type {Db, Post} from './db.ts';
 import type {Instagram} from './instagram.ts';
 import type {Button, Incoming, Telegram} from './telegram.ts';
 
-type Deps = {cfg: Config; db: Db; tg: Pick<Telegram, 'say' | 'video' | 'answer' | 'clearButtons'>; ig: Instagram | null; claude: Runner; render: (id: number, r: Reel, samples: number) => Promise<string>; frames: (id: number, r: Reel) => Promise<string>; work: string; now?: () => Date; wait?: (ms: number) => Promise<void>};
+type Deps = {cfg: Config; db: Db; tg: Pick<Telegram, 'say' | 'video' | 'answer' | 'clearButtons'>; ig: Instagram | null; claude: Runner; render: (id: number, r: Reel, samples: number) => Promise<string>; frames: (id: number, r: Reel) => Promise<{dir: string; spoken: string}>; work: string; now?: () => Date; wait?: (ms: number) => Promise<void>};
 const pad = (n: number) => String(n).padStart(2, '0');
 export const dayOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const timeOf = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -50,7 +50,7 @@ export class Agent {
       db.set(p.id, {status: 'making', tries: p.tries + 1}); let note = p.note, best: {draft: Draft; scores: string} | null = null, why = '';
       for (let round = 0; round <= cfg.maxRemakes; round++) {
         const draft = await writeDraft(this.d.claude, p.project, this.past(p.id), note, this.d.work); db.set(p.id, {idea: draft.idea, draft: JSON.stringify(draft)});
-        const s = await reviewFrames(this.d.claude, await this.d.frames(p.id, {project: p.project, scenes: draft.scenes}), JSON.stringify(draft.scenes));
+        const f = await this.d.frames(p.id, {project: p.project, scenes: draft.scenes}), s = await reviewFrames(this.d.claude, f.dir, JSON.stringify(draft.scenes), f.spoken);
         const scores = MARKS.map((k) => `${k} ${s[k]}`).join(', ');
         if (passes(s)) { best = {draft, scores}; break; }
         why = `${scores}. ${s.fixes.join(' ')}`; note = `${p.note ? `${p.note}\n` : ''}Your last version, as JSON: ${JSON.stringify(draft)}\nThe reviewer scored it ${scores}. Fix: ${s.fixes.join(' ')}`;

@@ -2,7 +2,7 @@
 import {clamp, ease, seg, spring} from '../../system/time';
 import {rr, SCREEN, wrap} from '../phone';
 
-export type ChatScript = {customer: string; reply: string; yes: string; booked: string[]; shop: string; at: {m1: number; typing: number; m2: number; m3: number; booked: number}};
+export type ChatScript = {customer: string; reply: string; yes: string; booked: string[]; shop: string; at: {m1: number; typing: number; m2: number; m3: number; booked: number}; /** When the customer, Aria and the customer again say their lines aloud. */ talk?: {start: number; seconds: number}[]};
 export const drawChat = (s: ChatScript) => (c: CanvasRenderingContext2D, t: number) => {
   const {w, h} = SCREEN;
   const bg = c.createLinearGradient(0, 0, w * 0.4, h); bg.addColorStop(0, '#211c5c'); bg.addColorStop(0.35, '#14123a'); bg.addColorStop(1, '#0b0a1f'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
@@ -14,21 +14,24 @@ export const drawChat = (s: ChatScript) => (c: CanvasRenderingContext2D, t: numb
   c.fillStyle = '#f1efff'; c.font = '800 44px Jakarta'; c.fillText('Aria', 168, 156); c.fillStyle = '#b3aed6'; c.font = '600 32px Jakarta'; c.fillText(s.shop, 168, 204);
   c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(0, 262, w, 2);
   let y = 312;
-  const bubble = (text: string, at: number, side: 'l' | 'r', label: string) => {
+  const bubble = (text: string, at: number, side: 'l' | 'r', label: string, talk?: {start: number; seconds: number}) => {
     const p = spring(t - at, 1.9, 0.62); if (t < at) return;
-    c.font = '600 47px Jakarta'; const lines = wrap(c, text, 540), tw = Math.max(...lines.map((l) => c.measureText(l).width), 210);
+    c.font = '600 47px Jakarta'; const lines = wrap(c, text, 540), tw = Math.max(...lines.map((l) => c.measureText(l).width), talk ? 320 : 210);
     const bw = tw + 76, bh = lines.length * 62 + 92, x = side === 'l' ? 40 : w - 40 - bw, ax = side === 'l' ? x : x + bw;
     c.save(); c.translate(ax, y + bh); c.scale(0.55 + 0.45 * p, 0.55 + 0.45 * p); c.translate(-ax, -(y + bh)); c.globalAlpha = clamp(seg(t, at, at + 0.1));
     if (side === 'r') { c.fillStyle = '#5ee0b5'; } else { c.fillStyle = '#312d63'; }
     rr(c, x, y, bw, bh, side === 'l' ? [36, 36, 36, 10] : [36, 36, 10, 36]); c.fill();
     if (side === 'l') { c.strokeStyle = 'rgba(200,190,255,.28)'; c.lineWidth = 2; c.stroke(); }
     c.fillStyle = side === 'r' ? '#1d5a48' : '#b3aed6'; c.font = '700 28px Jakarta'; c.fillText(label, x + 38, y + 40);
-    c.fillStyle = side === 'r' ? '#0c2a22' : '#f4f2ff'; c.font = '600 47px Jakarta'; lines.forEach((l, i) => c.fillText(l, x + 38, y + 96 + i * 62)); c.restore();
+    c.fillStyle = side === 'r' ? '#0c2a22' : '#f4f2ff'; c.font = '600 47px Jakarta'; const said = talk ? seg(t, talk.start, talk.start + talk.seconds) * text.length : Infinity; let n = 0;
+    lines.forEach((l, i) => { let wx = x + 38; for (const w of l.split(' ')) { c.save(); c.globalAlpha *= n <= said ? 1 : 0.38; c.fillText(w, wx, y + 96 + i * 62); c.restore(); wx += c.measureText(`${w} `).width; n += w.length + 1; } });
+    if (talk && t > talk.start && t < talk.start + talk.seconds) for (let k = 0; k < 5; k++) { const v = 10 + 22 * Math.abs(Math.sin(t * 11 + k * 1.7)); rr(c, x + bw - 92 + k * 13, y + 40 - v / 2, 7, v, 3); c.fill(); }
+    c.restore();
     y += (bh + 28) * ease.out(seg(t, at, at + 0.25));
   };
-  bubble(s.customer, s.at.m1, 'l', 'Customer · 9:04 PM');
+  bubble(s.customer, s.at.m1, 'l', 'Customer · 9:04 PM', s.talk?.[0]);
   if (t > s.at.typing && t < s.at.m2) { const p = spring(t - s.at.typing, 2.4, 0.6); c.fillStyle = '#5ee0b5'; c.save(); c.translate(w - 40, y); c.scale(p, p); rr(c, -170, 0, 170, 92, [36, 36, 10, 36]); c.fill(); c.fillStyle = '#10332a'; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(-122 + i * 37, 46 - Math.max(0, Math.sin((t * 2.2 - i * 0.16) * 6.28)) * 13, 9, 0, 7); c.fill(); } c.restore(); }
-  bubble(s.reply, s.at.m2, 'r', 'Aria · 9:04 PM'); bubble(s.yes, s.at.m3, 'l', 'Customer · 9:05 PM');
+  bubble(s.reply, s.at.m2, 'r', 'Aria · 9:04 PM', s.talk?.[1]); bubble(s.yes, s.at.m3, 'l', 'Customer · 9:05 PM', s.talk?.[2]);
   if (t > s.at.booked) {
     const p = spring(t - s.at.booked, 1.7, 0.6), bh = 300; c.save(); c.translate(w / 2, y + 16 + bh / 2); c.scale(0.7 + 0.3 * p, 0.7 + 0.3 * p); c.translate(-w / 2, -bh / 2); c.globalAlpha = seg(t, s.at.booked, s.at.booked + 0.12);
     const g = c.createLinearGradient(40, 0, w, bh); g.addColorStop(0, '#fbfaff'); g.addColorStop(1, '#e4deff'); c.fillStyle = g; rr(c, 40, 0, w - 80, bh, 44); c.fill();
