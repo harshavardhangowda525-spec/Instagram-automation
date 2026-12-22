@@ -14,17 +14,22 @@ When it finishes, the agent runs in its own window and your page opens: http://l
 
 ## 2. Use it
 
-Press **Make a website reel** or **Make an Orbit reel** on the page to get one now. After that it makes reels by itself every day at **17:00**. You can change the time on the page.
+Press **Make a website reel** or **Make an Orbit reel** on the page to get one now. After that it makes reels by itself every day at **17:00**. You can change the time under **The week**.
 
 When a reel is ready, Windows shows a notification, and a window opens that plays the reel and asks if it should be posted.
 
-| On the page | What happens |
+The page shows what the agent is doing right now, with the Jarvis cursor working on that step. When a reel is ready, it plays and asks for your answer.
+
+| Button | What happens |
 |---|---|
-| **Approve** | You get **Save video** and **Copy caption**. Post it on Instagram, then press **I have posted it** |
-| **Remake** | A different version, up to 2 times |
-| **Remake with this change** | Remakes it with the change you typed |
-| **Drop** | Deletes it from the plan |
+| **Approve and post** | Posts it on Instagram, once Instagram is connected (part 3) |
+| **Approve** | Before Instagram is connected. You get **Save video** and **Copy caption**, post it yourself, then press **I have posted it** |
+| **Edit caption** | Changes the text that goes with the reel |
+| **Remake** or **Ask for a change** | A new version, up to 2 times |
+| **Drop** | It is not posted |
 | **Pause** | Stops making and posting until you press **Resume** |
+
+The bar at the bottom opens your reels, results, the week, the Orbit launch, what it learned, and health. A number the agent doesn't have says so.
 
 The page only opens on this PC. The PC must be on and awake. If it was off at that time, the agent makes that day's reels when it starts. To start it by hand, open the `Instagram-automation` folder in your user folder and double-click **start-agent.cmd**.
 

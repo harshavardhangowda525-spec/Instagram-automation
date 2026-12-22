@@ -4,7 +4,7 @@ import {createReadStream, existsSync, readdirSync, readFileSync, statSync} from 
 import {createServer, type ServerResponse} from 'node:http';
 import {join, resolve} from 'node:path';
 import {allLines, type Reel} from '../video/daily/spec.ts';
-import type {Agent} from './agent.ts';
+import {type Agent, dayOf} from './agent.ts';
 import type {Config} from './config.ts';
 import type {Db, Post} from './db.ts';
 import type {Button, Telegram} from './telegram.ts';
@@ -23,27 +23,31 @@ export class Desk implements Out {
   clearButtons = async (message: number) => (message > 0 ? this.tg?.clearButtons(message) : undefined);
 }
 const parse = (s: string | null) => { try { return s ? (JSON.parse(s) as {scenes: Reel['scenes']; brief: Record<string, string>}) : null; } catch { return null; } };
-export const viewOf = (p: Post, cfg: Config, direct: boolean) => {
+export const viewOf = (p: Post, cfg: Config, direct: boolean, results: Record<string, number | null> | null = null) => {
   const d = parse(p.draft), b = (text: string, a: string) => ({text, data: `${a}:${p.id}:${p.remakes}`});
   const buttons = p.status === 'waiting' ? [...(direct ? [b('Approve and post', 'now'), b(`Post at ${cfg.postAt}`, 'slot')] : [b('Approve', 'now')]), b('Remake', 'remake'), b('Drop', 'drop')] : p.status === 'approved' ? [b('Stop this post', 'drop')] : p.status === 'handed' ? [b('I have posted it', 'posted')] : [];
   return {id: p.id, project: p.project, status: p.status, day: p.day, idea: p.idea, caption: p.caption, scores: p.scores, version: p.remakes, postAt: p.post_at, link: p.permalink, error: ['rejected', 'failed', 'check', 'waiting'].includes(p.status) ? p.error : null,
-    hasVideo: !!p.video && p.status !== 'queued' && p.status !== 'making', canChange: p.status === 'waiting', brief: d?.brief ?? null, voice: d && p.status !== 'queued' && p.status !== 'making' ? allLines({project: p.project, scenes: d.scenes}).flat() : [], buttons};
+    hasVideo: !!p.video && p.status !== 'queued' && p.status !== 'making', canChange: p.status === 'waiting', results, brief: d?.brief ?? null, voice: d && p.status !== 'queued' && p.status !== 'making' ? allLines({project: p.project, scenes: d.scenes}).flat() : [], buttons};
 };
-const send = (res: ServerResponse, code: number, type: string, body: string | Buffer) => { res.writeHead(code, {'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer'}); res.end(body); };
+/** The only files the page may load. */
+const UI: Record<string, [string, string]> = {'/app.js': ['agent/ui/app.js', 'text/javascript; charset=utf-8'], '/style.css': ['agent/ui/style.css', 'text/css; charset=utf-8'], '/font.woff2': ['designs/fonts/hanken.woff2', 'font/woff2']};
+const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const send = (res: ServerResponse, code: number, type: string, body: string | Buffer) => { res.writeHead(code, {'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'content-security-policy': CSP}); res.end(body); };
 
 export const startPage = (o: {agent: Agent; desk: Desk; db: Db; cfg: Config; port: number}) => {
   const {agent, desk, db, cfg} = o, key = randomBytes(24).toString('hex'), direct = cfg.publishing && !!agent.d.ig;
+  const stills = (id: number | string) => { const dir = resolve('data/posts', String(id), 'frames'); return existsSync(dir) ? readdirSync(dir).filter((x) => /\.jpe?g$/.test(x)).sort().map((x) => join(dir, x)) : []; };
   const server = createServer(async (req, res) => {
     try {
       // Only this computer, only this page. Another website open in the browser must not be able to approve a post.
       const port = (server.address() as {port: number}).port, hosts = [`localhost:${port}`, `127.0.0.1:${port}`], origin = req.headers.origin;
       if (!hosts.includes(req.headers.host ?? '') || (origin && !hosts.some((h) => origin === `http://${h}`))) return send(res, 403, 'text/plain', 'Not allowed');
       const url = new URL(req.url ?? '/', 'http://x'), path = url.pathname;
-      if (req.method === 'GET' && (path === '/' || /^\/watch(\/\d+)?$/.test(path))) return send(res, 200, 'text/html; charset=utf-8', readFileSync(resolve(path === '/' ? 'agent/page.html' : 'agent/watch.html'), 'utf8').replace('__KEY__', key));
-      if (req.method === 'GET' && path === '/font.woff2') return send(res, 200, 'font/woff2', readFileSync(resolve('node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')));
-      if (req.method === 'GET' && path === '/state') { if (url.searchParams.has('watch')) desk.watched = Date.now(); return send(res, 200, 'application/json', JSON.stringify({paused: agent.paused(), makeAt: agent.makeAt(), live: agent.live, direct, daily: cfg.daily, auto: direct && Object.values(cfg.autoPublish).some(Boolean), log: desk.log, posts: db.latest(30).map((p) => viewOf(p, cfg, direct))})); }
+      if (req.method === 'GET' && (path === '/' || /^\/watch(\/\d+)?$/.test(path))) return send(res, 200, 'text/html; charset=utf-8', readFileSync(resolve('agent/ui/index.html'), 'utf8').replace('__KEY__', key));
+      if (req.method === 'GET' && UI[path]) return send(res, 200, UI[path][1], readFileSync(resolve(UI[path][0])));
+      if (req.method === 'GET' && path === '/state') { if (url.searchParams.has('watch')) desk.watched = Date.now(); const now = agent.now(), L = agent.live, dr = L && L.stage !== 'write' ? parse(db.get(L.id)?.draft ?? null) : null; return send(res, 200, 'application/json', JSON.stringify({now: now.getTime(), startedToday: db.kv('planned') === dayOf(now), today: db.onDay(dayOf(now)).length, max: cfg.maxPerDay, postAt: cfg.postAt, marks: agent.marks, stills: L ? stills(L.id).length : 0, lines: dr ? allLines({project: L!.project, scenes: dr.scenes}).flat().map((l) => ({who: l.who, text: l.text})) : [], paused: agent.paused(), makeAt: agent.makeAt(), live: agent.live, direct, daily: cfg.daily, auto: direct && Object.values(cfg.autoPublish).some(Boolean), log: desk.log, posts: db.latest(30).map((p) => viewOf(p, cfg, direct, p.media_id ? db.metrics(p.id) : null))})); }
       const st = /^\/still\/(\d+)\/(\d+)$/.exec(path);
-      if (req.method === 'GET' && st) { const dir = resolve('data/posts', st[1], 'frames'), f = existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.jpg')).sort()[Number(st[2])] : undefined; return f ? send(res, 200, 'image/jpeg', readFileSync(join(dir, f))) : send(res, 404, 'text/plain', 'No picture'); }
+      if (req.method === 'GET' && st) { const f = stills(st[1])[Number(st[2])]; return f ? send(res, 200, 'image/jpeg', readFileSync(f)) : send(res, 404, 'text/plain', 'No picture'); }
       const v = /^\/video\/(\d+)$/.exec(path);
       if (req.method === 'GET' && v) {
         const file = db.get(Number(v[1]))?.video; if (!file) return send(res, 404, 'text/plain', 'No video'); const size = statSync(file).size, r = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? ''), a = r ? Number(r[1]) : 0, z = r?.[2] ? Math.min(Number(r[2]), size - 1) : size - 1;
@@ -52,10 +56,11 @@ export const startPage = (o: {agent: Agent; desk: Desk; db: Db; cfg: Config; por
       }
       if (req.method === 'POST' && path === '/act') {
         if (req.headers['x-key'] !== key) return send(res, 403, 'text/plain', 'Reload the page');
-        let body = ''; for await (const c of req) { body += c; if (body.length > 5000) return send(res, 413, 'text/plain', 'Too long'); }
-        const j = JSON.parse(body) as {button?: string; text?: string; time?: string; change?: {id: number; text: string}}, before = desk.log[0]; desk.toast = '';
+        let body = ''; for await (const c of req) { body += c; if (body.length > 12_000) return send(res, 413, 'text/plain', 'Too long'); }
+        const j = JSON.parse(body) as {button?: string; text?: string; time?: string; change?: {id: number; text: string}; caption?: {id: number; version: number; text: string}}, before = desk.log[0]; desk.toast = '';
         if (typeof j.button === 'string') await agent.handle({kind: 'button', id: 'page', data: j.button, message: 0});
         else if (j.change && typeof j.change.text === 'string' && j.change.text.trim()) await agent.change(Number(j.change.id), j.change.text.trim().slice(0, 1000));
+        else if (j.caption && typeof j.caption.text === 'string') desk.toast = agent.editCaption(Number(j.caption.id), Number(j.caption.version), j.caption.text);
         else if (typeof j.text === 'string' && /^\/(make (orbit|website)|pause|resume)$/.test(j.text)) await agent.handle({kind: 'text', text: j.text, replyTo: null});
         else if (typeof j.time === 'string') desk.toast = agent.setMakeAt(j.time);
         else return send(res, 400, 'text/plain', 'Unknown request');

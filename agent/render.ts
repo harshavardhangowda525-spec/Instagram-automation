@@ -16,7 +16,7 @@ const remotion = (args: string[], timeout: number, on?: (done: number, total: nu
 /** Two small stills a second. The reviewer scores these, so a weak script never costs a full render. */
 export const renderFrames = async (id: number, script: Reel, on?: (done: number, total: number) => void): Promise<{dir: string; spoken: string}> => {
   const {reel} = await voiceReel(script), dir = resolve('data/posts', String(id)), frames = join(dir, 'frames'), props = join(dir, 'props.json'), n = Math.round(totalSeconds(reel) * 30);
-  rmSync(frames, {recursive: true, force: true}); mkdirSync(frames, {recursive: true}); writeFileSync(props, JSON.stringify({reel, samples: 4, scale3d: 0.45}));
+  on?.(0, Math.ceil(n / 15)); rmSync(frames, {recursive: true, force: true}); mkdirSync(frames, {recursive: true}); writeFileSync(props, JSON.stringify({reel, samples: 4, scale3d: 0.45}));
   await remotion(['render', 'video/index.ts', 'daily', frames, `--props=${props}`, `--frames=${Array.from({length: Math.ceil(n / 15)}, (_, i) => i * 15).join(',')}`, '--image-format=jpeg', '--scale=0.5'], 3_600_000, on);
   const made = readdirSync(frames).filter((f) => f.endsWith('.jpeg')); if (!made.length) throw new Error('The review frames were not created');
   for (const f of made) renameSync(join(frames, f), join(frames, f.replace(/\.jpeg$/, '.jpg')));

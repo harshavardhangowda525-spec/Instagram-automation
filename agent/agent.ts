@@ -12,6 +12,8 @@ type Deps = {cfg: Config; db: Db; tg: Pick<Telegram, 'say' | 'video' | 'answer' 
 export type Progress = (done: number, total: number) => void;
 /** What the agent is doing this second. Every value is measured, never guessed: a step with no count has done 0 of 0. */
 export type Live = {id: number; project: Project; stage: 'write' | 'stills' | 'check' | 'render' | 'post'; text: string; done: number; total: number; round: number; since: number};
+/** The reviewer's last answer, for the page. */
+export type Marks = {id: number; scores: Record<string, number>; fixes: string[]; passed: boolean};
 const pad = (n: number) => String(n).padStart(2, '0');
 export const dayOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const timeOf = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -24,7 +26,7 @@ export const HELP = `I make reels every day and send them here. Nothing is poste
 To change a reel, press Remake, or reply to it and say what to change.`;
 
 export class Agent {
-  d: Deps; busy = false; publishing = false; live: Live | null = null;
+  d: Deps; busy = false; publishing = false; live: Live | null = null; marks: Marks | null = null;
   constructor(d: Deps) { this.d = d; }
   now = () => this.d.now?.() ?? new Date();
   paused = () => this.d.db.kv('paused') === 'yes';
@@ -55,11 +57,11 @@ export class Agent {
     const {db, cfg} = this.d, p = db.by('queued')[0]; if (!p || this.busy || this.paused()) return; this.busy = true;
     try {
       if (p.tries >= 3) throw new Error(p.error ?? 'it stopped 3 times without finishing');
-      db.set(p.id, {status: 'making', tries: p.tries + 1}); let note = p.note, best: {draft: Draft; scores: string} | null = null, why = '';
+      this.marks = null; db.set(p.id, {status: 'making', tries: p.tries + 1}); let note = p.note, best: {draft: Draft; scores: string} | null = null, why = '';
       for (let round = 0; round <= cfg.maxRemakes; round++) {
         this.step(p, 'write', round ? 'Rewriting it to fix what the review found' : 'Writing the script and the caption', round); const draft = await writeDraft(this.d.claude, p.project, this.past(p.id), note, this.d.work); db.set(p.id, {idea: draft.idea, draft: JSON.stringify(draft)});
         const f = await this.d.frames(p.id, {project: p.project, scenes: draft.scenes}, this.step(p, 'stills', 'Recording the voices and drawing test pictures', round)); this.step(p, 'check', 'Scoring the test pictures', round); const s = await reviewFrames(this.d.claude, f.dir, JSON.stringify(draft.scenes), f.spoken);
-        const scores = MARKS.map((k) => `${k} ${s[k]}`).join(', ');
+        this.marks = {id: p.id, scores: Object.fromEntries(MARKS.map((k) => [k, s[k]])), fixes: s.fixes, passed: passes(s)}; const scores = MARKS.map((k) => `${k} ${s[k]}`).join(', ');
         if (passes(s)) { best = {draft, scores}; break; }
         why = `${scores}. ${s.fixes.join(' ')}`; note = `${p.note ? `${p.note}\n` : ''}Your last version, as JSON: ${JSON.stringify(draft)}\nThe reviewer scored it ${scores}. Fix: ${s.fixes.join(' ')}`;
       }
@@ -104,6 +106,12 @@ export class Agent {
     if (cmd === '/resume') { db.setKv('paused', 'no'); return void (await this.say('Running again.')); }
     if (cmd === '/status') return void (await this.say(this.status()));
     await this.say(HELP);
+  }
+  /** The owner's own caption. Only while the reel still waits for a yes, and only for the version on screen. */
+  editCaption(id: number, version: number, text: string) {
+    const p = this.d.db.get(id), t = text.trim(); if (!p || p.status !== 'waiting' || p.remakes !== version) return 'This reel has moved on, so the caption was not changed.';
+    if (!t) return 'The caption is empty, so it was not changed.'; if (t.length > 2200) return `Instagram allows 2,200 characters. This has ${t.length}.`; if ((t.match(/#[\p{L}\p{N}_]+/gu) ?? []).length > 30) return 'Instagram allows 30 hashtags.';
+    this.d.db.set(id, {caption: t}); return 'Caption saved.';
   }
   /** A change typed on the page. */
   async change(id: number, text: string) { const p = this.d.db.get(id); if (p) await this.remake(p, `The owner asked for this change: ${text}`, 0); }
