@@ -6,3 +6,4 @@ out/
 *.log
 data/
 .remotion/
+public/audio/daily-*
