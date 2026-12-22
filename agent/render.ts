@@ -3,6 +3,7 @@ import {spawn} from 'node:child_process';
 import {existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {dailySound} from '../scripts/audio.ts';
+import {voiceReel} from '../scripts/voice.ts';
 import {type Reel, totalSeconds} from '../video/daily/spec.ts';
 
 const cli = resolve('node_modules/@remotion/cli/remotion-cli.js');
@@ -13,8 +14,8 @@ const remotion = (args: string[], timeout: number) => new Promise<void>((ok, no)
   p.on('close', (code) => { clearTimeout(timer); if (code === 0) ok(); else no(new Error(`Video step "${args[0]}" failed: ${log.slice(-700)}`)); });
 });
 /** Two small stills a second. The reviewer scores these, so a weak script never costs a full render. */
-export const renderFrames = async (id: number, reel: Reel): Promise<string> => {
-  const dir = resolve('data/posts', String(id)), frames = join(dir, 'frames'), props = join(dir, 'props.json'), n = Math.round(totalSeconds(reel) * 30);
+export const renderFrames = async (id: number, script: Reel): Promise<string> => {
+  const {reel} = await voiceReel(script), dir = resolve('data/posts', String(id)), frames = join(dir, 'frames'), props = join(dir, 'props.json'), n = Math.round(totalSeconds(reel) * 30);
   rmSync(frames, {recursive: true, force: true}); mkdirSync(frames, {recursive: true}); writeFileSync(props, JSON.stringify({reel, samples: 4, scale3d: 0.45}));
   await remotion(['render', 'video/index.ts', 'daily', frames, `--props=${props}`, `--frames=${Array.from({length: Math.ceil(n / 15)}, (_, i) => i * 15).join(',')}`, '--image-format=jpeg', '--scale=0.5', '--log=error'], 3_600_000);
   const made = readdirSync(frames).filter((f) => f.endsWith('.jpeg')); if (!made.length) throw new Error('The review frames were not created');
@@ -22,11 +23,11 @@ export const renderFrames = async (id: number, reel: Reel): Promise<string> => {
   return frames;
 };
 /** The full video with sound. Returns its path. */
-export const renderReel = async (id: number, reel: Reel, samples: number, scale3d = 0.75): Promise<string> => {
-  const dir = resolve('data/posts', String(id)), video = join(dir, 'reel.mp4'), wav = `audio/daily-${id}.wav`, props = join(dir, 'props.json');
+export const renderReel = async (id: number, script: Reel, samples: number, scale3d = 0.75): Promise<string> => {
+  const {reel, clips} = await voiceReel(script), dir = resolve('data/posts', String(id)), video = join(dir, 'reel.mp4'), wav = `audio/daily-${id}.wav`, props = join(dir, 'props.json');
   mkdirSync(dir, {recursive: true}); rmSync(video, {force: true});
   try {
-    dailySound(reel, join('public', wav)); writeFileSync(props, JSON.stringify({reel, audio: wav, samples, scale3d}));
+    dailySound(reel, join('public', wav), clips); writeFileSync(props, JSON.stringify({reel, audio: wav, samples, scale3d}));
     await remotion(['render', 'video/index.ts', 'daily', video, `--props=${props}`, '--image-format=jpeg', '--jpeg-quality=95', '--video-bitrate=10M', '--color-space=bt709', '--log=error'], 4 * 3_600_000);
   } finally { rmSync(join('public', wav), {force: true}); }
   if (!existsSync(video)) throw new Error('The video was not created'); return video;

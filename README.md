@@ -11,6 +11,8 @@ Every day it writes reels, checks them against the honesty rules, has a second C
 | Path | What it is |
 |---|---|
 | `agent/` | The daily agent: writing, rules, review, Telegram, Instagram, schedule |
+| `install.ps1`, `agent/setup.ts` | One-command setup for Windows |
+| `scripts/voice.ts` | The spoken voices: narrator, customer and Aria. Runs on your PC, free (Kokoro, Apache 2.0) |
 | `config/facts.md` | The only facts the writer may use. Edit this when Orbit or your offer changes |
 | `video/daily/` | Turns a script into a finished reel |
 | `video/three/engine.tsx` | The renderer. Each frame averages many samples, so motion blur, depth of field and soft shadows are real |

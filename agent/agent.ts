@@ -1,6 +1,6 @@
 /** The daily loop: write → check → stills → review → render → ask you → publish → confirm → learn. */
 import {existsSync} from 'node:fs';
-import type {Project, Reel} from '../video/daily/spec.ts';
+import {allLines, type Project, type Reel} from '../video/daily/spec.ts';
 import {type Draft, fullCaption} from './rules.ts';
 import {MARKS, type Past, passes, reviewFrames, type Runner, writeDraft} from './claude.ts';
 import {type Config, redact} from './config.ts';
@@ -69,7 +69,7 @@ export class Agent {
     const b = (text: string, a: string) => ({text, data: `${a}:${p.id}:${p.remakes}`}), direct = this.d.cfg.publishing && !!this.d.ig;
     const sent = await this.d.tg.video(p.video!, `Reel ${p.id} for ${p.project}\nScores: ${p.scores}`, auto ? [[b('Stop this post', 'drop')]] : [direct ? [b(`Post at ${this.d.cfg.postAt}`, 'slot'), b('Post now', 'now')] : [b('Approve', 'now')], [b('Remake', 'remake'), b('Drop', 'drop')]]);
     this.d.db.setKv(`msg:${sent.message_id}`, String(p.id));
-    await this.say(`Reel ${p.id}\n\nFor: ${d.brief.who}\nMessage: ${d.brief.takeaway}\nAction: ${d.brief.action}\nProof: ${d.brief.proof}\nIdea: ${d.brief.visual}\n\nCaption:\n${p.caption}${auto ? `\n\nAuto-publish is on for ${p.project}. This goes out at ${this.d.cfg.postAt} unless you stop it.` : ''}`);
+    await this.say(`Reel ${p.id}\n\nFor: ${d.brief.who}\nMessage: ${d.brief.takeaway}\nAction: ${d.brief.action}\nProof: ${d.brief.proof}\nIdea: ${d.brief.visual}\n\nVoice:\n${allLines({project: p.project, scenes: d.scenes}).flat().map((l) => `${l.who}: ${l.text}`).join('\n')}\n\nCaption:\n${p.caption}${auto ? `\n\nAuto-publish is on for ${p.project}. This goes out at ${this.d.cfg.postAt} unless you stop it.` : ''}`);
   }
   /** The next POST_AT, at least 10 minutes away. */
   slot() { const [h, m] = this.d.cfg.postAt.split(':').map(Number), d = new Date(this.now()); d.setHours(h, m, 0, 0); if (d.getTime() < this.now().getTime() + 600_000) d.setDate(d.getDate() + 1); return d.getTime(); }

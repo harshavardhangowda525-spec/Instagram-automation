@@ -6,7 +6,7 @@ import {ease, rng, seg} from '../system/time';
 import {KineticType, Pill, Scrim} from '../system/type';
 import * as L from '../scenes/library';
 import {Stage3D} from '../three/engine';
-import {FPS, messageAt, PILE_LEAD, PRICE, type Reel, type SceneSpec, SECONDS, timeline} from './spec';
+import {FPS, messageAt, PILE_LEAD, PRICE, type Reel, type SceneSpec, type Timed, timeline} from './spec';
 
 const tones = ['white', 'lilac', 'white', 'dark'] as const;
 const Label: React.FC<{text: string; top: number; size?: number; colour?: string; at?: number}> = ({text, top, size = 32, colour = '#d6d2e6', at = 0.2}) => {
@@ -17,19 +17,19 @@ const Headline: React.FC<{text: string; len: number; note?: string; at?: number;
   <>{scrim ? <Scrim out={len} height={640} strength={0.6} /> : null}
     <div style={{position: 'absolute', left: safe.left, top: safe.top}}><KineticType text={text} at={at} out={out} size={78} />{note ? <div style={{fontFamily: 'Jakarta', fontWeight: 600, fontSize: 30, color: '#d6d2e6', position: 'absolute', left: 0, top: 78 * 1.08 * lines + 14, whiteSpace: 'nowrap'}}>{note}</div> : null}</div></>
 ); };
-const Scene: React.FC<{s: SceneSpec}> = ({s}) => {
-  const len = SECONDS[s.type];
+const Scene: React.FC<{s: SceneSpec; t: Timed}> = ({s, t}) => {
+  const len = t.len;
   switch (s.type) {
     case 'shutter': return <><Stage3D shot={L.shutterSlam} props={{word: s.word}} /><Headline text={s.headline} len={len} /></>;
     case 'messages': {
       const r = rng(s.messages.join('').length), n = s.messages.length;
-      const messages = s.messages.map((text, i) => ({text, time: `${9 + Math.floor(i / 12)}:${String((i * 5 + 1) % 60).padStart(2, '0')} PM`, x: (i % 2 ? 1 : -1) * (0.4 + r() * 1.1), tone: tones[i % 4], at: messageAt(i, n) + PILE_LEAD}));
+      const messages = s.messages.map((text, i) => ({text, time: `${9 + Math.floor(i / 12)}:${String((i * 5 + 1) % 60).padStart(2, '0')} PM`, x: (i % 2 ? 1 : -1) * (0.4 + r() * 1.1), tone: tones[i % 4], at: messageAt(i, n, len) + PILE_LEAD}));
       return <><Stage3D shot={L.messageWall} props={{messages, seconds: len, lead: PILE_LEAD}} /><Headline text={s.headline} len={len} note="Example messages" /></>;
     }
     case 'thrown': return <><Stage3D shot={L.thrownMessage} props={{text: s.text, time: s.time, at: 0}} /><Headline text={s.headline} len={len} note="Example message" /></>;
-    case 'chat': return <><Stage3D shot={L.phoneChat} props={{customer: s.customer, reply: s.reply, yes: s.confirm, booked: s.booked, shop: `Orbit, for ${s.shop} (example)`, at: {m1: 0.9, typing: 1.5, m2: 2.1, m3: 3.3, booked: 4.1}}} /><Headline text={s.headline} len={len} /></>;
+    case 'chat': return <><Stage3D shot={L.phoneChat} props={{customer: s.customer, reply: s.reply, yes: s.confirm, booked: s.booked, shop: `Orbit, for ${s.shop} (example)`, at: t.chat!}} /><Headline text={s.headline} len={len} /></>;
     case 'street': return <><Stage3D shot={L.streetIgnite} props={{hero: {name: s.name, kind: s.kind, icon: isDental(s.kind) ? 'tooth' : undefined}, at: s.lightsOn ? 0.7 : 99}} /><Headline text={s.headline} len={len} note="Example business" /></>;
-    case 'site': return <><Stage3D shot={L.phoneSite} props={{query: s.search, results: s.others.slice(0, 3), missing: 'No website to visit.', dental: isDental(s.kind), toast: 'Website is live', site: {name: s.name, kind: s.kind, headline: s.siteHeadline, open: s.open}, at: {search: 0.5, typed: 1.5, rows: [1.6, 1.8, 2.0], miss: 2.4, build: 3.9, blocks: [4.05, 4.35, 4.65, 4.95], charge: 5.3, live: 6.2}}} /><Headline text={s.headline} len={len} note="Example businesses" out={3.75} /><Headline text={s.after} len={len} at={4.15} scrim={false} /></>;
+    case 'site': return <><Stage3D shot={L.phoneSite} props={{query: s.search, results: s.others.slice(0, 3), missing: 'No website to visit.', dental: isDental(s.kind), toast: 'Website is live', site: {name: s.name, kind: s.kind, headline: s.siteHeadline, open: s.open}, at: t.site!}} /><Headline text={s.headline} len={len} note="Example businesses" out={t.site!.build - 0.15} /><Headline text={s.after} len={len} at={t.site!.build + 0.25} scrim={false} /></>;
   }
 };
 const isDental = (kind: string) => /dent/i.test(kind);
@@ -57,12 +57,12 @@ export const Daily: React.FC<DailyProps> = ({reel, audio}) => (
   <AbsoluteFill style={{background: '#000'}}>
     {timeline(reel).map((t, i) => (
       <Sequence key={i} from={Math.round(t.at * FPS)} durationInFrames={Math.round((t.at + t.len) * FPS) - Math.round(t.at * FPS)}>
-        <Whip len={t.len} first={i === 0} last={t.type === 'end'}>{t.type === 'end' ? <End project={reel.project} /> : <Scene s={reel.scenes[i]} />}</Whip>
+        <Whip len={t.len} first={i === 0} last={t.type === 'end'}>{t.type === 'end' ? <End project={reel.project} /> : <Scene s={reel.scenes[i]} t={t} />}</Whip>
       </Sequence>
     ))}
     {audio ? <Html5Audio src={staticFile(audio)} /> : null}
   </AbsoluteFill>
 );
 export const sample: Reel = {project: 'website', scenes: [
-  {type: 'street', headline: 'Great physio.\nNo website.', name: 'Move Well', kind: 'Physiotherapy', lightsOn: false},
-  {type: 'site', headline: 'What patients see', after: 'Give them a website', name: 'Move Well', kind: 'Physiotherapy', search: 'physio near me', others: ['Active Physio', 'City Physio Care', 'Back On Track'], siteHeadline: 'Move without pain again', open: 'Open today until 8 PM'}]};
+  {type: 'street', headline: 'Great physio.\nNo website.', say: 'You are a great physio, but you have no website.', name: 'Move Well', kind: 'Physiotherapy', lightsOn: false},
+  {type: 'site', headline: 'What patients see', after: 'Give them a website', say: 'A patient looks for a physio, and has nothing of yours to visit.', sayAfter: 'Now they can see your hours, and call you.', name: 'Move Well', kind: 'Physiotherapy', search: 'physio near me', others: ['Active Physio', 'City Physio Care', 'Back On Track'], siteHeadline: 'Move without pain again', open: 'Open today until 8 PM'}]};

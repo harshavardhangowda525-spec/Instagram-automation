@@ -5,13 +5,15 @@ import {totalSeconds, type Project} from '../video/daily/spec.ts';
 const line = (max: number) => z.string().trim().min(1).max(max);
 /** One or two short lines that fit beside Instagram's buttons. */
 const headline = z.string().trim().min(1).refine((s) => s.split('\n').length <= 2 && s.split('\n').every((l) => l.length <= 21), 'a headline is at most 2 lines of 21 characters, split with \\n');
+/** What the narrator says. Short enough to be spoken while the scene plays. */
+const say = z.string().trim().min(8).max(75).refine((s) => !/[@#₹\n]/.test(s), 'spoken lines use plain words only');
 const scene = z.discriminatedUnion('type', [
-  z.object({type: z.literal('shutter'), headline, word: z.string().trim().regex(/^[A-Z ]{3,8}$/, 'word is 3 to 8 capital letters')}),
-  z.object({type: z.literal('messages'), headline, messages: z.array(line(24)).min(8).max(12)}),
-  z.object({type: z.literal('thrown'), headline, text: line(30), time: z.string().regex(/^\d{1,2}:\d\d [AP]M$/)}),
-  z.object({type: z.literal('chat'), headline, shop: line(18), customer: line(48), reply: line(70), confirm: line(20), booked: z.tuple([line(16), line(20)])}),
-  z.object({type: z.literal('street'), headline, name: line(14), kind: line(18), lightsOn: z.boolean()}),
-  z.object({type: z.literal('site'), headline, after: headline, name: line(14), kind: line(18), search: line(20), others: z.array(line(20)).length(3), siteHeadline: line(42), open: line(24)}),
+  z.object({type: z.literal('shutter'), headline, say, word: z.string().trim().regex(/^[A-Z ]{3,8}$/, 'word is 3 to 8 capital letters')}),
+  z.object({type: z.literal('messages'), headline, say, messages: z.array(line(24)).min(8).max(12)}),
+  z.object({type: z.literal('thrown'), headline, say, text: line(30), time: z.string().regex(/^\d{1,2}:\d\d [AP]M$/)}),
+  z.object({type: z.literal('chat'), headline, say, shop: line(18), customer: line(48), reply: line(70), confirm: line(20), booked: z.tuple([line(16), line(20)])}),
+  z.object({type: z.literal('street'), headline, say, name: line(14), kind: line(18), lightsOn: z.boolean()}),
+  z.object({type: z.literal('site'), headline, after: headline, say, sayAfter: say, name: line(14), kind: line(18), search: line(20), others: z.array(line(20)).length(3), siteHeadline: line(42), open: line(24)}),
 ]);
 export const draftSchema = z.object({
   idea: line(200),

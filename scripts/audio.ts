@@ -89,21 +89,29 @@ const lightsOn = () => {
   m.reverb(1.05, 0.82); m.save('public/audio/lights-on.wav', 1.15);
 };
 /** Soundtrack for a daily reel: a pulse and pads under effects placed on each scene's own cues. */
-export const dailySound = (reel: Reel, path: string) => {
+/** clips: the spoken lines, 24 kHz mono, in the order of timeline(reel). Music and effects drop under every line. */
+export const dailySound = (reel: Reel, path: string, clips: Float32Array[][] = []) => {
   const total = totalSeconds(reel), m = new Mix(total), tl = timeline(reel), end = tl[tl.length - 1].at, orbit = reel.project === 'orbit', root = orbit ? 38 : 40;
   pad(m, 0, end + 0.2, [root, root + 7, root + 12, root + 15], 0.4, (t) => 220 + 60 * t, 0.2, 0.4);
   for (let t = 0.6, i = 0; t < end - 0.4; t += 0.5, i++) { kick(m, t, i % 2 ? 0.3 : 0.42); hat(m, t + 0.25, 0.06); }
   tl.forEach((s, i) => {
     const a = s.at, sc = reel.scenes[i]; if (i) { whoosh(m, a - 0.3, 0.5, 0.6, 300, 2600, 0.65); boom(m, a, 0.5, 40); }
     if (s.type === 'shutter') { clang(m, a + 0.34, 0.8); boom(m, a + 0.34, 0.9); }
-    if (s.type === 'messages' && sc?.type === 'messages') sc.messages.forEach((_, k) => { const t = a + messageAt(k, sc.messages.length) + 0.45; if (t < a) return; clack(m, t, 0.34, 420 + (k * 137) % 400, k % 2 ? 0.4 : -0.4); bell(m, Math.max(0, t - 0.35), 79 + (k % 3) * 2, 0.05, 0, 0.12); });
+    if (s.type === 'messages' && sc?.type === 'messages') sc.messages.forEach((_, k) => { const t = a + messageAt(k, sc.messages.length, s.len) + 0.45; if (t < a) return; clack(m, t, 0.34, 420 + (k * 137) % 400, k % 2 ? 0.4 : -0.4); bell(m, Math.max(0, t - 0.35), 79 + (k % 3) * 2, 0.05, 0, 0.12); });
     if (s.type === 'thrown') { boom(m, a + 0.1, 1.1, 33); clack(m, a + 0.1, 0.8, 260, 0); }
-    if (s.type === 'chat') { pop(m, a + 0.9, 74, 0.42); pop(m, a + 2.1, 81, 0.5); pop(m, a + 3.3, 76, 0.42); bell(m, a + 4.2, 86, 0.2, -0.2, 0.7); bell(m, a + 4.32, 93, 0.2, 0.2, 1); }
-    if (s.type === 'site') { for (let k = 0; k < 12; k++) key(m, a + 0.85 + k * 0.055); [1.6, 1.8, 2.0].forEach((t, k) => pop(m, a + t, 71 + k * 3, 0.34)); boom(m, a + 2.4, 0.7, 34); [4.05, 4.35, 4.65, 4.95].forEach((t, k) => { clack(m, a + t + 0.2, 0.55, [196, 247, 294, 370][k], 0); bell(m, a + t + 0.2, [64, 68, 71, 76][k], 0.13, 0, 0.5); }); riser(m, a + 5.3, 0.9, 0.5, 52); bell(m, a + 6.2, 88, 0.2, 0, 0.8); }
+    if (s.chat) { const c = s.chat; pop(m, a + c.m1, 74, 0.42); pop(m, a + c.m2, 81, 0.5); pop(m, a + c.m3, 76, 0.42); bell(m, a + c.booked + 0.1, 86, 0.2, -0.2, 0.7); bell(m, a + c.booked + 0.22, 93, 0.2, 0.2, 1); }
+    if (s.site) { const c = s.site; for (let k = 0; k < 12; k++) key(m, a + 0.85 + k * 0.055); c.rows.forEach((t, k) => pop(m, a + t, 71 + k * 3, 0.34)); boom(m, a + 2.4, 0.7, 34); c.blocks.forEach((t, k) => { clack(m, a + t + 0.2, 0.55, [196, 247, 294, 370][k], 0); bell(m, a + t + 0.2, [64, 68, 71, 76][k], 0.13, 0, 0.5); }); riser(m, a + c.charge, 0.9, 0.5, 52); bell(m, a + c.live, 88, 0.2, 0, 0.8); }
     if (s.type === 'street' && sc?.type === 'street' && sc.lightsOn) { zap(m, a + 0.7, 0.3, 0.5); boom(m, a + 1.12, 1.1, 36); [76, 80, 83, 88].forEach((n, k) => bell(m, a + 1.12 + k * 0.09, n, 0.13, 0, 1)); }
   });
   boom(m, end + 0.15, 0.9, 36); pad(m, end + 0.1, total - end - 0.1, orbit ? [38, 50, 57, 62, 66, 69] : [40, 52, 56, 59, 64, 68], 0.65, () => 1500, 0.2, 1.5);
   (orbit ? [74, 78, 81, 86] : [76, 80, 83, 88]).forEach((n, i) => bell(m, end + 0.25 + i * 0.09, n, 0.14, (i - 1.5) * 0.4, 1.2)); pop(m, end + 1.05, 76, 0.35);
-  m.reverb(1, 0.82); m.save(path, 1.15);
+  m.reverb(1, 0.82);
+  const says = tl.flatMap((s, i) => s.says.map((l, k) => ({at: s.at + l.start, clip: clips[i]?.[k]}))).filter((x) => x.clip);
+  if (says.length) {
+    const talk = new Uint8Array(m.n); for (const {at, clip} of says) talk.fill(1, Math.max(0, Math.round((at - 0.1) * SR)), Math.min(m.n, Math.round((at + 0.12) * SR) + clip.length * 2));
+    let g = 1; for (let i = 0; i < m.n; i++) { const to = talk[i] ? 0.3 : 0.8; g += (to - g) * (to < g ? 1 / (0.05 * SR) : 1 / (0.22 * SR)); m.l[i] *= g; m.r[i] *= g; }
+    for (const {at, clip} of says) { const s = Math.round(at * SR); for (let i = 0; i < clip.length * 2 && s + i < m.n; i++) { const k = i >> 1, v = (i % 2 ? (clip[k] + (clip[k + 1] ?? 0)) / 2 : clip[k]) * 0.95; m.l[s + i] += v; m.r[s + i] += v; } }
+  }
+  m.save(path, 1.15);
 };
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const which = process.argv[2]; if (!which || which === 'after-hours') afterHours(); if (!which || which === 'lights-on') lightsOn(); }

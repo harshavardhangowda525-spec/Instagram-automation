@@ -9,12 +9,14 @@ import {type Config, config} from './config.ts';
 import {openDb} from './db.ts';
 import {Instagram} from './instagram.ts';
 import {type Draft, draftSchema, problems} from './rules.ts';
+import {setEnv} from './setup.ts';
 import {type Button, Telegram} from './telegram.ts';
 
 const orbit: Draft = {idea: 'A tailor misses a fitting request', brief: {who: 'tailors', takeaway: 'late messages are customers', action: 'follow', proof: 'chat', visual: 'wall'},
-  scenes: [{type: 'messages', headline: 'Shop shut.\nPhone still busy.', messages: Array.from({length: 12}, (_, i) => `Is it ready ${i}?`)}, {type: 'chat', headline: 'Aria answers.', shop: 'Needle Nook', customer: 'Can I come for a fitting tomorrow?', reply: 'Yes, 5 PM is free. Shall I book it?', confirm: 'Yes please', booked: ['Fitting', 'Tomorrow, 5 PM']}],
+  scenes: [{type: 'messages', headline: 'Shop shut.\nPhone still busy.', say: 'You closed the shop, but customers kept asking.', messages: Array.from({length: 12}, (_, i) => `Is it ready ${i}?`)}, {type: 'chat', headline: 'Aria answers.', say: 'Booked, while you were at home.', shop: 'Needle Nook', customer: 'Can I come for a fitting tomorrow?', reply: 'Yes, 5 PM is free. Shall I book it?', confirm: 'Yes please', booked: ['Fitting', 'Tomorrow, 5 PM']}],
   caption: 'Your shop closes. Your customers keep asking. Orbit is coming soon. Follow @infinitywebapps.', hashtags: ['#tailor', '#bengaluru', '#smallbusiness']};
 const good = '{"purpose":9,"hook":8,"motion":8,"texture":9,"clarity":8,"fixes":[]}', poor = '{"purpose":9,"hook":5,"motion":8,"texture":9,"clarity":8,"fixes":["Shorter hook"]}';
+test('setup changes one setting and keeps the rest', () => { assert.equal(setEnv('A=1\nTELEGRAM_OWNER_ID=\nB=2\n', 'TELEGRAM_OWNER_ID', '5'), 'A=1\nTELEGRAM_OWNER_ID=5\nB=2\n'); assert.equal(setEnv('A=1', 'T', 'x$&y'), 'A=1\nT=x$&y\n'); });
 const video = join(mkdtempSync(join(tmpdir(), 'agent-')), 'v.mp4'); writeFileSync(video, 'video'); writeFileSync(join(video, '..', 'f001.jpg'), 'x');
 type IgOpts = {publish?: 'ok' | 'lost' | 'dead'; state?: string};
 const setup = (o: {cfg?: Partial<Config>; reviews?: string[]; ig?: IgOpts; at?: string} = {}) => {
