@@ -13,9 +13,9 @@ const Label: React.FC<{text: string; top: number; size?: number; colour?: string
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   return <div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', fontFamily: 'Jakarta', fontWeight: 700, fontSize: size, color: colour, opacity: seg(f / fps, at, at + 0.3)}}>{text}</div>;
 };
-const Headline: React.FC<{text: string; len: number}> = ({text, len}) => (
+const Headline: React.FC<{text: string; len: number; note?: string}> = ({text, len, note}) => (
   <><Scrim out={len} height={640} strength={0.6} />
-    <div style={{position: 'absolute', left: safe.left, top: safe.top}}><KineticType text={text} at={-0.25} size={78} /></div></>
+    <div style={{position: 'absolute', left: safe.left, top: safe.top}}><KineticType text={text} at={-0.25} size={78} />{note ? <div style={{fontFamily: 'Jakarta', fontWeight: 600, fontSize: 30, color: '#d6d2e6', marginTop: 12}}>{note}</div> : null}</div></>
 );
 const Scene: React.FC<{s: SceneSpec}> = ({s}) => {
   const len = SECONDS[s.type];
@@ -24,12 +24,12 @@ const Scene: React.FC<{s: SceneSpec}> = ({s}) => {
     case 'messages': {
       const r = rng(s.messages.join('').length), n = s.messages.length;
       const messages = s.messages.map((text, i) => ({text, time: `${9 + Math.floor(i / 12)}:${String((i * 5 + 1) % 60).padStart(2, '0')} PM`, x: (i % 2 ? 1 : -1) * (0.4 + r() * 1.1), tone: tones[i % 4], at: (i / n) * (len - 1.4)}));
-      return <><Stage3D shot={L.messageWall} props={{messages, seconds: len}} /><Headline text={s.headline} len={len} /><Label text="Example messages" top={1440} /></>;
+      return <><Stage3D shot={L.messageWall} props={{messages, seconds: len}} /><Headline text={s.headline} len={len} note="Example messages" /></>;
     }
     case 'thrown': return <><Stage3D shot={L.thrownMessage} props={{text: s.text, time: s.time, at: 0.35}} /><Label text="Example message" top={1440} /></>;
     case 'chat': return <><Stage3D shot={L.phoneChat} props={{customer: s.customer, reply: s.reply, yes: s.confirm, booked: s.booked, shop: `Orbit, for ${s.shop} (example)`, at: {m1: 0.9, typing: 1.5, m2: 2.1, m3: 3.3, booked: 4.1}}} /><Headline text={s.headline} len={len} /></>;
-    case 'street': return <><Stage3D shot={L.streetIgnite} props={{hero: {name: s.name, kind: s.kind, icon: isDental(s.kind) ? 'tooth' : undefined}, at: s.lightsOn ? 0.7 : 99}} /><Headline text={s.headline} len={len} /><Label text="Example business" top={1440} /></>;
-    case 'site': return <><Stage3D shot={L.phoneSite} props={{query: s.search, results: s.others.slice(0, 3), missing: 'No website to visit.', dental: isDental(s.kind), site: {name: s.name, kind: s.kind, headline: s.siteHeadline, open: s.open}, at: {search: 0.5, typed: 1.5, rows: [1.6, 1.8, 2.0], miss: 2.4, build: 3.9, blocks: [4.05, 4.35, 4.65, 4.95], charge: 5.3, live: 6.2}}} /><Headline text={s.headline} len={len} /><Label text="Example businesses" top={1450} /></>;
+    case 'street': return <><Stage3D shot={L.streetIgnite} props={{hero: {name: s.name, kind: s.kind, icon: isDental(s.kind) ? 'tooth' : undefined}, at: s.lightsOn ? 0.7 : 99}} /><Headline text={s.headline} len={len} note="Example business" /></>;
+    case 'site': return <><Stage3D shot={L.phoneSite} props={{query: s.search, results: s.others.slice(0, 3), missing: 'No website to visit.', dental: isDental(s.kind), site: {name: s.name, kind: s.kind, headline: s.siteHeadline, open: s.open}, at: {search: 0.5, typed: 1.5, rows: [1.6, 1.8, 2.0], miss: 2.4, build: 3.9, blocks: [4.05, 4.35, 4.65, 4.95], charge: 5.3, live: 6.2}}} /><Headline text={s.headline} len={len} note="Example businesses" /></>;
   }
 };
 const isDental = (kind: string) => /dent/i.test(kind);

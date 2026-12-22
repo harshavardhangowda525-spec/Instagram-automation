@@ -2,12 +2,17 @@
 
 Makes Instagram posts for Infinity Web & Apps and Orbit as coded motion graphics. The full agent will run on your own computer and publish only what you approve.
 
-**Status: step 1 of 6.** The motion system and two reference reels are built. Nothing is automated or published yet.
+**To install it, follow [SETUP.md](SETUP.md).**
+
+Every day it writes reels, checks them against the honesty rules, renders them, has a second Claude score them, and sends them to you on Telegram. Nothing is posted without your approval.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
+| `agent/` | The daily agent: writing, rules, review, Telegram, Instagram, schedule |
+| `config/facts.md` | The only facts the writer may use. Edit this when Orbit or your offer changes |
+| `video/daily/` | Turns a script into a finished reel |
 | `video/three/engine.tsx` | The renderer. Each frame averages many samples, so motion blur, depth of field and soft shadows are real |
 | `video/system/` | Colour, type, easing and kinetic text |
 | `video/scenes/library.ts` | 8 reusable scenes, previewed as `scene-*` |
@@ -16,6 +21,16 @@ Makes Instagram posts for Infinity Web & Apps and Orbit as coded motion graphics
 | `briefs/` | The five-line purpose brief for each reel |
 
 ## Commands
+
+Run the agent, or its safety tests:
+
+```bash
+npm run agent
+```
+
+```bash
+npm test
+```
 
 Install once:
 
