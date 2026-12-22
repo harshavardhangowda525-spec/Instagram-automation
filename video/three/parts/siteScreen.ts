@@ -5,6 +5,8 @@ import {rr, SCREEN, wrap} from '../phone';
 export type SiteScript = {
   /** Tooth icons for dental clinics; every other business gets its initial. */
   dental?: boolean;
+  /** A green card in the middle of the page when it goes live, clear of Instagram's own buttons. */
+  toast?: string;
   query: string; results: string[]; missing: string; site: {name: string; kind: string; headline: string; open: string};
   at: {search: number; typed: number; rows: number[]; miss: number; build: number; blocks: number[]; charge: number; live: number; again?: number};
 };
@@ -47,6 +49,7 @@ export const drawSite = (s: SiteScript) => (c: CanvasRenderingContext2D, t: numb
     block(3, 1266, 380, () => { c.fillStyle = '#dfe7ef'; rr(c, 40, 0, w - 80, 380, 36); c.fill(); c.save(); c.clip(); c.strokeStyle = '#fff'; c.lineWidth = 34; for (const [x1, y1, x2, y2] of [[0, 110, w, 60], [0, 300, w, 250], [230, 0, 300, 380], [600, 0, 560, 380]]) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); } c.fillStyle = '#bfe3c8'; rr(c, 330, 120, 190, 120, 14); c.fill(); c.restore(); c.fillStyle = '#e5383b'; c.beginPath(); c.arc(430, 150, 52, Math.PI * 0.85, Math.PI * 2.15); c.lineTo(430, 262); c.closePath(); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(430, 150, 20, 0, 7); c.fill(); });
     const load = ease.inOut(seg(t, a.charge, a.live)); if (load > 0) { c.fillStyle = 'rgba(10,20,50,.12)'; rr(c, 40, 1690, w - 80, 34, 17); c.fill(); c.fillStyle = load < 1 ? '#0a57c9' : '#12a066'; rr(c, 40, 1690, (w - 80) * clamp(load, 0.05, 1), 34, 17); c.fill(); c.fillStyle = load < 1 ? '#10151f' : '#0b7a4c'; c.font = `800 ${load < 1 ? 42 : 66}px Jakarta`; c.textAlign = 'center'; c.fillText(load < 1 ? 'Going live' : 'Live', w / 2, 1772); c.textAlign = 'left'; }
     if (t > a.live) { c.fillStyle = `rgba(255,255,255,${0.4 * Math.exp(-(t - a.live) * 9)})`; c.fillRect(0, 0, w, h); }
+    if (s.toast && t > a.live) { const p = spring(t - a.live, 1.9, 0.55); c.save(); c.translate(w / 2, 1140); c.scale(0.6 + 0.4 * p, 0.6 + 0.4 * p); c.shadowColor = 'rgba(0,30,20,.45)'; c.shadowBlur = 60; c.fillStyle = '#0b8a55'; rr(c, -370, -110, 740, 220, 60); c.fill(); c.shadowBlur = 0; c.fillStyle = '#fff'; c.font = '800 74px Jakarta'; c.textAlign = 'center'; c.fillText(s.toast, 0, 4); c.restore(); }
     c.restore();
   }
   c.fillStyle = '#10151f'; c.font = '700 34px Jakarta'; c.fillText('8:15', 62, 58); c.fillStyle = '#05050f'; rr(c, w / 2 - 105, 32, 210, 54, 27); c.fill();

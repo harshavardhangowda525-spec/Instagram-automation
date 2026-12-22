@@ -7,7 +7,7 @@ import {claudeRunner} from './claude.ts';
 import {config, redact} from './config.ts';
 import {openDb} from './db.ts';
 import {Instagram} from './instagram.ts';
-import {renderReel} from './render.ts';
+import {renderFrames, renderReel} from './render.ts';
 import {Telegram} from './telegram.ts';
 
 const work = resolve('data/work'); mkdirSync(work, {recursive: true});
@@ -31,7 +31,7 @@ if (command === 'check') {
   console.log(bad ? `\n${bad} to fix.` : '\nReady. Start it with: npm run agent'); process.exit(bad ? 1 : 0);
 }
 need(!config.publishing || ig, 'PUBLISHING is on, but the Instagram keys are empty.');
-const db = openDb('data/agent.db'), agent = new Agent({cfg: config, db, tg, ig, claude, render: renderReel, work});
+const db = openDb('data/agent.db'), agent = new Agent({cfg: config, db, tg, ig, claude, frames: renderFrames, render: renderReel, work});
 // One copy at a time: two would both answer you and could both post.
 const beat = Number(db.kv('alive') ?? 0); need(Date.now() - beat > 90_000, 'The agent is already running, or stopped less than 90 seconds ago.');
 db.setKv('alive', String(Date.now())); setInterval(() => db.setKv('alive', String(Date.now())), 20_000);

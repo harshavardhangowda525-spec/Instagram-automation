@@ -2,34 +2,34 @@
 import React from 'react';
 import {AbsoluteFill, Html5Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {infinity, orbit, safe} from '../system/brand';
-import {rng, seg} from '../system/time';
+import {ease, rng, seg} from '../system/time';
 import {KineticType, Pill, Scrim} from '../system/type';
 import * as L from '../scenes/library';
 import {Stage3D} from '../three/engine';
-import {FPS, PRICE, type Reel, type SceneSpec, SECONDS, timeline} from './spec';
+import {FPS, messageAt, PILE_LEAD, PRICE, type Reel, type SceneSpec, SECONDS, timeline} from './spec';
 
 const tones = ['white', 'lilac', 'white', 'dark'] as const;
 const Label: React.FC<{text: string; top: number; size?: number; colour?: string; at?: number}> = ({text, top, size = 32, colour = '#d6d2e6', at = 0.2}) => {
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   return <div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', fontFamily: 'Jakarta', fontWeight: 700, fontSize: size, color: colour, opacity: seg(f / fps, at, at + 0.3)}}>{text}</div>;
 };
-const Headline: React.FC<{text: string; len: number; note?: string}> = ({text, len, note}) => (
-  <><Scrim out={len} height={640} strength={0.6} />
-    <div style={{position: 'absolute', left: safe.left, top: safe.top}}><KineticType text={text} at={-0.25} size={78} />{note ? <div style={{fontFamily: 'Jakarta', fontWeight: 600, fontSize: 30, color: '#d6d2e6', marginTop: 12}}>{note}</div> : null}</div></>
-);
+const Headline: React.FC<{text: string; len: number; note?: string; at?: number; out?: number; scrim?: boolean}> = ({text, len, note, at = -0.4, out, scrim = true}) => { const lines = text.split('\n').length; return (
+  <>{scrim ? <Scrim out={len} height={640} strength={0.6} /> : null}
+    <div style={{position: 'absolute', left: safe.left, top: safe.top}}><KineticType text={text} at={at} out={out} size={78} />{note ? <div style={{fontFamily: 'Jakarta', fontWeight: 600, fontSize: 30, color: '#d6d2e6', position: 'absolute', left: 0, top: 78 * 1.08 * lines + 14, whiteSpace: 'nowrap'}}>{note}</div> : null}</div></>
+); };
 const Scene: React.FC<{s: SceneSpec}> = ({s}) => {
   const len = SECONDS[s.type];
   switch (s.type) {
     case 'shutter': return <><Stage3D shot={L.shutterSlam} props={{word: s.word}} /><Headline text={s.headline} len={len} /></>;
     case 'messages': {
       const r = rng(s.messages.join('').length), n = s.messages.length;
-      const messages = s.messages.map((text, i) => ({text, time: `${9 + Math.floor(i / 12)}:${String((i * 5 + 1) % 60).padStart(2, '0')} PM`, x: (i % 2 ? 1 : -1) * (0.4 + r() * 1.1), tone: tones[i % 4], at: (i / n) * (len - 1.4)}));
-      return <><Stage3D shot={L.messageWall} props={{messages, seconds: len}} /><Headline text={s.headline} len={len} note="Example messages" /></>;
+      const messages = s.messages.map((text, i) => ({text, time: `${9 + Math.floor(i / 12)}:${String((i * 5 + 1) % 60).padStart(2, '0')} PM`, x: (i % 2 ? 1 : -1) * (0.4 + r() * 1.1), tone: tones[i % 4], at: messageAt(i, n) + PILE_LEAD}));
+      return <><Stage3D shot={L.messageWall} props={{messages, seconds: len, lead: PILE_LEAD}} /><Headline text={s.headline} len={len} note="Example messages" /></>;
     }
-    case 'thrown': return <><Stage3D shot={L.thrownMessage} props={{text: s.text, time: s.time, at: 0.35}} /><Label text="Example message" top={1440} /></>;
+    case 'thrown': return <><Stage3D shot={L.thrownMessage} props={{text: s.text, time: s.time, at: 0}} /><Headline text={s.headline} len={len} note="Example message" /></>;
     case 'chat': return <><Stage3D shot={L.phoneChat} props={{customer: s.customer, reply: s.reply, yes: s.confirm, booked: s.booked, shop: `Orbit, for ${s.shop} (example)`, at: {m1: 0.9, typing: 1.5, m2: 2.1, m3: 3.3, booked: 4.1}}} /><Headline text={s.headline} len={len} /></>;
     case 'street': return <><Stage3D shot={L.streetIgnite} props={{hero: {name: s.name, kind: s.kind, icon: isDental(s.kind) ? 'tooth' : undefined}, at: s.lightsOn ? 0.7 : 99}} /><Headline text={s.headline} len={len} note="Example business" /></>;
-    case 'site': return <><Stage3D shot={L.phoneSite} props={{query: s.search, results: s.others.slice(0, 3), missing: 'No website to visit.', dental: isDental(s.kind), site: {name: s.name, kind: s.kind, headline: s.siteHeadline, open: s.open}, at: {search: 0.5, typed: 1.5, rows: [1.6, 1.8, 2.0], miss: 2.4, build: 3.9, blocks: [4.05, 4.35, 4.65, 4.95], charge: 5.3, live: 6.2}}} /><Headline text={s.headline} len={len} note="Example businesses" /></>;
+    case 'site': return <><Stage3D shot={L.phoneSite} props={{query: s.search, results: s.others.slice(0, 3), missing: 'No website to visit.', dental: isDental(s.kind), toast: 'Website is live', site: {name: s.name, kind: s.kind, headline: s.siteHeadline, open: s.open}, at: {search: 0.5, typed: 1.5, rows: [1.6, 1.8, 2.0], miss: 2.4, build: 3.9, blocks: [4.05, 4.35, 4.65, 4.95], charge: 5.3, live: 6.2}}} /><Headline text={s.headline} len={len} note="Example businesses" out={3.75} /><Headline text={s.after} len={len} at={4.15} scrim={false} /></>;
   }
 };
 const isDental = (kind: string) => /dent/i.test(kind);
@@ -47,12 +47,17 @@ const End: React.FC<{project: Reel['project']}> = ({project}) => project === 'or
     <div style={{position: 'absolute', left: 0, right: 0, top: 960, textAlign: 'center'}}><Pill text="DM us “WEBSITE”" at={1.1} bg={infinity.blue} ink="#04122e" size={62} /></div>
     <Label text="Infinity Web & Apps" top={1132} size={54} colour={infinity.ink} at={1.4} /></>
 );
+/** Joins scenes with one continuous push: out of one shot, into the next. */
+const Whip: React.FC<{len: number; first: boolean; last: boolean; children: React.ReactNode}> = ({len, first, last, children}) => {
+  const f = useCurrentFrame(), {fps} = useVideoConfig(), t = f / fps, a = first ? 1 : ease.out(seg(t, 0, 0.4)), b = last ? 0 : ease.in(seg(t, len - 0.22, len)), blur = (1 - a) * 18 + b * 16;
+  return <AbsoluteFill style={{transform: `scale(${1 + b * 0.55 + (1 - a) * 0.28})`, filter: blur > 0.4 ? `blur(${blur}px)` : undefined}}>{children}</AbsoluteFill>;
+};
 export type DailyProps = {reel: Reel; audio?: string};
 export const Daily: React.FC<DailyProps> = ({reel, audio}) => (
   <AbsoluteFill style={{background: '#000'}}>
     {timeline(reel).map((t, i) => (
       <Sequence key={i} from={Math.round(t.at * FPS)} durationInFrames={Math.round((t.at + t.len) * FPS) - Math.round(t.at * FPS)}>
-        {t.type === 'end' ? <End project={reel.project} /> : <Scene s={reel.scenes[i]} />}
+        <Whip len={t.len} first={i === 0} last={t.type === 'end'}>{t.type === 'end' ? <End project={reel.project} /> : <Scene s={reel.scenes[i]} />}</Whip>
       </Sequence>
     ))}
     {audio ? <Html5Audio src={staticFile(audio)} /> : null}
@@ -60,4 +65,4 @@ export const Daily: React.FC<DailyProps> = ({reel, audio}) => (
 );
 export const sample: Reel = {project: 'website', scenes: [
   {type: 'street', headline: 'Great physio.\nNo website.', name: 'Move Well', kind: 'Physiotherapy', lightsOn: false},
-  {type: 'site', headline: 'What patients see', name: 'Move Well', kind: 'Physiotherapy', search: 'physio near me', others: ['Active Physio', 'City Physio Care', 'Back On Track'], siteHeadline: 'Move without pain again', open: 'Open today until 8 PM'}]};
+  {type: 'site', headline: 'What patients see', after: 'Give them a website', name: 'Move Well', kind: 'Physiotherapy', search: 'physio near me', others: ['Active Physio', 'City Physio Care', 'Back On Track'], siteHeadline: 'Move without pain again', open: 'Open today until 8 PM'}]};

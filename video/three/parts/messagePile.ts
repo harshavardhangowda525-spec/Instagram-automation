@@ -19,7 +19,7 @@ export const messageTile = (text: string, time: string, tone: keyof typeof TONES
     lines.forEach((l, i) => k.fillText(l, 50, 58 + i * 72)); k.fillStyle = sub; k.font = '600 32px Jakarta'; k.textAlign = 'right'; k.fillText(time, pw - 44, ph - 34);
   });
   const mesh = new THREE.Mesh(slab(w, h, 0.34 * scale, [0.24, 0.24, 0.24, 0.05].map((r) => r * scale) as [number, number, number, number], 0.055 * scale, 5),
-    new THREE.MeshPhysicalMaterial({map, roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.16, envMap: env, envMapIntensity: tone === 'dark' ? 0.9 : 0.5}));
+    new THREE.MeshPhysicalMaterial({map, roughness: 0.42, specularIntensity: 0.35, clearcoat: 0.35, clearcoatRoughness: 0.16, envMap: env, envMapIntensity: tone === 'dark' ? 0.9 : 0.5}));
   mesh.castShadow = mesh.receiveShadow = true;
   return {mesh, w, h};
 };

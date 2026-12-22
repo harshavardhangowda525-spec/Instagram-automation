@@ -7,11 +7,11 @@ const line = (max: number) => z.string().trim().min(1).max(max);
 const headline = z.string().trim().min(1).refine((s) => s.split('\n').length <= 2 && s.split('\n').every((l) => l.length <= 21), 'a headline is at most 2 lines of 21 characters, split with \\n');
 const scene = z.discriminatedUnion('type', [
   z.object({type: z.literal('shutter'), headline, word: z.string().trim().regex(/^[A-Z ]{3,8}$/, 'word is 3 to 8 capital letters')}),
-  z.object({type: z.literal('messages'), headline, messages: z.array(line(28)).min(10).max(18)}),
-  z.object({type: z.literal('thrown'), text: line(38), time: z.string().regex(/^\d{1,2}:\d\d [AP]M$/)}),
+  z.object({type: z.literal('messages'), headline, messages: z.array(line(24)).min(8).max(12)}),
+  z.object({type: z.literal('thrown'), headline, text: line(30), time: z.string().regex(/^\d{1,2}:\d\d [AP]M$/)}),
   z.object({type: z.literal('chat'), headline, shop: line(18), customer: line(48), reply: line(70), confirm: line(20), booked: z.tuple([line(16), line(20)])}),
   z.object({type: z.literal('street'), headline, name: line(14), kind: line(18), lightsOn: z.boolean()}),
-  z.object({type: z.literal('site'), headline, name: line(14), kind: line(18), search: line(20), others: z.array(line(20)).length(3), siteHeadline: line(42), open: line(24)}),
+  z.object({type: z.literal('site'), headline, after: headline, name: line(14), kind: line(18), search: line(20), others: z.array(line(20)).length(3), siteHeadline: line(42), open: line(24)}),
 ]);
 export const draftSchema = z.object({
   idea: line(200),
@@ -21,7 +21,7 @@ export const draftSchema = z.object({
   hashtags: z.array(z.string().regex(/^#[A-Za-z0-9_]{2,30}$/)).min(3).max(6),
 });
 export type Draft = z.infer<typeof draftSchema>;
-const allowed: Record<Project, string[]> = {orbit: ['shutter', 'messages', 'thrown', 'chat'], website: ['shutter', 'thrown', 'street', 'site']};
+const allowed: Record<Project, string[]> = {orbit: ['shutter', 'messages', 'thrown', 'street', 'chat'], website: ['shutter', 'thrown', 'street', 'site']};
 const banned: [RegExp, string][] = [
   [/\d\s*%|\bper ?cent\b/i, 'a percentage (no saved source)'], [/\b\d[\d,]*\s*\+|\b\d[\d,.]*\s*(?:k|lakhs?|crores?|thousand|million|clients|customers|users|businesses|owners|shops|clinics)\b/i, 'a number of people or businesses'],
   [/\bout of \d|\b(?:studies|surveys?|research|statistics)\b/i, 'a statistic'], [/\btestimonials?\b|\breviews? (?:from|by|say)|\bour (?:clients|customers) (?:say|love|trust)|\btrusted by\b/i, 'a testimonial or client claim'],
@@ -43,6 +43,7 @@ export const problems = (project: Project, d: Draft): string[] => {
   if (project === 'website' && !d.scenes.some((s) => s.type === 'site')) out.push('a website reel must show the site in a "site" scene');
   if (project === 'website' && !/₹10,000/.test(d.caption)) out.push('the website caption must give the price, ₹10,000');
   if (new Set(d.scenes.map((s) => s.type)).size !== d.scenes.length && !d.scenes.every((s, i) => i === 0 || s.type !== d.scenes[i - 1].type)) out.push('the same scene is used twice in a row');
+  if (['shutter', 'messages', 'thrown'].every((t) => d.scenes.some((s) => s.type === t))) out.push('shutter, messages and thrown all share one steel shutter; use at most two of them');
   if (/https?:|www\./i.test(text)) out.push('contains a link');
   const secs = totalSeconds({project, scenes: d.scenes}); if (secs < 12 || secs > 30) out.push(`is ${secs.toFixed(1)} s long; it must be 12 to 30 s`);
   return [...new Set(out)];

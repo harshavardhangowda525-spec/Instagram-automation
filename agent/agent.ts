@@ -1,4 +1,4 @@
-/** The daily loop: write → check → render → review → ask you → publish → confirm → learn. */
+/** The daily loop: write → check → stills → review → render → ask you → publish → confirm → learn. */
 import {existsSync} from 'node:fs';
 import type {Project, Reel} from '../video/daily/spec.ts';
 import {type Draft, fullCaption} from './rules.ts';
@@ -6,10 +6,9 @@ import {MARKS, type Past, passes, reviewFrames, type Runner, writeDraft} from '.
 import {type Config, redact} from './config.ts';
 import type {Db, Post} from './db.ts';
 import type {Instagram} from './instagram.ts';
-import type {Rendered} from './render.ts';
 import type {Button, Incoming, Telegram} from './telegram.ts';
 
-type Deps = {cfg: Config; db: Db; tg: Pick<Telegram, 'say' | 'video' | 'answer' | 'clearButtons'>; ig: Instagram | null; claude: Runner; render: (id: number, r: Reel, samples: number) => Promise<Rendered>; work: string; now?: () => Date; wait?: (ms: number) => Promise<void>};
+type Deps = {cfg: Config; db: Db; tg: Pick<Telegram, 'say' | 'video' | 'answer' | 'clearButtons'>; ig: Instagram | null; claude: Runner; render: (id: number, r: Reel, samples: number) => Promise<string>; frames: (id: number, r: Reel) => Promise<string>; work: string; now?: () => Date; wait?: (ms: number) => Promise<void>};
 const pad = (n: number) => String(n).padStart(2, '0');
 export const dayOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const timeOf = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -48,17 +47,17 @@ export class Agent {
     const {db, cfg} = this.d, p = db.by('queued')[0]; if (!p || this.busy || this.paused()) return; this.busy = true;
     try {
       if (p.tries >= 3) throw new Error(p.error ?? 'it stopped 3 times without finishing');
-      db.set(p.id, {status: 'making', tries: p.tries + 1}); let note = p.note, best: {draft: Draft; r: Rendered; total: number; scores: string} | null = null, why = '';
+      db.set(p.id, {status: 'making', tries: p.tries + 1}); let note = p.note, best: {draft: Draft; scores: string} | null = null, why = '';
       for (let round = 0; round <= cfg.maxRemakes; round++) {
         const draft = await writeDraft(this.d.claude, p.project, this.past(p.id), note, this.d.work); db.set(p.id, {idea: draft.idea, draft: JSON.stringify(draft)});
-        const r = await this.d.render(p.id, {project: p.project, scenes: draft.scenes}, cfg.samples), s = await reviewFrames(this.d.claude, r.frames, JSON.stringify(draft.scenes));
+        const s = await reviewFrames(this.d.claude, await this.d.frames(p.id, {project: p.project, scenes: draft.scenes}), JSON.stringify(draft.scenes));
         const scores = MARKS.map((k) => `${k} ${s[k]}`).join(', ');
-        if (passes(s)) { best = {draft, r, total: 0, scores}; break; }
+        if (passes(s)) { best = {draft, scores}; break; }
         why = `${scores}. ${s.fixes.join(' ')}`; note = `${p.note ? `${p.note}\n` : ''}Your last version, as JSON: ${JSON.stringify(draft)}\nThe reviewer scored it ${scores}. Fix: ${s.fixes.join(' ')}`;
       }
       if (!best) { db.set(p.id, {status: 'rejected', error: why.slice(0, 1500)}); await this.say(`Reel ${p.id} (${p.project}) was dropped. It didn't reach 8 out of 10 after ${cfg.maxRemakes} remakes.\n\nLast scores: ${why}`); return; }
-      const auto = cfg.autoPublish[p.project] && cfg.publishing && !!this.d.ig;
-      const q = db.set(p.id, {status: auto ? 'approved' : 'waiting', draft: JSON.stringify(best.draft), idea: best.draft.idea, caption: fullCaption(best.draft), video: best.r.video, scores: best.scores, post_at: auto ? this.slot() : null, error: null});
+      const video = await this.d.render(p.id, {project: p.project, scenes: best.draft.scenes}, cfg.samples), auto = cfg.autoPublish[p.project] && cfg.publishing && !!this.d.ig;
+      const q = db.set(p.id, {status: auto ? 'approved' : 'waiting', draft: JSON.stringify(best.draft), idea: best.draft.idea, caption: fullCaption(best.draft), video, scores: best.scores, post_at: auto ? this.slot() : null, error: null});
       await this.show(q, best.draft, auto);
     } catch (e) {
       const m = redact((e as Error).message), again = p.tries + 1 < 3; db.set(p.id, {status: again ? 'queued' : 'failed', error: m.slice(0, 1500)});

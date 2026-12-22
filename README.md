@@ -4,7 +4,7 @@ Makes Instagram posts for Infinity Web & Apps and Orbit as coded motion graphics
 
 **To install it, follow [SETUP.md](SETUP.md).**
 
-Every day it writes reels, checks them against the honesty rules, renders them, has a second Claude score them, and sends them to you on Telegram. Nothing is posted without your approval.
+Every day it writes reels, checks them against the honesty rules, has a second Claude score still frames, renders the ones that pass, and sends them to you on Telegram. Nothing is posted without your approval.
 
 ## What's here
 
