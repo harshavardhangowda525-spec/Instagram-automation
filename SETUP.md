@@ -8,29 +8,27 @@ Click **Start**, type `PowerShell`, open it, paste this line and press Enter:
 irm https://raw.githubusercontent.com/harshavardhangowda525-spec/Instagram-automation/claude/sweet-goodall-i50tuc/install.ps1 | iex
 ```
 
-It installs what is missing (Node.js, Git, Claude Code), downloads the agent and the voice, and asks you for three things:
+It installs what is missing (Node.js, Git, Claude Code), then downloads the agent and the voice. If you aren't signed in to Claude, your browser opens so you can sign in. It also asks whether to start the agent whenever you sign in to Windows.
 
-1. **A Telegram bot token.** In Telegram, open **@BotFather**, send `/newbot`, pick a name, and paste the token into the PowerShell window. Never share the token or paste it in a chat.
-2. **A message to your bot**, so it knows which account is yours. It answers nobody else.
-3. **Your Claude sign-in**, in the browser, if you aren't signed in already.
-
-When it finishes, the agent is running in its own window. If a step stops, fix what it says and paste the same line again. It carries on from there.
+When it finishes, the agent runs in its own window and your page opens: http://localhost:4600. If a step stops, fix what it says and paste the same line again.
 
 ## 2. Use it
 
-Send your bot `/make website` or `/make orbit` to get a reel now. After that it makes reels by itself every day at 08:00.
+Press **Make a website reel** or **Make an Orbit reel** on the page to get one now. After that it makes reels by itself every day at 08:00.
 
-The PC must be on and awake. If it was off at 08:00, the agent makes that day's reels when it starts. To start it by hand, open the `Instagram-automation` folder in your user folder and double-click **start-agent.cmd**.
-
-| In Telegram | What happens |
+| On the page | What happens |
 |---|---|
-| **Approve** | You get the caption to copy. Save the video, post it, press **Posted** |
+| **Approve** | You get **Save video** and **Copy caption**. Post it on Instagram, then press **I have posted it** |
 | **Remake** | A different version, up to 2 times |
-| Reply to the video with text | Remakes it with your change |
+| **Remake with this change** | Remakes it with the change you typed |
 | **Drop** | Deletes it from the plan |
-| `/status`, `/pause`, `/resume` | See, stop or restart everything |
+| **Pause** | Stops making and posting until you press **Resume** |
+
+The page only opens on this PC. The PC must be on and awake. If it was off at 08:00, the agent makes that day's reels when it starts. To start it by hand, open the `Instagram-automation` folder in your user folder and double-click **start-agent.cmd**.
 
 Change the times and the daily mix in the `.env` file, then restart the window.
+
+**Want reels on your phone too?** Telegram is optional. Open PowerShell in the `Instagram-automation` folder, run `npm.cmd run telegram`, and restart the agent.
 
 ## 3. Let it post for you (optional)
 

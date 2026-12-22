@@ -30,6 +30,7 @@ export const openDb = (path: string) => {
     move: (id: number, from: Status[], to: Status) => db.prepare(`UPDATE posts SET status = ?, updated_at = ? WHERE id = ? AND status IN (${from.map(() => '?').join(',')})`).run(to, Date.now(), id, ...from).changes === 1,
     by: (...s: Status[]) => db.prepare(`SELECT * FROM posts WHERE status IN (${s.map(() => '?').join(',')}) ORDER BY id`).all(...s) as Post[],
     onDay: (day: string) => db.prepare('SELECT * FROM posts WHERE day = ? ORDER BY id').all(day) as Post[],
+    latest: (n: number) => db.prepare('SELECT * FROM posts ORDER BY id DESC LIMIT ?').all(n) as Post[],
     recent: (n: number) => db.prepare('SELECT * FROM posts WHERE idea IS NOT NULL ORDER BY id DESC LIMIT ?').all(n) as Post[],
     saveMetrics: (id: number, day: string, data: object) => { db.prepare('INSERT INTO metrics VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET data = excluded.data').run(id, day, JSON.stringify(data)); },
     metrics: (id: number) => { const r = db.prepare('SELECT data FROM metrics WHERE post_id = ? ORDER BY day DESC LIMIT 1').get(id) as {data: string} | undefined; return r ? JSON.parse(r.data) as Record<string, number | null> : null; },

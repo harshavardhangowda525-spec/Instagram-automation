@@ -92,11 +92,13 @@ export class Agent {
     const [cmd, arg] = i.text.toLowerCase().split(/\s+/);
     if (i.replyTo) { const p = db.get(Number(db.kv(`msg:${i.replyTo}`) ?? 0)); if (p) return void (await this.remake(p, `The owner asked for this change: ${i.text}`, i.replyTo)); }
     if (cmd === '/make') return void (await this.say(arg === 'orbit' || arg === 'website' ? this.request(arg) : 'Send /make orbit or /make website.'));
-    if (cmd === '/pause') { db.setKv('paused', 'yes'); return void (await this.say('Paused. Nothing will be made or posted until you send /resume.')); }
+    if (cmd === '/pause') { db.setKv('paused', 'yes'); return void (await this.say('Paused. Nothing will be made or posted until you resume.')); }
     if (cmd === '/resume') { db.setKv('paused', 'no'); return void (await this.say('Running again.')); }
     if (cmd === '/status') return void (await this.say(this.status()));
     await this.say(HELP);
   }
+  /** A change typed on the page. */
+  async change(id: number, text: string) { const p = this.d.db.get(id); if (p) await this.remake(p, `The owner asked for this change: ${text}`, 0); }
   private async remake(p: Post, note: string, message: number) {
     if (p.remakes >= this.d.cfg.maxRemakes) return void (await this.say(`Reel ${p.id} has already been remade ${p.remakes} times, which is the limit. Drop it or send /make ${p.project}.`));
     if (!this.d.db.move(p.id, ['waiting'], 'queued')) return void (await this.say(`Reel ${p.id} is ${p.status}, so it can't be remade.`));

@@ -4,13 +4,13 @@ Makes Instagram posts for Infinity Web & Apps and Orbit as coded motion graphics
 
 **To install it, follow [SETUP.md](SETUP.md).**
 
-Every day it writes reels, checks them against the honesty rules, has a second Claude score still frames, renders the ones that pass, and sends them to you on Telegram. Nothing is posted without your approval.
+Every day it writes reels, checks them against the honesty rules, has a second Claude score still frames, renders the ones that pass, and shows them to you on a page on your PC (Telegram is optional). Nothing is posted without your approval.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `agent/` | The daily agent: writing, rules, review, Telegram, Instagram, schedule |
+| `agent/` | The daily agent: writing, rules, review, approval page, Telegram, Instagram, schedule |
 | `install.ps1`, `agent/setup.ts` | One-command setup for Windows |
 | `scripts/voice.ts` | The spoken voices: narrator, customer and Aria. Runs on your PC, free (Kokoro, Apache 2.0) |
 | `config/facts.md` | The only facts the writer may use. Edit this when Orbit or your offer changes |

@@ -1,0 +1,67 @@
+/** The approval page: http://localhost:4600, on this computer only. Does everything Telegram can, with no account. */
+import {spawn} from 'node:child_process';
+import {randomBytes} from 'node:crypto';
+import {createReadStream, readFileSync, statSync} from 'node:fs';
+import {createServer, type ServerResponse} from 'node:http';
+import {resolve} from 'node:path';
+import {allLines, type Reel} from '../video/daily/spec.ts';
+import type {Agent} from './agent.ts';
+import type {Config} from './config.ts';
+import type {Db, Post} from './db.ts';
+import type {Button, Telegram} from './telegram.ts';
+
+type Out = Pick<Telegram, 'say' | 'video' | 'answer' | 'clearButtons'>;
+/** Where the agent's messages go: the page always, and Telegram too if it is set up. */
+export class Desk implements Out {
+  log: {at: number; text: string}[] = []; toast = ''; tg: Out | null; n = 0;
+  constructor(tg: Out | null) { this.tg = tg; }
+  say = async (text: string, rows?: Button[][]) => {
+    if (!/^Reel \d+\n\nFor:/.test(text)) this.log = [{at: Date.now(), text: text.slice(0, 1500)}, ...this.log].slice(0, 20);
+    return (await this.tg?.say(text, rows).catch((e) => { console.error((e as Error).message); return null; })) ?? {message_id: --this.n};
+  };
+  video = async (path: string, caption: string, rows?: Button[][]) => (await this.tg?.video(path, caption, rows).catch((e) => { console.error((e as Error).message); return null; })) ?? {message_id: --this.n};
+  answer = async (id: string, text = '') => { if (id === 'page') { this.toast = text; return undefined; } return this.tg?.answer(id, text); };
+  clearButtons = async (message: number) => (message > 0 ? this.tg?.clearButtons(message) : undefined);
+}
+const parse = (s: string | null) => { try { return s ? (JSON.parse(s) as {scenes: Reel['scenes']; brief: Record<string, string>}) : null; } catch { return null; } };
+export const viewOf = (p: Post, cfg: Config, direct: boolean) => {
+  const d = parse(p.draft), b = (text: string, a: string) => ({text, data: `${a}:${p.id}:${p.remakes}`});
+  const buttons = p.status === 'waiting' ? [...(direct ? [b(`Post at ${cfg.postAt}`, 'slot'), b('Post now', 'now')] : [b('Approve', 'now')]), b('Remake', 'remake'), b('Drop', 'drop')] : p.status === 'approved' ? [b('Stop this post', 'drop')] : p.status === 'handed' ? [b('I have posted it', 'posted')] : [];
+  return {id: p.id, project: p.project, status: p.status, day: p.day, idea: p.idea, caption: p.caption, scores: p.scores, version: p.remakes, postAt: p.post_at, link: p.permalink, error: ['rejected', 'failed', 'check', 'waiting'].includes(p.status) ? p.error : null,
+    hasVideo: !!p.video && p.status !== 'queued' && p.status !== 'making', canChange: p.status === 'waiting', brief: d?.brief ?? null, voice: d && p.status !== 'queued' && p.status !== 'making' ? allLines({project: p.project, scenes: d.scenes}).flat() : [], buttons};
+};
+const send = (res: ServerResponse, code: number, type: string, body: string | Buffer) => { res.writeHead(code, {'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer'}); res.end(body); };
+
+export const startPage = (o: {agent: Agent; desk: Desk; db: Db; cfg: Config; port: number}) => {
+  const {agent, desk, db, cfg} = o, key = randomBytes(24).toString('hex'), direct = cfg.publishing && !!agent.d.ig;
+  const server = createServer(async (req, res) => {
+    try {
+      // Only this computer, only this page. Another website open in the browser must not be able to approve a post.
+      const port = (server.address() as {port: number}).port, hosts = [`localhost:${port}`, `127.0.0.1:${port}`], origin = req.headers.origin;
+      if (!hosts.includes(req.headers.host ?? '') || (origin && !hosts.some((h) => origin === `http://${h}`))) return send(res, 403, 'text/plain', 'Not allowed');
+      const path = new URL(req.url ?? '/', 'http://x').pathname;
+      if (req.method === 'GET' && path === '/') return send(res, 200, 'text/html; charset=utf-8', readFileSync(resolve('agent/page.html'), 'utf8').replace('__KEY__', key));
+      if (req.method === 'GET' && path === '/font.woff2') return send(res, 200, 'font/woff2', readFileSync(resolve('node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')));
+      if (req.method === 'GET' && path === '/state') return send(res, 200, 'application/json', JSON.stringify({paused: agent.paused(), makeAt: cfg.makeAt, daily: cfg.daily, auto: direct && Object.values(cfg.autoPublish).some(Boolean), log: desk.log, posts: db.latest(30).map((p) => viewOf(p, cfg, direct))}));
+      const v = /^\/video\/(\d+)$/.exec(path);
+      if (req.method === 'GET' && v) {
+        const file = db.get(Number(v[1]))?.video; if (!file) return send(res, 404, 'text/plain', 'No video'); const size = statSync(file).size, r = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? ''), a = r ? Number(r[1]) : 0, z = r?.[2] ? Math.min(Number(r[2]), size - 1) : size - 1;
+        if (a > z) { res.writeHead(416, {'content-range': `bytes */${size}`}); return void res.end(); }
+        res.writeHead(r ? 206 : 200, {'content-type': 'video/mp4', 'accept-ranges': 'bytes', 'content-length': z - a + 1, 'cache-control': 'no-store', 'cross-origin-resource-policy': 'same-origin', ...(r ? {'content-range': `bytes ${a}-${z}/${size}`} : {})}); return void createReadStream(file, {start: a, end: z}).on('error', () => res.destroy()).pipe(res);
+      }
+      if (req.method === 'POST' && path === '/act') {
+        if (req.headers['x-key'] !== key) return send(res, 403, 'text/plain', 'Reload the page');
+        let body = ''; for await (const c of req) { body += c; if (body.length > 5000) return send(res, 413, 'text/plain', 'Too long'); }
+        const j = JSON.parse(body) as {button?: string; text?: string; change?: {id: number; text: string}}, before = desk.log[0]; desk.toast = '';
+        if (typeof j.button === 'string') await agent.handle({kind: 'button', id: 'page', data: j.button, message: 0});
+        else if (j.change && typeof j.change.text === 'string' && j.change.text.trim()) await agent.change(Number(j.change.id), j.change.text.trim().slice(0, 1000));
+        else if (typeof j.text === 'string' && /^\/(make (orbit|website)|pause|resume)$/.test(j.text)) await agent.handle({kind: 'text', text: j.text, replyTo: null});
+        else return send(res, 400, 'text/plain', 'Unknown request');
+        return send(res, 200, 'application/json', JSON.stringify({message: desk.toast || (desk.log[0] !== before ? desk.log[0].text : '')}));
+      }
+      send(res, 404, 'text/plain', 'Not found');
+    } catch (e) { console.error(`page: ${(e as Error).message}`); if (!res.headersSent) send(res, 500, 'text/plain', 'Something went wrong'); else res.destroy(); }
+  });
+  return new Promise<{url: string; key: string; close: () => void}>((ok, no) => { server.once('error', no); server.listen(o.port, '127.0.0.1', () => ok({url: `http://localhost:${(server.address() as {port: number}).port}`, key, close: () => server.close()})); });
+};
+export const openBrowser = (url: string) => { const [c, a] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]] : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]]; spawn(c, a, {stdio: 'ignore', detached: true, windowsHide: true}).on('error', () => undefined).unref(); };

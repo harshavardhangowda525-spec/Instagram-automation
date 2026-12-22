@@ -15,7 +15,7 @@ export const config = {
   publishing: on('PUBLISHING'), igToken: e.INSTAGRAM_ACCESS_TOKEN?.trim() ?? '', igUser: e.INSTAGRAM_BUSINESS_ID?.trim() ?? '',
   igVersion: e.INSTAGRAM_GRAPH_VERSION?.trim() || 'v26.0', aiLabel: on('INSTAGRAM_AI_LABEL', true),
   autoPublish: {orbit: on('AUTO_PUBLISH_ORBIT'), website: on('AUTO_PUBLISH_WEBSITE')} as Record<Project, boolean>,
-  claudeUsd: num('CLAUDE_MAX_USD', 1), samples: num('RENDER_SAMPLES', 5),
+  claudeUsd: num('CLAUDE_MAX_USD', 1), samples: num('RENDER_SAMPLES', 5), port: num('PAGE_PORT', 4600),
 };
 export type Config = typeof config;
 /** Removes secrets from any text before it is logged or sent. */

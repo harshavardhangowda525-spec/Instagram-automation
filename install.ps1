@@ -38,4 +38,4 @@ npm.cmd run setup
 Test-Step 'Setup'
 Start-Process -FilePath (Join-Path $folder 'start-agent.cmd') -WorkingDirectory $folder
 Write-Host ''
-Write-Host 'The agent is running in its own window. In Telegram, send your bot: /make website' -ForegroundColor Green
+Write-Host 'The agent is running in its own window. Your page opens in the browser: http://localhost:4600' -ForegroundColor Green
