@@ -27,6 +27,8 @@ if (-not (Test-Path (Join-Path $env:SystemRoot 'System32\msvcp140_atomic_wait.dl
 
 if (Test-Path (Join-Path $folder '.git')) {
   Set-Location $folder
+  # npm rewrites this file on some PCs, which would block the update. It holds no settings of yours.
+  git checkout -- package-lock.json
   git pull --ff-only origin $branch
   Test-Step 'Updating the agent'
 } else {
