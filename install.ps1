@@ -22,6 +22,9 @@ if (-not (Test-Tool 'git')) { throw 'Git is needed. Install it from https://git-
 if (-not (Test-Tool 'claude')) { Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression; Update-Path }
 if (-not (Test-Tool 'claude')) { throw 'Claude Code did not install. Close this window, open PowerShell again and run this again.' }
 
+# The voice needs Microsoft's Visual C++ runtime.
+if (-not (Test-Path (Join-Path $env:SystemRoot 'System32\msvcp140_atomic_wait.dll'))) { winget install --id Microsoft.VCRedist.2015+.x64 -e --accept-source-agreements --accept-package-agreements }
+
 if (Test-Path (Join-Path $folder '.git')) {
   Set-Location $folder
   git pull --ff-only origin $branch

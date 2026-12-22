@@ -1,9 +1,10 @@
 /** Speech for the reels. Kokoro (Apache 2.0) runs on this computer: no account, no cost per reel. */
-import {spawnSync} from 'node:child_process';
-import {existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import ort from 'onnxruntime-node';
 import {phonemize} from 'phonemizer';
+import bz2 from 'unbzip2-stream';
 import {allLines, type Reel, type Who} from '../video/daily/spec.ts';
 
 export type Clip = {samples: Float32Array; seconds: number};
@@ -11,15 +12,37 @@ export type Clip = {samples: Float32Array; seconds: number};
 export const CAST: Record<Who, {row: number; speed: number}> = {narrator: {row: 16, speed: 1.08}, customer: {row: 34, speed: 1.05}, aria: {row: 2, speed: 1.08}};
 export const RATE = 24000;
 const NAME = 'kokoro-int8-multi-lang-v1_0', DIR = resolve('data/voice', NAME), FILES = ['model.int8.onnx', 'voices.bin', 'tokens.txt'];
-/** Downloads the voice once (about 130 MB). */
+const SHA = '72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653';
+/** Unpacks only the wanted files from a .tar.bz2, in JavaScript: Windows' own tar cannot read bzip2. */
+export const unpack = async (zip: string, wanted: string[]): Promise<Map<string, Buffer>> => {
+  const out = new Map<string, Buffer>(), left = new Set(wanted); let buf: Buffer[] = [], have = 0, need = 512, file = '';
+  const src = createReadStream(zip), tar = src.pipe(bz2()); src.on('error', (e) => tar.emit('error', e));
+  await new Promise<void>((ok, no) => {
+    tar.on('error', no); tar.on('end', ok); tar.on('data', (d: Buffer) => {
+      buf.push(d); have += d.length; if (have < need) return; let b = Buffer.concat(buf);
+      while (b.length >= need) {
+        if (need === 512 && !file) {
+          const name = b.toString('utf8', 0, 100).replace(/\0.*$/s, ''), size = parseInt(b.toString('ascii', 124, 136), 8) || 0; if (!size) { b = b.subarray(512); continue; }
+          file = name || '?'; need = 512 + Math.ceil(size / 512) * 512;
+        } else { const size = parseInt(b.toString('ascii', 124, 136), 8); if (left.delete(file)) out.set(file, Buffer.from(b.subarray(512, 512 + size))); b = b.subarray(need); file = ''; need = 512; }
+      }
+      buf = [b]; have = b.length;
+    });
+  });
+  if (left.size) throw new Error(`missing ${[...left].join(', ')}`); return out;
+};
+/** Downloads the voice once (about 130 MB). A finished download is kept if unpacking stops, so it is not fetched twice. */
 export const ensureVoice = async () => {
-  if (FILES.every((f) => existsSync(join(DIR, f)))) return; const root = resolve('data/voice'), zip = join(root, 'voice.tar.bz2'), tmp = join(root, 'new');
-  console.log('Downloading the voice, once only (130 MB)...'); rmSync(tmp, {recursive: true, force: true}); mkdirSync(tmp, {recursive: true});
-  const r = await fetch(`https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/${NAME}.tar.bz2`); if (!r.ok) throw new Error(`The voice download failed (${r.status})`); writeFileSync(zip, Buffer.from(await r.arrayBuffer()));
-  // Windows' own tar, because another one on the PATH may read C: as a computer name.
-  const tar = process.platform === 'win32' ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
-  const t = spawnSync(tar, ['-xjf', 'voice.tar.bz2', '-C', 'new', ...FILES.map((f) => `${NAME}/${f}`)], {cwd: root, encoding: 'utf8'}); if (t.status !== 0) throw new Error(`The voice could not be unpacked: ${(t.stderr || t.error?.message || '').slice(0, 300)}`);
-  rmSync(DIR, {recursive: true, force: true}); renameSync(join(tmp, NAME), DIR); rmSync(tmp, {recursive: true, force: true}); rmSync(zip, {force: true});
+  if (FILES.every((f) => existsSync(join(DIR, f)))) return; const root = resolve('data/voice'), zip = join(root, 'voice.tar.bz2'), tmp = join(root, 'new'); mkdirSync(root, {recursive: true});
+  const good = () => existsSync(zip) && createHash('sha256').update(readFileSync(zip)).digest('hex') === SHA;
+  if (!good()) {
+    console.log('Downloading the voice, once only (130 MB)...'); const r = await fetch(`https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/${NAME}.tar.bz2`); if (!r.ok) throw new Error(`The voice download failed (${r.status})`);
+    writeFileSync(zip, Buffer.from(await r.arrayBuffer())); if (!good()) { rmSync(zip, {force: true}); throw new Error('The voice download was incomplete or changed. Run setup again.'); }
+  }
+  console.log('Unpacking the voice. This takes a minute or two...');
+  const files = await unpack(zip, FILES.map((f) => `${NAME}/${f}`)).catch((e) => { throw new Error(`The voice could not be unpacked: ${(e as Error).message}`); });
+  rmSync(tmp, {recursive: true, force: true}); mkdirSync(tmp, {recursive: true}); for (const f of FILES) writeFileSync(join(tmp, f), files.get(`${NAME}/${f}`)!);
+  rmSync(DIR, {recursive: true, force: true}); renameSync(tmp, DIR); rmSync(zip, {force: true});
 };
 const ones = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 /** Written text → how a person says it. */
