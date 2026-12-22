@@ -7,7 +7,7 @@ import {lerp, rng} from '../../system/time';
 export type Msg = {text: string; time: string; at: number; x: number; tone?: 'white' | 'lilac' | 'dark'};
 export type Tile = {mesh: THREE.Mesh; w: number; h: number; pose: (t: number) => {x: number; y: number; a: number; speed: number}; landed: number; seed: number};
 
-const TONES = {white: ['#f3f1ec', '#17162a', '#77748a'], lilac: ['#cfc8ff', '#1b1744', '#5d5796'], dark: ['#3b3670', '#f4f2ff', '#a8a3d2'], coral: ['#ff7a55', '#0d0200', '#3a0e02']} as const;
+const TONES = {white: ['#ece9e2', '#090812', '#5d5a70'], lilac: ['#cfc8ff', '#0e0b2b', '#48427e'], dark: ['#3b3670', '#f4f2ff', '#a8a3d2'], coral: ['#ff7a55', '#0d0200', '#3a0e02']} as const;
 export const messageTile = (text: string, time: string, tone: keyof typeof TONES, env: THREE.Texture, scale = 1) => {
   const c = document.createElement('canvas').getContext('2d')!; c.font = '700 60px Jakarta';
   const lines: string[] = []; let line = '';
@@ -19,7 +19,7 @@ export const messageTile = (text: string, time: string, tone: keyof typeof TONES
     lines.forEach((l, i) => k.fillText(l, 50, 58 + i * 72)); k.fillStyle = sub; k.font = '600 32px Jakarta'; k.textAlign = 'right'; k.fillText(time, pw - 44, ph - 34);
   });
   const mesh = new THREE.Mesh(slab(w, h, 0.34 * scale, [0.24, 0.24, 0.24, 0.05].map((r) => r * scale) as [number, number, number, number], 0.055 * scale, 5),
-    new THREE.MeshPhysicalMaterial({map, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.12, envMap: env, envMapIntensity: tone === 'dark' ? 0.9 : 0.5}));
+    new THREE.MeshPhysicalMaterial({map, roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.16, envMap: env, envMapIntensity: tone === 'dark' ? 0.9 : 0.5}));
   mesh.castShadow = mesh.receiveShadow = true;
   return {mesh, w, h};
 };

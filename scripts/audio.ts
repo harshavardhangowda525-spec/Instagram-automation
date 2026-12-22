@@ -77,7 +77,7 @@ const lightsOn = () => {
   whoosh(m, T.search - 0.1, 0.6, 0.55, 300, 1800, 0.6, 0.2, 0); const q = L.copy.query.length; for (let i = 0; i < q; i++) key(m, T.search + 0.38 + (i / q) * (T.typed - T.search - 0.38) + r() * 0.02);
   [T.r1, T.r2, T.r3].forEach((t, i) => pop(m, t, 71 + i * 3, 0.34)); boom(m, T.miss, 0.85, 34); bell(m, T.miss, 52, 0.22, 0, 0.6); bell(m, T.miss + 0.02, 53, 0.2, 0, 0.6);
   whoosh(m, T.build - 0.1, 0.5, 0.5, 400, 2200); T.blocks.forEach((t, i) => { whoosh(m, t - 0.05, 0.28, 0.28, 900, 2400, 0.85); clack(m, t + 0.2, 0.6, [196, 247, 294, 370][i], 0); kick(m, t + 0.2, 0.55); bell(m, t + 0.2, [64, 68, 71, 76][i], 0.13, 0, 0.5); });
-  riser(m, T.charge, T.on - T.charge, 0.75, 52); pop(m, T.live, 88, 0.35); bell(m, T.live, 88, 0.16, 0, 0.6); whoosh(m, T.live + 0.1, 0.42, 0.6, 2200, 300, 0.7, 0, 0);
+  riser(m, T.charge, T.live - T.charge, 0.45, 52); whoosh(m, T.again, 0.45, 0.45, 2000, 500); pop(m, T.again + 0.42, 83, 0.4); bell(m, T.again + 0.46, 88, 0.16, 0, 0.8); riser(m, T.again + 0.4, T.on - T.again - 0.4, 0.7, 52); pop(m, T.live, 88, 0.35); bell(m, T.live, 88, 0.16, 0, 0.6); whoosh(m, T.on - 0.45, 0.42, 0.6, 2200, 300, 0.7, 0, 0);
   for (const [a, d] of [[0, 0.07], [0.14, 0.05], [0.3, 0.06]] as const) { zap(m, T.on + a, d + 0.04, 0.55); clack(m, T.on + a, 0.3, 900, 0); }
   const F = T.on + 0.42; zap(m, F, 0.3, 0.4); boom(m, F, 1.35, 35); clang(m, F, 0.16); pad(m, F - 0.02, T.price - F + 0.3, [40, 52, 59, 64, 68, 71], 0.85, (t) => 500 + 3200 * exp(t, 1.6), 0.02, 0.5); [76, 80, 83, 88, 92, 95].forEach((n, i) => bell(m, F + i * 0.085, n, 0.13, (i - 2.5) * 0.3, 1.1));
   { let p = 0; m.voice(F, T.price - F, (t) => { p += 100 / SR; return Math.sin(TAU * p) * 0.03 + Math.sin(TAU * p * 2) * 0.02; }, {gain: 1}); }

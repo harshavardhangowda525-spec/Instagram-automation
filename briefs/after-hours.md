@@ -6,7 +6,7 @@
 4. **Proof on screen:** Orbit's real website-chat behaviour: Aria answers, offers a free slot and books it. This is covered by `apps/api/test/aria.e2e-spec.ts` in the Orbit repo.
 5. **The visual idea:** messages become physical tiles that bury a closed shutter. Then the shutter flies open, the tiles are pulled into Orbit's ring, and one calm chat is left.
 
-**Signature shot:** the shutter opens and the wall of messages becomes the ring (8.7 to 11.3 s).
+**Signature shot:** the shutter opens and the wall of messages becomes the ring (8.8 to 11.3 s).
 
 **Honesty checks**
 - Labelled "Coming soon". The shop and messages are labelled as examples.

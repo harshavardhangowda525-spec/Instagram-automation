@@ -38,7 +38,7 @@ export const drawChat = (s: ChatScript) => (c: CanvasRenderingContext2D, t: numb
     c.fillStyle = '#5b4ce0'; c.font = '800 34px Jakarta'; c.fillText('Booked', 246, 78); c.fillStyle = '#17162a'; c.font = '800 56px Jakarta'; c.fillText(s.booked[0], 246, 146); c.fillStyle = '#4b4768'; c.font = '700 42px Jakarta'; c.fillText(s.booked[1], 246, 212); c.restore();
   }
   // reply bar
-  c.fillStyle = '#1f1b4a'; rr(c, 40, h - 176, w - 80, 104, 52); c.fill(); c.strokeStyle = 'rgba(200,190,255,.25)'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#a19bcb'; c.font = '600 36px Jakarta'; c.fillText('Aria is replying', 92, h - 122);
+  c.fillStyle = '#1f1b4a'; rr(c, 40, h - 176, w - 80, 104, 52); c.fill(); c.strokeStyle = 'rgba(200,190,255,.25)'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#a19bcb'; c.font = '600 36px Jakarta'; c.fillText(t > s.at.booked ? 'Booked by Aria' : t > s.at.typing && t < s.at.m2 ? 'Aria is replying' : 'Message', 92, h - 122);
   c.fillStyle = '#6a5af0'; c.beginPath(); c.arc(w - 96, h - 124, 40, 0, 7); c.fill();
   c.fillStyle = 'rgba(255,255,255,.7)'; rr(c, w / 2 - 130, h - 34, 260, 9, 5); c.fill();
 };

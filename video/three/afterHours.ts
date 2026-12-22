@@ -1,7 +1,7 @@
 /** Shot: a closed shop, a wall of unanswered messages, and the moment Orbit opens it. */
 import * as THREE from 'three';
 import type {ShotFactory} from './engine';
-import {studioEnv} from './materials';
+import {canvasTexture, studioEnv} from './materials';
 import {makePhone} from './phone';
 import {drawChat} from './parts/chatScreen';
 import {makePile, messageTile} from './parts/messagePile';
@@ -21,13 +21,16 @@ export const afterHours: ShotFactory<Record<string, never>> = ({renderer}) => {
   scene.add(lamp, lamp.target, fill, rim, rim.target, amb);
 
   const shutter = makeShutter(env, 'CLOSED'); scene.add(shutter);
+  // Light spilling under the rising shutter.
+  const spillMap = canvasTexture(8, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#fff'); g.addColorStop(0.12, '#c9c0ff'); g.addColorStop(0.45, '#3a2f8a'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+  const spill = new THREE.Mesh(new THREE.PlaneGeometry(9, 3.2), new THREE.MeshBasicMaterial({map: spillMap, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false})); spill.position.set(0, -6.5 - 1.75, -0.1); shutter.add(spill);
   const FLOOR = -4.55;
   const pile = makePile(messages, env, FLOOR, 2.75, 7.2); pile.forEach((p) => scene.add(p.mesh));
   const last = messageTile(lastMessage.text, lastMessage.time, 'coral', env, 1.16); scene.add(last.mesh);
 
   const inside = makeInterior(); scene.add(inside);
   const space = makeSpace(), planet = makePlanet(env); planet.group.position.set(0, 0.5, -7); scene.add(space.group, planet.group);
-  const phone = makePhone(drawChat({...chat, shop: 'Glow Studio (example)', at: {m1: T.msg1, typing: T.typing, m2: T.msg2, m3: T.msg3, booked: T.booked}}), env); scene.add(phone.group);
+  const phone = makePhone(drawChat({...chat, shop: 'Orbit, for Glow Studio (example)', at: {m1: T.msg1, typing: T.typing, m2: T.msg2, m3: T.msg3, booked: T.booked}}), env); scene.add(phone.group);
 
   // Where every tile lives once it is a moon in the ring.
   const all = [...pile.map((p, i) => ({mesh: p.mesh, seed: p.seed, i, last: false})), {mesh: last.mesh, seed: 0.5, i: pile.length, last: true}];
@@ -51,13 +54,13 @@ export const afterHours: ShotFactory<Record<string, never>> = ({renderer}) => {
     look.set(keys(t, [[0, 0.15], [2.6, 0, ease.soft]]), keys(t, [[0, 0.1], [2.6, 0, ease.soft], [6.2, 0, ease.soft], [6.75, 0.35, ease.out], [T.gathered, 0.2, ease.inOut], [T.end + 0.6, -0.55, ease.inOut]]), t < T.open ? 0 : lerp(0, -7, ease.inOut(seg(t, T.open, T.gathered))));
     camera.position.copy(camPos); camera.up.set(kick * 0.05 + keys(t, [[T.open, 0], [10, 0.16, ease.inOut], [T.gathered + 0.4, 0, ease.inOut]]), 1, 0); camera.lookAt(look);
     // --- shutter: slams shut at the start, flies open for Orbit
-    const drop = ease.in(seg(t, -0.3, T.slam)), up = ease.in(seg(t, T.open, T.open + 0.62));
-    shutter.position.y = lerp(6.6, 1.8, drop) + shake(t - T.slam, 0.12, 0.8, 11) + up * 17 + shake(t - T.last, 0.03, 2); shutter.visible = up < 1; inside.visible = t < T.slam + 0.1;
+    const drop = ease.in(seg(t, -1.8, T.slam)), up = ease.inOut(seg(t, T.open + 0.2, T.open + 1.55));
+    shutter.position.y = lerp(6.6, 1.8, drop) + shake(t - T.slam, 0.12, 0.8, 11) + up * 17 + shake(t - T.last, 0.03, 2); shutter.visible = up < 1; spill.visible = up > 0; inside.visible = t < T.slam + 0.1;
     // --- tiles
     const open = t >= T.open - 0.05;
     planet.group.visible = space.group.visible = open; space.defocus(keys(t, [[T.gathered, 0], [T.gathered + 0.6, 1], [T.phoneOut, 1], [T.phoneOut + 0.5, 0]]));
     const settle = ease.out(seg(t, T.end - 0.2, T.end + 1));
-    planet.group.scale.setScalar(lerp(0.4, 1, ease.out(seg(t, T.open, T.gathered))) * lerp(1, 0.94, settle)); planet.group.position.y = lerp(0.5, 1.75, settle);
+    planet.group.scale.setScalar(lerp(0.4, 1, ease.out(seg(t, T.open, T.gathered))) * lerp(1, 0.94, settle) * keys(t, [[T.phoneIn + 0.2, 1], [T.phoneIn + 1, 0.5, ease.inOut], [T.phoneOut, 0.5], [T.end + 0.4, 1, ease.out]])); planet.group.position.y = lerp(0.5, 1.75, settle);
     planet.lean.rotation.z = 0.42 + (1 - ease.out(seg(t, T.open, T.gathered + 0.6))) * -1.1; planet.ball.rotation.y = t * 0.22;
     planet.ring.scale.setScalar(Math.max(0.001, spring(t - T.gathered + 0.25, 1.4, 0.55))); planet.ring.visible = t > T.gathered - 0.25;
     planet.moon.position.set(Math.cos(t * 0.55 - 0.9) * planet.ringR, Math.sin(t * 0.55 - 0.9) * planet.ringR, 0); planet.moon.scale.setScalar(Math.max(0.001, spring(t - T.gathered, 1.6, 0.5)));
@@ -78,11 +81,11 @@ export const afterHours: ShotFactory<Record<string, never>> = ({renderer}) => {
     // --- phone
     const pin = spring(t - T.phoneIn, 0.62, 0.72), pout = ease.in(seg(t, T.phoneOut, T.phoneOut + 0.5));
     phone.group.visible = t > T.phoneIn && pout < 1;
-    phone.group.position.set(0, lerp(-6.8, -0.62, pin) - pout * 7 + Math.sin(t * 1.1) * 0.03, 0.4); phone.group.rotation.set(lerp(-0.75, -0.03, pin) - pout * 0.9, lerp(-3.5, keys(t, [[T.phoneIn, -0.2], [T.phoneOut, 0.13, ease.soft]]), pin), lerp(0.4, 0, pin));
+    phone.group.position.set(0, lerp(-6.8, -0.62, pin) - pout * 7 + Math.sin(t * 1.1) * 0.03, 0.4); phone.group.rotation.set(lerp(-0.75, -0.03, pin) - pout * 0.9, lerp(-0.95, keys(t, [[T.phoneIn, -0.2], [T.phoneOut, 0.13, ease.soft]]), pin), lerp(0.4, 0, pin));
     // --- light
-    const night = 1 - ease.inOut(seg(t, T.open, T.open + 0.8)), hush = keys(t, [[T.last, 1], [T.last + 0.25, 0.42, ease.out], [T.open, 0.42]]);
+    const night = 1 - ease.inOut(seg(t, T.open + 0.3, T.open + 1.4)), hush = keys(t, [[T.last, 1], [T.last + 0.25, 0.42, ease.out], [T.open, 0.42]]);
     const flick = t < T.slam + 0.3 ? 0.82 + 0.18 * Math.sin(t * 61) : 1;
-    lamp.position.set(-6.4 + (s.u - 0.5) * 0.9, 7.6 + (s.v - 0.5) * 0.9, 9); lamp.target.position.set(0, -0.6, 0); lamp.intensity = lerp(210, 330 * (t < T.last ? 1 : lerp(hush, 1, 0.35)) * flick, night);
+    lamp.position.set(-6.4 + (s.u - 0.5) * 0.9, 7.6 + (s.v - 0.5) * 0.9, 9); lamp.target.position.set(0, -0.6, 0); lamp.intensity = lerp(210, 290 * (t < T.last ? 1 : lerp(hush, 1, 0.35)) * flick, night);
     lamp.color.set('#ffa257').lerp(new THREE.Color('#fff1e4'), 1 - night); if (night < 1) { lamp.position.lerp(v1.set(-7 + (s.u - 0.5) * 1.4, 7 + (s.v - 0.5) * 1.4, 5), 1 - night); lamp.target.position.lerp(v1.set(0, 0.6, -7), 1 - night); lamp.intensity = lerp(400, lamp.intensity, night); }
     lamp.target.updateMatrixWorld();
     fill.position.set(6, 3, 6); fill.intensity = lerp(0.12, 0.7 * hush, night); rim.position.set(5, -3, -14); rim.target.position.set(0, 0.5, -7); rim.target.updateMatrixWorld(); rim.intensity = lerp(2.4, 0, night);
@@ -91,7 +94,7 @@ export const afterHours: ShotFactory<Record<string, never>> = ({renderer}) => {
   return {
     scene, camera, update, perFrame: (t) => { if (t > T.phoneIn - 0.1 && t < T.end + 0.2) phone.paint(t); },
     lens: (t) => ({focus: keys(t, [[6.2, 16.7], [6.75, 11], [8.7, 10.1], [T.gathered - 0.3, 15.2, ease.inOut], [T.gathered + 0.6, 9.2, ease.inOut], [T.phoneOut, 8.7], [T.phoneOut + 0.5, 14.8, ease.inOut]]), aperture: keys(t, [[6.2, 0.05], [6.8, 0.17], [8.7, 0.17], [9.4, 0.05], [T.gathered, 0.06], [T.gathered + 0.7, 0.12], [T.phoneOut, 0.12], [T.end, 0.05]])}),
-    look: (t) => ({exposure: 1.05, bloom: keys(t, [[T.open, 0.45], [T.open + 0.45, 1.4, ease.out], [T.gathered, 0.6, ease.out]]), saturation: 1.06, vignette: 0.55}),
+    look: (t) => ({exposure: 1.05, bloom: keys(t, [[T.open, 0.45], [T.open + 0.6, 0.9, ease.out], [T.gathered, 0.6, ease.out]]), saturation: 1.06, vignette: 0.55}),
     sampling: (t) => (t > T.open && t < T.gathered + 0.7) || (t > T.last - 0.3 && t < T.last) || t < T.slam + 0.05 || (t > T.phoneOut && t < T.end + 0.4) ? 1.6 : 1,
     shutter: 0.6,
   };

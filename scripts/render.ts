@@ -35,7 +35,7 @@ for (let i = 0; i < todo.length;) {
   i = j + 1;
 }
 rmSync(serveUrl, {recursive: true, force: true});
-const out = `out/${id}.mp4`, cover = opt('cover', id === 'after-hours' ? 7.6 : 12);
+const out = `out/${id}.mp4`, cover = opt('cover', id === 'after-hours' ? 7.6 : 13.6);
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(composition.fps), '-i', `${dir}/%05d.png`, '-i', `public/audio/${id}.wav`, '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-maxrate', '22M', '-bufsize', '40M', '-profile:v', 'high', '-g', '30', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', '-shortest', out]);
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', name(Math.round(cover * composition.fps)), '-q:v', '2', `out/${id}-cover.jpg`]);
 console.log(`Saved ${out} and out/${id}-cover.jpg`);
