@@ -1,3 +1,4 @@
+// Remotion's bundled ffmpeg has no fps filter, so frames are picked with -r.
 /** Turns a draft into sound, video and review frames, using only what npm install brings. */
 import {spawn} from 'node:child_process';
 import {existsSync, mkdirSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
@@ -19,7 +20,7 @@ export const renderReel = async (id: number, reel: Reel, samples: number, scale3
   try {
     dailySound(reel, join('public', wav)); writeFileSync(props, JSON.stringify({reel, audio: wav, samples, scale3d}));
     await remotion(['render', 'video/index.ts', 'daily', video, `--props=${props}`, '--image-format=jpeg', '--jpeg-quality=95', '--video-bitrate=10M', '--color-space=bt709', '--log=error'], 4 * 3_600_000);
-    await remotion(['ffmpeg', '-y', '-v', 'error', '-i', video, '-vf', 'fps=2,scale=540:-2', '-q:v', '4', join(frames, 'f%03d.jpg')], 300_000);
+    await remotion(['ffmpeg', '-y', '-v', 'error', '-i', video, '-vf', 'scale=540:960', '-r', '2', '-q:v', '4', join(frames, 'f%03d.jpg')], 300_000);
   } finally { rmSync(join('public', wav), {force: true}); }
   if (!existsSync(video) || !readdirSync(frames).length) throw new Error('The video was not created'); return {video, frames};
 };

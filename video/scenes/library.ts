@@ -47,7 +47,7 @@ export const planetReveal: ShotFactory<{y?: number}> = ({renderer}, {y = 1}) => 
 };
 const phoneScene = (draw: (c: CanvasRenderingContext2D, t: number) => void): ShotFactory<unknown> => ({renderer}) => {
   const b = base(renderer), space = makeSpace(), phone = makePhone(draw, b.env); space.defocus(1); b.scene.add(space.group, phone.group);
-  return {scene: b.scene, camera: b.camera, perFrame: phone.paint, lens: () => ({focus: 9.8, aperture: 0.1}), sampling: (t) => (t < 0.9 ? 1.5 : 1), update: (t, s) => { b.lamp.color.set('#fff1e4'); b.light(s); const p = spring(t, 0.62, 0.72); phone.group.position.set(0, lerp(-6.8, -0.55, p) + Math.sin(t * 1.1) * 0.03, 0); phone.group.rotation.set(lerp(-0.75, -0.03, p), lerp(-3.5, keys(t, [[0, -0.2], [6, 0.13, ease.soft]]), p), lerp(0.4, 0, p)); b.aim([0, 0, 10], [0, 0, 0]); }};
+  return {scene: b.scene, camera: b.camera, perFrame: phone.paint, lens: () => ({focus: 9.8, aperture: 0.1}), sampling: (t) => (t < 0.9 ? 1.5 : 1), update: (t, s) => { b.lamp.color.set('#fff1e4'); b.light(s); const p = spring(t, 0.62, 0.72); phone.group.position.set(0, lerp(-6.8, -0.8, p) + Math.sin(t * 1.1) * 0.03, 0); phone.group.rotation.set(lerp(-0.75, -0.03, p), lerp(-3.5, keys(t, [[0, -0.2], [6, 0.13, ease.soft]]), p), lerp(0.4, 0, p)); b.aim([0, 0, 10], [0, 0, 0]); }};
 };
 /** 5. A phone spins up and an Orbit conversation plays out. Only script behaviour that works in the app. */
 export const phoneChat: ShotFactory<ChatScript> = (ctx, script) => phoneScene(drawChat(script))(ctx, null);
