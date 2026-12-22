@@ -8,7 +8,10 @@ import type {Db, Post} from './db.ts';
 import type {Instagram} from './instagram.ts';
 import type {Button, Incoming, Telegram} from './telegram.ts';
 
-type Deps = {cfg: Config; db: Db; tg: Pick<Telegram, 'say' | 'video' | 'answer' | 'clearButtons'>; ig: Instagram | null; claude: Runner; render: (id: number, r: Reel, samples: number) => Promise<string>; frames: (id: number, r: Reel) => Promise<{dir: string; spoken: string}>; work: string; now?: () => Date; wait?: (ms: number) => Promise<void>};
+type Deps = {cfg: Config; db: Db; tg: Pick<Telegram, 'say' | 'video' | 'answer' | 'clearButtons'>; ig: Instagram | null; claude: Runner; render: (id: number, r: Reel, samples: number, on?: Progress) => Promise<string>; frames: (id: number, r: Reel, on?: Progress) => Promise<{dir: string; spoken: string}>; work: string; notify?: (kind: 'started' | 'ready' | 'live' | 'problem', p: Post) => void; now?: () => Date; wait?: (ms: number) => Promise<void>};
+export type Progress = (done: number, total: number) => void;
+/** What the agent is doing this second. Every value is measured, never guessed: a step with no count has done 0 of 0. */
+export type Live = {id: number; project: Project; stage: 'write' | 'stills' | 'check' | 'render' | 'post'; text: string; done: number; total: number; round: number; since: number};
 const pad = (n: number) => String(n).padStart(2, '0');
 export const dayOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const timeOf = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -21,21 +24,26 @@ export const HELP = `I make reels every day and send them here. Nothing is poste
 To change a reel, press Remake, or reply to it and say what to change.`;
 
 export class Agent {
-  d: Deps; busy = false; publishing = false;
+  d: Deps; busy = false; publishing = false; live: Live | null = null;
   constructor(d: Deps) { this.d = d; }
   now = () => this.d.now?.() ?? new Date();
   paused = () => this.d.db.kv('paused') === 'yes';
   private say = (t: string, rows?: Button[][]) => this.d.tg.say(t, rows).catch((e) => { console.error(redact((e as Error).message)); return null; });
+
+  private step(p: Post, stage: Live['stage'], text: string, round = 0): Progress { const l: Live = {id: p.id, project: p.project, stage, text, done: 0, total: 0, round, since: Date.now()}; this.live = l; return (done, total) => { l.done = done; l.total = total; }; }
+  /** The daily start time. Set on the page; until then, MAKE_AT. */
+  makeAt = () => this.d.db.kv('makeAt') ?? this.d.cfg.makeAt;
+  setMakeAt(t: string) { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(t)) return 'That is not a time.'; this.d.db.setKv('makeAt', t); return `New reels will start at ${t} every day.${this.d.db.kv('planned') === dayOf(this.now()) ? ' Today\'s have already started, so this begins tomorrow.' : ''}`; }
 
   /** After a crash or a restart: redo unfinished work, and find out what happened to a half-done post. */
   async recover() {
     for (const p of this.d.db.by('making')) this.d.db.set(p.id, {status: 'queued'});
     for (const p of this.d.db.by('publishing')) await this.settle(p, 'The agent stopped while posting.');
   }
-  /** Adds today's posts once, at or after MAKE_AT. If the computer was off at that time, it catches up. */
+  /** Adds today's posts once, at or after the start time. If the computer was off at that time, it catches up. */
   plan() {
-    const {db, cfg} = this.d, now = this.now(), day = dayOf(now); if (this.paused() || timeOf(now) < cfg.makeAt || db.kv('planned') === day) return;
-    db.setKv('planned', day); for (const project of cfg.daily.slice(0, Math.max(0, cfg.maxPerDay - db.onDay(day).length))) db.add({project, source: 'schedule', day});
+    const {db, cfg} = this.d, now = this.now(), day = dayOf(now); if (this.paused() || timeOf(now) < this.makeAt() || db.kv('planned') === day) return;
+    db.setKv('planned', day); for (const project of cfg.daily.slice(0, Math.max(0, cfg.maxPerDay - db.onDay(day).length))) { const p = db.add({project, source: 'schedule', day}); if (project === cfg.daily[0]) this.d.notify?.('started', p); }
   }
   request(project: Project, note?: string): string {
     const day = dayOf(this.now()); if (this.d.db.onDay(day).length >= this.d.cfg.maxPerDay) return `That would be more than ${this.d.cfg.maxPerDay} reels today, which is the limit.`;
@@ -49,25 +57,25 @@ export class Agent {
       if (p.tries >= 3) throw new Error(p.error ?? 'it stopped 3 times without finishing');
       db.set(p.id, {status: 'making', tries: p.tries + 1}); let note = p.note, best: {draft: Draft; scores: string} | null = null, why = '';
       for (let round = 0; round <= cfg.maxRemakes; round++) {
-        const draft = await writeDraft(this.d.claude, p.project, this.past(p.id), note, this.d.work); db.set(p.id, {idea: draft.idea, draft: JSON.stringify(draft)});
-        const f = await this.d.frames(p.id, {project: p.project, scenes: draft.scenes}), s = await reviewFrames(this.d.claude, f.dir, JSON.stringify(draft.scenes), f.spoken);
+        this.step(p, 'write', round ? 'Rewriting it to fix what the review found' : 'Writing the script and the caption', round); const draft = await writeDraft(this.d.claude, p.project, this.past(p.id), note, this.d.work); db.set(p.id, {idea: draft.idea, draft: JSON.stringify(draft)});
+        const f = await this.d.frames(p.id, {project: p.project, scenes: draft.scenes}, this.step(p, 'stills', 'Recording the voices and drawing test pictures', round)); this.step(p, 'check', 'Scoring the test pictures', round); const s = await reviewFrames(this.d.claude, f.dir, JSON.stringify(draft.scenes), f.spoken);
         const scores = MARKS.map((k) => `${k} ${s[k]}`).join(', ');
         if (passes(s)) { best = {draft, scores}; break; }
         why = `${scores}. ${s.fixes.join(' ')}`; note = `${p.note ? `${p.note}\n` : ''}Your last version, as JSON: ${JSON.stringify(draft)}\nThe reviewer scored it ${scores}. Fix: ${s.fixes.join(' ')}`;
       }
       if (!best) { db.set(p.id, {status: 'rejected', error: why.slice(0, 1500)}); await this.say(`Reel ${p.id} (${p.project}) was dropped. It didn't reach 8 out of 10 after ${cfg.maxRemakes} remakes.\n\nLast scores: ${why}`); return; }
-      const video = await this.d.render(p.id, {project: p.project, scenes: best.draft.scenes}, cfg.samples), auto = cfg.autoPublish[p.project] && cfg.publishing && !!this.d.ig;
+      const video = await this.d.render(p.id, {project: p.project, scenes: best.draft.scenes}, cfg.samples, this.step(p, 'render', 'Making the full video')), auto = cfg.autoPublish[p.project] && cfg.publishing && !!this.d.ig;
       const q = db.set(p.id, {status: auto ? 'approved' : 'waiting', draft: JSON.stringify(best.draft), idea: best.draft.idea, caption: fullCaption(best.draft), video, scores: best.scores, post_at: auto ? this.slot() : null, error: null});
-      await this.show(q, best.draft, auto);
+      await this.show(q, best.draft, auto); this.d.notify?.('ready', q);
     } catch (e) {
       const m = redact((e as Error).message), again = p.tries + 1 < 3; db.set(p.id, {status: again ? 'queued' : 'failed', error: m.slice(0, 1500)});
-      if (!again) await this.say(`Reel ${p.id} (${p.project}) failed 3 times, so I stopped.\n\n${m.slice(0, 800)}`); else console.error(`reel ${p.id}: ${m}`);
-    } finally { this.busy = false; }
+      if (!again) this.d.notify?.('problem', p); if (!again) await this.say(`Reel ${p.id} (${p.project}) failed 3 times, so I stopped.\n\n${m.slice(0, 800)}`); else console.error(`reel ${p.id}: ${m}`);
+    } finally { this.busy = false; if (this.live?.stage !== 'post') this.live = null; }
   }
   private past = (skip: number): Past[] => this.d.db.recent(25).filter((x) => x.id !== skip).map((x) => { const m = this.d.db.metrics(x.id), r = m && Object.entries(m).filter(([, v]) => v !== null).map(([k, v]) => `${k} ${v}`).join(', '); return {idea: x.idea!, project: x.project, result: r || undefined}; });
   private async show(p: Post, d: Draft, auto: boolean) {
     const b = (text: string, a: string) => ({text, data: `${a}:${p.id}:${p.remakes}`}), direct = this.d.cfg.publishing && !!this.d.ig;
-    const sent = await this.d.tg.video(p.video!, `Reel ${p.id} for ${p.project}\nScores: ${p.scores}`, auto ? [[b('Stop this post', 'drop')]] : [direct ? [b(`Post at ${this.d.cfg.postAt}`, 'slot'), b('Post now', 'now')] : [b('Approve', 'now')], [b('Remake', 'remake'), b('Drop', 'drop')]]);
+    const sent = await this.d.tg.video(p.video!, `Reel ${p.id} for ${p.project}\nScores: ${p.scores}`, auto ? [[b('Stop this post', 'drop')]] : [direct ? [b('Approve and post', 'now'), b(`Post at ${this.d.cfg.postAt}`, 'slot')] : [b('Approve', 'now')], [b('Remake', 'remake'), b('Drop', 'drop')]]);
     this.d.db.setKv(`msg:${sent.message_id}`, String(p.id));
     await this.say(`Reel ${p.id}\n\nFor: ${d.brief.who}\nMessage: ${d.brief.takeaway}\nAction: ${d.brief.action}\nProof: ${d.brief.proof}\nIdea: ${d.brief.visual}\n\nVoice:\n${allLines({project: p.project, scenes: d.scenes}).flat().map((l) => `${l.who}: ${l.text}`).join('\n')}\n\nCaption:\n${p.caption}${auto ? `\n\nAuto-publish is on for ${p.project}. This goes out at ${this.d.cfg.postAt} unless you stop it.` : ''}`);
   }
@@ -106,7 +114,7 @@ export class Agent {
   }
   status() {
     const {db, cfg} = this.d, today = db.onDay(dayOf(this.now())), open = db.by('queued', 'making', 'waiting', 'approved', 'publishing', 'handed', 'check');
-    return [this.paused() ? 'Paused.' : `Running. New reels at ${cfg.makeAt}: ${cfg.daily.join(', ')}.`, `Posting: ${cfg.publishing && this.d.ig ? 'by me, after you approve' : 'by hand'}.`, `Made or asked for today: ${today.length} of ${cfg.maxPerDay}.`, '', ...(open.length ? open.map((p) => `Reel ${p.id}, ${p.project}: ${p.status}${p.status === 'approved' && p.post_at ? ` for ${dayOf(new Date(p.post_at))} ${timeOf(new Date(p.post_at))}` : ''}`) : ['Nothing in progress.'])].join('\n');
+    return [this.paused() ? 'Paused.' : `Running. New reels at ${this.makeAt()}: ${cfg.daily.join(', ')}.`, `Posting: ${cfg.publishing && this.d.ig ? 'by me, after you approve' : 'by hand'}.`, `Made or asked for today: ${today.length} of ${cfg.maxPerDay}.`, '', ...(open.length ? open.map((p) => `Reel ${p.id}, ${p.project}: ${p.status}${p.status === 'approved' && p.post_at ? ` for ${dayOf(new Date(p.post_at))} ${timeOf(new Date(p.post_at))}` : ''}`) : ['Nothing in progress.'])].join('\n');
   }
 
   async publishDue() {
@@ -118,30 +126,30 @@ export class Agent {
         if (now - p.post_at > LATE) { db.set(p.id, {status: 'waiting', post_at: null}); await this.say(`Reel ${p.id} missed its time because the agent was off. I haven't posted it.`, [[{text: `Post at ${cfg.postAt}`, data: `slot:${p.id}:${p.remakes}`}, {text: 'Post now', data: `now:${p.id}:${p.remakes}`}], [{text: 'Drop', data: `drop:${p.id}:${p.remakes}`}]]); continue; }
         if (db.move(p.id, ['approved'], 'publishing')) await this.publish(db.get(p.id)!);
       }
-    } finally { this.publishing = false; }
+    } finally { this.publishing = false; if (this.live?.stage === 'post') this.live = null; }
   }
   /** Nothing is live until the last call. Any doubt about that call goes to settle(), which looks before it speaks. */
   private async publish(p: Post) {
     const {db, cfg} = this.d, ig = this.d.ig!, wait = this.d.wait ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
     try {
-      if (!p.video || !existsSync(p.video)) throw new Error('the video file is missing');
+      this.step(p, 'post', 'Uploading the video to Instagram'); if (!p.video || !existsSync(p.video)) throw new Error('the video file is missing');
       if ((await ig.room()) < 1) throw new Error('Instagram says the daily posting limit is reached');
-      const c = await ig.container(p.caption!, cfg.aiLabel, 1200); db.set(p.id, {container_id: c}); await ig.upload(c, p.video);
+      const c = await ig.container(p.caption!, cfg.aiLabel, 1200); db.set(p.id, {container_id: c}); await ig.upload(c, p.video); this.step(p, 'post', 'Uploaded. Instagram is preparing it');
       let s = await ig.state(c); for (let i = 0; i < 60 && (s.state === 'IN_PROGRESS' || s.state === 'unknown'); i++) { await wait(10_000); s = await ig.state(c); }
       if (s.state !== 'FINISHED') throw new Error(`Instagram did not accept the video: ${s.detail}`);
-    } catch (e) { const m = redact((e as Error).message); db.set(p.id, {status: 'waiting', post_at: null, container_id: null, error: m}); await this.say(`Reel ${p.id} was not posted: ${m}\n\nNothing went live. Try again when you're ready.`, [[{text: 'Try again now', data: `now:${p.id}:${p.remakes}`}, {text: 'Drop', data: `drop:${p.id}:${p.remakes}`}]]); return; }
-    try { await this.live(p.id, await ig.publish(db.get(p.id)!.container_id!)); } catch (e) { await this.settle(db.get(p.id)!, (e as Error).message); }
+    } catch (e) { const m = redact((e as Error).message); db.set(p.id, {status: 'waiting', post_at: null, container_id: null, error: m}); this.d.notify?.('problem', p); await this.say(`Reel ${p.id} was not posted: ${m}\n\nNothing went live. Try again when you're ready.`, [[{text: 'Try again now', data: `now:${p.id}:${p.remakes}`}, {text: 'Drop', data: `drop:${p.id}:${p.remakes}`}]]); return; }
+    this.step(p, 'post', 'Publishing it and checking that it is live'); try { await this.wentLive(p.id, await ig.publish(db.get(p.id)!.container_id!)); } catch (e) { await this.settle(db.get(p.id)!, (e as Error).message); }
   }
-  private async live(id: number, media: string) {
-    this.d.db.set(id, {status: 'published', media_id: media, error: null}); const link = await this.d.ig!.permalink(media).catch(() => null); if (link) this.d.db.set(id, {permalink: link});
+  private async wentLive(id: number, media: string) {
+    this.d.db.set(id, {status: 'published', media_id: media, error: null}); const link = await this.d.ig!.permalink(media).catch(() => null); if (link) this.d.db.set(id, {permalink: link}); this.d.notify?.('live', this.d.db.get(id)!);
     await this.say(link ? `Reel ${id} is live: ${link}` : `Reel ${id} is posted. Instagram hasn't given me its link yet.`);
   }
   /** Finds out whether a post went live. Never publishes, so it can never post twice. */
   private async settle(p: Post, why: string) {
     const {db, ig} = this.d; let found: {id: string} | null = null, state = 'unknown';
     if (ig) { found = await ig.find(p.caption ?? '', p.updated_at - 3_600_000).catch(() => null); if (p.container_id) state = (await ig.state(p.container_id)).state; }
-    if (found) return this.live(p.id, found.id);
-    db.set(p.id, {status: 'check', error: redact(why).slice(0, 1000)});
+    if (found) return this.wentLive(p.id, found.id);
+    const q = db.set(p.id, {status: 'check', error: redact(why).slice(0, 1000)}); this.d.notify?.('problem', q);
     await this.say(`Please check Instagram for reel ${p.id}. ${redact(why)}\n\n${state === 'PUBLISHED' ? 'Instagram says it was published, but I can\'t find the post.' : 'I can\'t confirm whether it went live.'} I won't try again, because that could post it twice.`);
   }
   /** Once a day, saves the numbers Instagram reports for posts from the last 30 days. The writer sees them. */

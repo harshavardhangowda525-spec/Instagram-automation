@@ -7,6 +7,7 @@
   "scripts": {
     "setup": "node agent/setup.ts",
     "telegram": "node agent/setup.ts telegram",
+    "instagram": "node agent/setup.ts instagram",
     "agent": "node agent/main.ts",
     "check": "node agent/main.ts check",
     "test": "node --test \"agent/*.test.ts\"",

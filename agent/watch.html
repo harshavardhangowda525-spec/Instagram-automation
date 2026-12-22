@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A reel is ready</title>
+<style>
+@font-face{font-family:Jakarta;src:url(/font.woff2) format("woff2");font-weight:200 800}
+:root{color-scheme:dark;--bg:#0b0a1c;--line:#4a4578;--ink:#f1efff;--soft:#c2bde0;--go:#5ee0b5;--goink:#0c2a22;--bad:#ff9b84}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Jakarta,system-ui,sans-serif}
+main{min-height:100%;display:grid;grid-template-columns:auto minmax(0,460px);gap:40px;align-items:center;justify-content:center;padding:24px}
+video{height:calc(100vh - 48px);max-height:940px;aspect-ratio:9/16;border-radius:16px;background:#000;display:block}
+section{display:grid;gap:18px}h1{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0}p{margin:0}.soft{color:var(--soft)}.bad{color:var(--bad)}
+.cap{white-space:pre-wrap;overflow-wrap:anywhere;max-height:26vh;overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px}button,a.b{font:700 16px Jakarta,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:10px;min-height:48px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.go{background:var(--go)!important;border-color:var(--go)!important;color:var(--goink)!important}button:disabled{opacity:.5}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--go);outline-offset:3px}a{color:var(--go)}
+textarea{width:100%;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:80px}form{display:grid;gap:10px;justify-items:start}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:16px;gap:20px}video{width:min(100%,320px);height:auto;margin:auto}}
+</style></head><body><main><video id="v" controls playsinline loop hidden></video><section><h1 id="h">Looking for your reel</h1><p id="s" role="status"></p><p id="e" class="bad" role="alert"></p><button id="snd" hidden>Turn sound on</button><p id="c" class="cap" hidden></p><div id="b" class="row"></div>
+<form id="f" hidden><label for="t">What should change?</label><textarea id="t" maxlength="1000"></textarea><button>Remake with this change</button></form><p id="m" class="soft"></p></section></main>
+<script>{
+const KEY='__KEY__',$=(i)=>document.getElementById(i),v=$('v');let cur=null,shown='';
+const text=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};
+const play=()=>v.play().catch(()=>{v.muted=true;$('snd').hidden=false;return v.play()}).catch(()=>{});
+$('snd').onclick=()=>{v.muted=false;v.currentTime=0;v.play();$('snd').hidden=true};
+const act=async(body)=>{document.querySelectorAll('#b button,#f button').forEach((b)=>b.disabled=true);text('e','');try{const r=await fetch('/act',{method:'POST',headers:{'content-type':'application/json','x-key':KEY},body:JSON.stringify(body)});if(r.status===403)return location.reload();if(!r.ok)text('e',await r.text())}catch{text('e','The agent is not running, so nothing was sent. Double-click start-agent.cmd, then try again.')}shown='';load()};
+const btn=(t,go,f)=>{const b=document.createElement('button');b.textContent=t;if(go)b.className='go';b.onclick=f;return b};
+const HEAD={waiting:'Your reel is ready. Shall I post it?',approved:'Approved',publishing:'Posting it on Instagram',published:'Your reel is live',handed:'Approved. Now post it on Instagram.',posted:'Done. Marked as posted.',rejected:'Dropped. It will not be posted.',queued:'Making a new version',making:'Making a new version',failed:'This one could not be made',check:'Please check Instagram'};
+async function load(){let s;try{s=await(await fetch('/state?watch=1')).json()}catch{text('e','The agent is not running. Double-click start-agent.cmd in the Instagram-automation folder.');return}
+ const wait=s.posts.filter((p)=>p.status==='waiting').sort((a,b)=>a.id-b.id);if(cur===null)cur=wait.find((p)=>p.id===Number(location.pathname.split('/')[2]))?.id??wait[0]?.id??null;
+ const p=s.posts.find((x)=>x.id===cur);if(!p){text('h','Nothing is waiting for you');text('s',s.paused?'The agent is paused.':`New reels are made every day at ${s.makeAt}.`);return}
+ const more=wait.filter((x)=>x.id!==p.id).length,live=s.live&&s.live.id===p.id?s.live:null;
+ text('s',p.status==='waiting'?`Reel ${p.id}, ${p.project==='orbit'?'Orbit':'website'}. ${s.direct?'If you say yes, I post it now.':'Instagram is not connected yet, so you will post this one yourself.'}`:p.status==='approved'&&p.postAt?(p.postAt>Date.now()?`It goes out ${new Date(p.postAt).toLocaleString()}.`:'Sending it to Instagram in a few seconds.'):live?live.text:p.status==='handed'?'Save the video, copy the caption, and post it.':'');
+ const k=JSON.stringify([p,more]);if(k===shown)return;shown=k;text('h',HEAD[p.status]);text('e',p.error&&['waiting','check','failed'].includes(p.status)?p.error:'');
+ const src=p.hasVideo?`/video/${p.id}?v=${p.version}`:'';if((v.getAttribute('src')||'')!==src){v.hidden=!src;if(src){v.src=src;play()}else v.removeAttribute('src')}
+ $('c').hidden=!p.caption||!p.hasVideo;text('c',p.caption||'');$('f').hidden=true;const box=$('b');box.replaceChildren(...p.buttons.map((b,i)=>btn(b.text,i===0&&p.status!=='approved'&&p.status!=='handed',()=>act({button:b.data}))));
+ if(p.canChange)box.insertBefore(btn('Ask for a change',false,()=>{$('f').hidden=!$('f').hidden;if(!$('f').hidden)$('t').focus()}),box.lastChild);
+ if(p.status==='handed'){const a=document.createElement('a');a.className='b go';a.href=`/video/${p.id}`;a.download=`reel-${p.id}.mp4`;a.textContent='Save video';box.prepend(a,btn('Copy caption',false,()=>navigator.clipboard.writeText(p.caption).then(()=>text('m','Caption copied.'),()=>text('m','Select the caption and copy it.'))))}
+ if(p.link&&/^https:\/\//.test(p.link)){const a=document.createElement('a');a.className='b go';a.href=p.link;a.target='_blank';a.rel='noopener';a.textContent='See it on Instagram';box.append(a)}
+ if(more&&p.status!=='waiting')box.append(btn(`Next reel (${more} waiting)`,!box.querySelector('.go'),()=>{cur=wait.find((x)=>x.id!==p.id).id;shown='';text('m','');load()}));text('m',more&&p.status==='waiting'?`${more} more waiting after this.`:'')}
+$('f').onsubmit=(e)=>{e.preventDefault();const t=$('t').value.trim();if(t){$('t').value='';act({change:{id:cur,text:t}})}};
+load();setInterval(load,2000)}
+</script></body></html>

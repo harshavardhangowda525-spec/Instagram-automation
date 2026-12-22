@@ -3,11 +3,12 @@ import {mkdtempSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
-import {Agent} from './agent.ts';
+import {Agent, type Live} from './agent.ts';
 import type {Runner} from './claude.ts';
 import {type Config, config} from './config.ts';
 import {openDb} from './db.ts';
-import {Instagram} from './instagram.ts';
+import {accounts, Instagram} from './instagram.ts';
+import {toastScript} from './popup.ts';
 import {type Draft, draftSchema, problems} from './rules.ts';
 import {setEnv} from './setup.ts';
 import {type Button, Telegram} from './telegram.ts';
@@ -71,3 +72,17 @@ test('honesty rules', () => {
   assert.ok(problems('orbit', {...orbit, caption: orbit.caption.replace('coming soon', 'here')}).length); assert.ok(!draftSchema.safeParse({...orbit, scenes: [{...orbit.scenes[0], headline: 'This headline is far too long to fit'}, orbit.scenes[1]]}).success);
 });
 test('a long or garbled review does not waste the render', async () => { const s = setup({reviews: ['sorry, no', JSON.stringify({purpose: 9, hook: 8, motion: 8, texture: 9, clarity: 8, fixes: ['x'.repeat(900)]})]}); s.agent.plan(); await s.agent.makeNext(); assert.equal(s.calls.frames, 1); assert.equal(s.db.get(1)!.status, 'waiting'); });
+test('starts at 17:00 unless the owner picks another time on the page', () => {
+  assert.equal(config.makeAt, '17:00'); const s = setup({at: '2026-12-22T17:30:00'}); assert.match(s.agent.setMakeAt('18:15'), /18:15/); s.agent.plan(); assert.equal(s.db.by('queued').length, 0); s.clock.t = new Date('2026-12-22T18:15:00'); s.agent.plan(); assert.equal(s.db.by('queued').length, 1); s.agent.setMakeAt('99:99'); assert.equal(s.agent.makeAt(), '18:15');
+});
+test('tells you when it starts, when a reel is ready and when it is live, with real progress', async () => {
+  const s = setup({ig: {}}), told: string[] = [], seen: Live[] = []; s.agent.d.notify = (k, p) => told.push(`${k} ${p.id}`);
+  s.agent.d.render = async (_id, _r, _n, on) => { on!(3, 10); seen.push({...s.agent.live!}); return s.db.get(1)!.video ?? process.argv[1]; };
+  s.agent.plan(); await s.agent.makeNext(); assert.equal(seen[0].stage, 'render'); assert.equal(seen[0].done, 3); assert.equal(seen[0].total, 10); assert.equal(s.agent.live, null); assert.deepEqual(told, ['started 1', 'ready 1']);
+  await s.press('now'); await s.agent.publishDue(); assert.deepEqual(told, ['started 1', 'ready 1', 'live 1']); assert.equal(s.calls.publish, 1); assert.equal(s.agent.live, null);
+});
+test('finds the Instagram account from the token', async () => {
+  const f = (b: object, ok = true) => (async () => new Response(JSON.stringify(b), {status: ok ? 200 : 400})) as unknown as typeof fetch;
+  assert.deepEqual(await accounts('EAA', 'v26.0', f({data: [{}, {instagram_business_account: {id: '9', username: 'shop'}}]})), [{id: '9', username: 'shop'}]); await assert.rejects(accounts('EAA', 'v26.0', f({error: {message: 'expired'}}, false)), /expired/);
+});
+test('notification text cannot break out of its script', () => { const t = toastScript('a"><x>', "');Remove-Item", 'http://localhost:4600/watch/1'); assert.ok(!t.includes('Remove-Item')); const doc = Buffer.from(/FromBase64String\('([^']+)'/.exec(t)![1], 'base64').toString(); assert.ok(doc.includes('&#34;') && !doc.includes('<x>')); });

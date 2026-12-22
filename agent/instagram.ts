@@ -46,3 +46,10 @@ export class Instagram {
     return out;
   }
 }
+/** The Business accounts a token can post to. */
+export const accounts = async (token: string, version: string, f: typeof fetch = fetch): Promise<{id: string; username: string}[]> => {
+  const ig = token.startsWith('IG'), r = await f(`https://${ig ? 'graph.instagram.com' : 'graph.facebook.com'}/${version}/${ig ? 'me?fields=user_id,username' : 'me/accounts?fields=instagram_business_account{id,username}&limit=100'}`, {headers: {Authorization: `Bearer ${token}`}, signal: AbortSignal.timeout(30_000)});
+  const j = (await r.json().catch(() => ({}))) as {error?: {message?: string}; user_id?: string; username?: string; data?: {instagram_business_account?: {id: string; username: string}}[]};
+  if (!r.ok || j.error) throw new Error(j.error?.message ?? `Instagram error ${r.status}`);
+  return ig ? (j.user_id ? [{id: String(j.user_id), username: j.username ?? ''}] : []) : (j.data ?? []).flatMap((p) => (p.instagram_business_account ? [p.instagram_business_account] : []));
+};

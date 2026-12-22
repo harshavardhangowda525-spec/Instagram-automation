@@ -32,3 +32,6 @@ test('another website or program cannot approve a post', async () => {
 test('a typed change remakes the reel, up to the limit', async () => {
   const s = await start(); try { await s.act({change: {id: 1, text: 'Use a salon'}}); const p = s.db.get(1)!; assert.equal(p.status, 'queued'); assert.equal(p.remakes, 1); assert.ok(p.note!.includes('Use a salon')); } finally { s.page.close(); }
 });
+test('the popup page opens, and the start time can be changed', async () => {
+  const s = await start(); try { assert.match((await s.call('/watch/1')).text, /Shall I post it/); await s.act({time: '17:45'}); assert.equal(JSON.parse((await s.call('/state')).text).makeAt, '17:45'); assert.equal((await s.call('/still/1/999')).status, 404); } finally { s.page.close(); }
+});

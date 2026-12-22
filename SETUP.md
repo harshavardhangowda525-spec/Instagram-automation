@@ -14,7 +14,9 @@ When it finishes, the agent runs in its own window and your page opens: http://l
 
 ## 2. Use it
 
-Press **Make a website reel** or **Make an Orbit reel** on the page to get one now. After that it makes reels by itself every day at 08:00.
+Press **Make a website reel** or **Make an Orbit reel** on the page to get one now. After that it makes reels by itself every day at **17:00**. You can change the time on the page.
+
+When a reel is ready, Windows shows a notification, and a window opens that plays the reel and asks if it should be posted.
 
 | On the page | What happens |
 |---|---|
@@ -24,9 +26,9 @@ Press **Make a website reel** or **Make an Orbit reel** on the page to get one n
 | **Drop** | Deletes it from the plan |
 | **Pause** | Stops making and posting until you press **Resume** |
 
-The page only opens on this PC. The PC must be on and awake. If it was off at 08:00, the agent makes that day's reels when it starts. To start it by hand, open the `Instagram-automation` folder in your user folder and double-click **start-agent.cmd**.
+The page only opens on this PC. The PC must be on and awake. If it was off at that time, the agent makes that day's reels when it starts. To start it by hand, open the `Instagram-automation` folder in your user folder and double-click **start-agent.cmd**.
 
-Change the times and the daily mix in the `.env` file, then restart the window.
+Change the daily mix in the `.env` file, then restart the window.
 
 **Want reels on your phone too?** Telegram is optional. Open PowerShell in the `Instagram-automation` folder, run `npm.cmd run telegram`, and restart the agent.
 
@@ -39,7 +41,7 @@ You need an Instagram **Business** account linked to a Facebook Page, and a Meta
 3. At https://developers.facebook.com/apps create a **Business** app. Add **Instagram** and choose **API setup with Facebook login**.
 4. In **Tools → Graph API Explorer**, pick the app and a user token with: `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`, `pages_show_list`, `pages_read_engagement`, `business_management`.
 5. Extend the token in the **Access Token Tool**. It lasts about 60 days, then you repeat steps 4 and 5.
-6. In the Explorer, run `me/accounts?fields=instagram_business_account` to get your account ID.
-7. In `.env`, fill in `INSTAGRAM_ACCESS_TOKEN` and `INSTAGRAM_BUSINESS_ID`, set `PUBLISHING=on`, then run `npm.cmd run check` in that folder.
+6. Close the agent window. Open PowerShell in the `Instagram-automation` folder and run `npm.cmd run instagram`. Paste the token there, never in a chat, and pick your account.
+7. Start the agent again. The button now says **Approve and post**. Each reel is still posted only after you press it.
 
 Turn off any other tool that posts to this account first, such as the Jarvis autopilot.

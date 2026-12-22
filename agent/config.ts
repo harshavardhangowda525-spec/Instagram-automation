@@ -10,7 +10,7 @@ for (const p of daily) if (p !== 'orbit' && p !== 'website') throw new Error(`DA
 
 export const config = {
   telegramToken: e.TELEGRAM_BOT_TOKEN?.trim() ?? '', ownerId: Number(e.TELEGRAM_OWNER_ID?.trim() || 0),
-  makeAt: clock('MAKE_AT', '08:00'), postAt: clock('POST_AT', '19:00'), daily: daily as Project[],
+  makeAt: clock('MAKE_AT', '17:00'), postAt: clock('POST_AT', '19:00'), daily: daily as Project[],
   maxPerDay: 4, maxRemakes: 2,
   publishing: on('PUBLISHING'), igToken: e.INSTAGRAM_ACCESS_TOKEN?.trim() ?? '', igUser: e.INSTAGRAM_BUSINESS_ID?.trim() ?? '',
   igVersion: e.INSTAGRAM_GRAPH_VERSION?.trim() || 'v26.0', aiLabel: on('INSTAGRAM_AI_LABEL', true),

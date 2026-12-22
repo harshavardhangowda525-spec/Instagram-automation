@@ -14,6 +14,8 @@ const main = async () => {
   const stop = (t: string): never => { console.log(`\nSTOPPED: ${t}\nFix that, then run setup again.`); process.exit(1); };
   if (!existsSync('.env')) copyFileSync('.env.example', '.env'); const save = (k: string, v: string) => writeFileSync('.env', setEnv(readFileSync('.env', 'utf8'), k, v));
 
+  // The first version started at 08:00. The owner asked for 17:00. A time saved on the page always wins.
+  if (/^MAKE_AT=08:00\s*$/m.test(readFileSync('.env', 'utf8'))) save('MAKE_AT', '17:00');
   const {config} = await import('./config.ts');
   if (process.argv[2] === 'telegram') {
     step('Telegram');
@@ -32,6 +34,19 @@ const main = async () => {
     }
     await new Telegram(token, owner).say('Your content agent is connected. Only you can use this bot.'); console.log('Check Telegram: a message just arrived there.');
     rl.close(); console.log('Close the agent window and start it again to use Telegram.'); return;
+  }
+  if (process.argv[2] === 'instagram') {
+    step('Instagram'); console.log('This lets the agent post a reel after you approve it. SETUP.md, part 3, shows how to get the token.');
+    const {accounts, Instagram} = await import('./instagram.ts'); let token = '', list: {id: string; username: string}[] = [];
+    while (!list.length) {
+      token = await ask('Paste your Instagram access token here, not in any chat:'); if (!token) continue;
+      try { list = await accounts(token, config.igVersion); if (!list.length) console.log('That token works, but no Instagram Business account is linked to it. Check steps 1 and 2 in SETUP.md.'); } catch (e) { console.log(`That did not work: ${(e as Error).message.replaceAll(token, '[token]')}`); }
+    }
+    let me: {id: string; username: string} | undefined; for (const a of list) if (await yes(`Post to @${a.username}?`)) { me = a; break; }
+    if (!me) return stop('no account was chosen.');
+    await new Instagram({token, user: me.id, version: config.igVersion}).room().catch((e) => stop(`this token cannot publish: ${(e as Error).message.replaceAll(token, '[token]')}`));
+    save('INSTAGRAM_ACCESS_TOKEN', token); save('INSTAGRAM_BUSINESS_ID', me.id); save('PUBLISHING', 'on');
+    rl.close(); console.log(`Connected to @${me.username}. A reel is posted only after you press Approve and post.\nClose the agent window and start it again.`); return;
   }
   step('1 of 3: Claude');
   const claude = (...a: string[]) => spawnSync('claude', a, {shell: win, stdio: a[1] === 'status' ? 'ignore' : 'inherit'});

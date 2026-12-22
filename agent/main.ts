@@ -9,7 +9,8 @@ import {openDb} from './db.ts';
 import {Instagram} from './instagram.ts';
 import {renderFrames, renderReel} from './render.ts';
 import {Telegram} from './telegram.ts';
-import {Desk, openBrowser, startPage} from './web.ts';
+import {openBrowser, openPopup, toast} from './popup.ts';
+import {Desk, startPage} from './web.ts';
 
 const work = resolve('data/work'); mkdirSync(work, {recursive: true});
 const need = (ok: unknown, m: string) => { if (!ok) { console.error(m); process.exit(1); } };
@@ -24,7 +25,12 @@ if (command === 'check') {
   console.log(bad ? `\n${bad} to fix.` : '\nReady. Start it with: npm run agent'); process.exit(bad ? 1 : 0);
 }
 need(!config.publishing || ig, 'PUBLISHING is on, but the Instagram keys are empty.');
-const db = openDb('data/agent.db'), desk = new Desk(tg), agent = new Agent({cfg: config, db, tg: desk, ig, claude, frames: renderFrames, render: renderReel, work});
+const db = openDb('data/agent.db'), desk = new Desk(tg), agent = new Agent({cfg: config, db, tg: desk, ig, claude, frames: renderFrames, render: renderReel, work, notify: (kind, p) => {
+  const at = `http://localhost:${config.port}`, name = `Reel ${p.id}, ${p.project === 'orbit' ? 'Orbit' : 'website'}`;
+  if (kind === 'started') return toast('Making today\'s reels', 'I will show you each one when it is ready.', at);
+  if (kind === 'live') return toast('Your reel is live', name, p.permalink ?? at); if (kind === 'problem') return toast('A reel needs you', name, `${at}/watch/${p.id}`);
+  toast('Your reel is ready', `${name}. Watch it and say yes or no.`, `${at}/watch/${p.id}`); if (Date.now() - desk.watched > 6_000) openPopup(`${at}/watch/${p.id}`);
+}});
 // One copy at a time: two would both answer you and could both post.
 const beat = Number(db.kv('alive') ?? 0);
 if (Date.now() - beat < 90_000 && await fetch(`http://localhost:${config.port}/state`).then((r) => r.ok, () => false)) { console.log('The agent is already running, so I opened its page instead.'); openBrowser(`http://localhost:${config.port}`); process.exit(3); }
