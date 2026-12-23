@@ -12,12 +12,12 @@ export class Refused extends IgError {}
 export type State = 'IN_PROGRESS' | 'FINISHED' | 'PUBLISHED' | 'ERROR' | 'EXPIRED' | 'unknown';
 /** A way to post. Instagram directly, or Buffer. */
 export type Poster = {
-  account: () => Promise<string>; room: () => Promise<number>; container: (caption: string, aiLabel: boolean, coverMs: number) => Promise<string>; upload: (id: string, path: string) => Promise<void>;
+  account: () => Promise<string>; room: () => Promise<number>; trials: boolean; container: (caption: string, aiLabel: boolean, coverMs: number, trial?: boolean) => Promise<string>; upload: (id: string, path: string) => Promise<void>;
   state: (id: string) => Promise<{state: State; detail: string}>; publish: (id: string) => Promise<string>; permalink: (id: string) => Promise<string>; find: (caption: string, since: number) => Promise<{id: string} | null>; numbers: (ids: string[]) => Promise<Map<string, Record<string, number | null>>>;
 };
 const METRICS = ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'ig_reels_avg_watch_time'];
 export class Instagram implements Poster {
-  c: Creds; f: typeof fetch; base: string;
+  c: Creds; f: typeof fetch; base: string; trials = false;
   constructor(c: Creds, f: typeof fetch = fetch) { this.c = c; this.f = f; this.base = `https://${c.token.startsWith('IG') ? 'graph.instagram.com' : 'graph.facebook.com'}/${c.version}`; }
   private async call(url: string, init: RequestInit = {}, timeout = 60_000): Promise<Record<string, unknown>> {
     let r: Response; try { r = await this.f(url, {...init, headers: {Authorization: `Bearer ${this.c.token}`, ...init.headers}, signal: AbortSignal.timeout(timeout)}); } catch (e) { throw new IgError(`Instagram could not be reached: ${(e as Error).message}`, true); }

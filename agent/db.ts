@@ -9,7 +9,7 @@ export type Status = 'queued' | 'making' | 'waiting' | 'approved' | 'publishing'
 export type Post = {
   id: number; project: Project; status: Status; source: 'schedule' | 'you'; day: string; note: string | null; tries: number; remakes: number;
   idea: string | null; draft: string | null; caption: string | null; scores: string | null; video: string | null; post_at: number | null;
-  container_id: string | null; media_id: string | null; permalink: string | null; error: string | null; created_at: number; updated_at: number;
+  container_id: string | null; media_id: string | null; permalink: string | null; error: string | null; plan: string | null; trial: number | null; live_at: number | null; seconds: number | null; created_at: number; updated_at: number;
 };
 export const openDb = (path: string) => {
   if (path !== ':memory:') mkdirSync(dirname(path), {recursive: true});
@@ -19,6 +19,7 @@ export const openDb = (path: string) => {
       idea TEXT, draft TEXT, caption TEXT, scores TEXT, video TEXT, post_at INTEGER, container_id TEXT, media_id TEXT, permalink TEXT, error TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS metrics (post_id INTEGER NOT NULL, day TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (post_id, day));
     CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL);`);
+  const has = new Set((db.prepare('PRAGMA table_info(posts)').all() as {name: string}[]).map((c) => c.name)); for (const [c, t] of [['plan', 'TEXT'], ['trial', 'INTEGER'], ['live_at', 'INTEGER'], ['seconds', 'REAL']]) if (!has.has(c)) db.exec(`ALTER TABLE posts ADD COLUMN ${c} ${t}`);
   const get = (id: number) => db.prepare('SELECT * FROM posts WHERE id = ?').get(id) as Post | undefined;
   return {
     get,
@@ -34,6 +35,8 @@ export const openDb = (path: string) => {
     recent: (n: number) => db.prepare('SELECT * FROM posts WHERE idea IS NOT NULL ORDER BY id DESC LIMIT ?').all(n) as Post[],
     saveMetrics: (id: number, day: string, data: object) => { db.prepare('INSERT INTO metrics VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET data = excluded.data').run(id, day, JSON.stringify(data)); },
     metrics: (id: number) => { const r = db.prepare('SELECT data FROM metrics WHERE post_id = ? ORDER BY day DESC LIMIT 1').get(id) as {data: string} | undefined; return r ? JSON.parse(r.data) as Record<string, number | null> : null; },
+    snapshots: (id: number) => (db.prepare('SELECT day, data FROM metrics WHERE post_id = ? ORDER BY day').all(id) as {day: string; data: string}[]).map((r) => ({day: r.day, data: JSON.parse(r.data) as Record<string, number | null>})),
+    planned: (project: Project) => db.prepare('SELECT * FROM posts WHERE project = ? AND plan IS NOT NULL ORDER BY id').all(project) as Post[],
     kv: (k: string) => (db.prepare('SELECT v FROM kv WHERE k = ?').get(k) as {v: string} | undefined)?.v,
     setKv: (k: string, v: string) => { db.prepare('INSERT INTO kv VALUES (?, ?) ON CONFLICT DO UPDATE SET v = excluded.v').run(k, v); },
     close: () => db.close(),

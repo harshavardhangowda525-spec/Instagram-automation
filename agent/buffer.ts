@@ -8,9 +8,9 @@ import {existsSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:
 import {redact, secrets} from './config.ts';
 import {IgError, type Poster, Refused, type State} from './instagram.ts';
 
-const MCP = 'https://mcp.buffer.com/mcp', AUTH = 'https://auth.buffer.com', SCOPE = 'account:read posts:read posts:write assets:read assets:write offline_access', MAX = 100 * 1024 * 1024;
+const MCP = 'https://mcp.buffer.com/mcp', AUTH = 'https://auth.buffer.com', SCOPE = 'account:read posts:read posts:write assets:read assets:write insights:read offline_access', MAX = 100 * 1024 * 1024;
 export type Channel = {id: string; name: string; org: string; problem: string | null};
-type Saved = {client?: string; redirect?: string; access?: string; expires?: number; refresh?: string; key?: string; channel?: Channel};
+type Saved = {client?: string; redirect?: string; access?: string; expires?: number; refresh?: string; key?: string; scope?: string; channel?: Channel};
 type Json = Record<string, unknown>;
 /** Buffer refused the call, so it did nothing. */
 class ToolError extends IgError {}
@@ -20,9 +20,9 @@ const text = (x: unknown, key: string) => { for (const o of walk(x)) if (typeof 
 const url64 = (b: Buffer) => b.toString('base64url');
 
 export class BufferPoster implements Poster {
-  file: string; f: typeof fetch; wait: (ms: number) => Promise<void>; s: Saved = {}; problem: string | null = null; options: Channel[] = [];
+  file: string; f: typeof fetch; wait: (ms: number) => Promise<void>; s: Saved = {}; problem: string | null = null; trials = true; options: Channel[] = [];
   private flow: {state: string; verifier: string} | null = null; private session: string | null = null; private started = false; private n = 0; private renewing: Promise<void> | null = null;
-  private drafts = new Map<string, {caption: string; ai: boolean; cover: number; asset?: string}>(); private links = new Map<string, string>();
+  private drafts = new Map<string, {caption: string; ai: boolean; cover: number; trial: boolean; asset?: string}>(); private links = new Map<string, string>();
   constructor(file = '.env.buffer', f: typeof fetch = fetch, wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))) {
     this.file = file; this.f = f; this.wait = wait; if (existsSync(file)) try { this.s = JSON.parse(readFileSync(file, 'utf8')) as Saved; } catch { this.problem = 'The saved Buffer login could not be read. Connect again.'; } this.hide();
   }
@@ -31,7 +31,7 @@ export class BufferPoster implements Poster {
   private save(f: Saved) { this.s = {...this.s, ...f}; this.hide(); writeFileSync(`${this.file}.new`, JSON.stringify(this.s), {mode: 0o600}); renameSync(`${this.file}.new`, this.file); }
   loggedIn = () => !!(this.s.key || this.s.refresh || this.s.access);
   ready = () => this.loggedIn() && !!this.s.channel;
-  view = () => ({name: this.s.channel?.name ?? null, loggedIn: this.loggedIn(), problem: this.problem, options: this.options.map(({id, name, problem}) => ({id, name, problem}))});
+  view = () => ({name: this.s.channel?.name ?? null, loggedIn: this.loggedIn(), problem: this.problem, results: !!this.s.key || /insights:read|unknown/.test(this.s.scope ?? ''), options: this.options.map(({id, name, problem}) => ({id, name, problem}))});
   forget() { this.s = {client: this.s.client, redirect: this.s.redirect}; this.options = []; this.problem = null; this.session = null; this.started = false; rmSync(this.file, {force: true}); }
 
   /* ---- logging in ---- */
@@ -53,9 +53,9 @@ export class BufferPoster implements Poster {
   async useKey(key: string) { this.session = null; this.started = false; const old = this.s; secrets.add(key); this.s = {client: old.client, redirect: old.redirect, key}; try { await this.pick(); } catch (e) { this.s = old; throw e; } this.save({}); }
   private async token(p: Record<string, string>): Promise<Saved> {
     const r = await this.f(`${AUTH}/token`, {method: 'POST', headers: {'content-type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({...p, client_id: this.s.client!, resource: MCP}), signal: AbortSignal.timeout(30_000)}).catch((e) => { throw new IgError(`Buffer could not be reached: ${(e as Error).message}`, true); });
-    const j = (await r.json().catch(() => ({}))) as {access_token?: string; refresh_token?: string; expires_in?: number; error?: string};
+    const j = (await r.json().catch(() => ({}))) as {access_token?: string; refresh_token?: string; expires_in?: number; scope?: string; error?: string};
     if (!r.ok || !j.access_token) throw r.status >= 500 || r.status === 429 ? new IgError(`Buffer could not renew the login just now (${r.status}).`, true) : new ToolError(`Buffer refused the login (${j.error ?? r.status}).`);
-    return {access: j.access_token, refresh: j.refresh_token ?? this.s.refresh, expires: Date.now() + (j.expires_in ?? 3600) * 1000};
+    return {access: j.access_token, refresh: j.refresh_token ?? this.s.refresh, expires: Date.now() + (j.expires_in ?? 3600) * 1000, scope: j.scope ?? this.s.scope ?? 'unknown'};
   }
   /** Each renewal token works once, and using an old one ends the login. So only one renewal runs at a time. */
   private renew() {
@@ -108,7 +108,7 @@ export class BufferPoster implements Poster {
   private channel() { if (!this.s.channel) throw new IgError('No Instagram account is connected.'); return this.s.channel; }
   account = async () => this.channel().name;
   room = async () => 1; // Buffer checks the daily limit itself when the post is created.
-  async container(caption: string, ai: boolean, cover: number) { const id = `buffer-${url64(randomBytes(9))}`; this.drafts.set(id, {caption, ai, cover}); return id; }
+  async container(caption: string, ai: boolean, cover: number, trial = false) { const id = `buffer-${url64(randomBytes(9))}`; this.drafts.set(id, {caption, ai, cover, trial}); return id; }
   async upload(id: string, path: string) {
     const d = this.drafts.get(id)!, b = readFileSync(path), org = this.channel().org; if (b.byteLength > MAX) throw new IgError('The video is over 100 MB, which is Buffer\'s limit.');
     const j = await this.tool('upload_asset', {organizationId: org, file: {name: `${id}.mp4`, size: b.byteLength}}); let to: string | null = null;
@@ -123,7 +123,7 @@ export class BufferPoster implements Poster {
   /** Creates the post once. If the answer is lost, the agent looks for the post instead of sending it again. */
   async publish(id: string) {
     const d = this.drafts.get(id), c = this.channel(); if (!d?.asset) throw new Refused('The video was not uploaded.'); this.drafts.delete(id); let j: unknown; const since = Date.now();
-    try { j = await this.tool('create_post', {channelId: c.id, schedulingType: 'automatic', mode: 'shareNow', text: d.caption, assets: [{video: {id: d.asset, metadata: {thumbnailOffset: d.cover}}}], metadata: {instagram: {type: 'reel', shouldShareToFeed: true, isAiGenerated: d.ai}}}); }
+    try { j = await this.tool('create_post', {channelId: c.id, schedulingType: 'automatic', mode: 'shareNow', text: d.caption, assets: [{video: {id: d.asset, metadata: {thumbnailOffset: d.cover}}}], metadata: {instagram: {type: 'reel', shouldShareToFeed: true, isAiGenerated: d.ai, ...(d.trial ? {trialReelGraduationStrategy: 'automatic'} : {})}}}); }
     catch (e) { if (e instanceof ToolError && !(await this.list(since).then((l) => l.some((p) => this.same(p, d.caption)), () => true))) throw new Refused(e.message); throw e; }
     const post = objects(j, 'id', 'status')[0]?.id as string | undefined; if (!post) throw new IgError('Buffer did not name the post.', true); return this.sent(post, [15, 20, 30, 45, 60, 90, 120, 180, 240]);
   }
@@ -142,7 +142,7 @@ export class BufferPoster implements Poster {
   /** One request for all recent posts. Buffer says 0 both for "none" and "not known", so 0 is shown as not known. */
   async numbers(ids: string[]) {
     const out = new Map<string, Record<string, number | null>>(); if (!ids.length) return out;
-    const names: Record<string, string> = {views: 'views', reach: 'reach', reactions: 'likes', comments: 'comments', shares: 'shares', saves: 'saved', averageTimeWatched: 'ig_reels_avg_watch_time'};
+    const names: Record<string, string> = {views: 'views', reach: 'reach', reactions: 'likes', comments: 'comments', shares: 'shares', saves: 'saved', follows: 'follows', averageTimeWatched: 'ig_reels_avg_watch_time'};
     for (const p of await this.list(Date.now() - 30 * 86_400_000, {status: ['sent'], first: 100, includeMetrics: true})) if (ids.includes(String(p.id)) && Array.isArray(p.metrics)) { const m: Record<string, number | null> = Object.fromEntries(Object.values(names).map((k) => [k, null])); for (const x of p.metrics as Json[]) { const k = names[String(x.type)]; if (k && typeof x.value === 'number' && x.value > 0) m[k] = x.type === 'averageTimeWatched' ? x.value * 1000 : x.value; } out.set(String(p.id), m); }
     return out;
   }

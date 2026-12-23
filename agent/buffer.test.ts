@@ -36,7 +36,7 @@ const login = async (o: O = {}) => { const s = fake(o), file = join(mkdtempSync(
 const reel = async (o: O = {}) => {
   const s = await login(o), db = openDb(':memory:'), said: string[] = [], cfg = {...config, publishing: false}, tg = {say: async (t: string) => { said.push(t); return {message_id: 1}; }, video: async () => ({message_id: 1}), answer: async () => undefined, clearButtons: async () => undefined};
   const agent = new Agent({cfg, db, tg: tg as never, ig: null, claude: async () => '', render: async () => video, frames: async () => ({dir: '', spoken: ''}), work: '.', wait: async () => undefined}); agent.connect(s.b);
-  db.add({project: 'orbit', source: 'you', day: '2026-12-23'}); db.set(1, {status: 'waiting', caption: 'Hello #a', video}); const press = () => agent.handle({kind: 'button', id: 'q', data: 'now:1:0', message: 1}); return {...s, agent, db, said, press};
+  db.add({project: 'orbit', source: 'you', day: '2026-12-23'}); db.set(1, {status: 'waiting', caption: 'Hello #a', video}); const press = (a = 'now') => agent.handle({kind: 'button', id: 'q', data: `${a}:1:0`, message: 1}); return {...s, agent, db, said, press};
 };
 
 test('logs in without a key, and keeps the login on this computer only', async () => {
@@ -72,3 +72,8 @@ test('many reels a day: each gets its own time, in the daytime, and unmade ones 
   const at: number[] = []; for (const p of s.db.by('queued')) { const x = s.agent.slot(); at.push(x); s.db.set(p.id, {status: 'approved', post_at: x}); } const d = at.map((x) => new Date(x)); assert.equal(d[0].getHours(), 19); assert.ok(d.every((x) => x.getDate() === 23 && x.getHours() >= 9 && x.getHours() <= 21)); at.sort((a, b) => a - b); assert.ok(at.every((x, i) => !i || x - at[i - 1] >= 14 * 60_000));
   for (const p of s.db.by('approved')) s.db.set(p.id, {status: 'queued'}); t.setDate(24); s.agent.plan(); assert.equal(s.db.by('queued').length, 25);
 });
+test('a trial goes out as a trial only when you chose it, and the login asks for results', async () => {
+  const s = await reel(); assert.ok(s.agent.trial()); assert.ok(s.go.searchParams.get('scope')!.includes('insights:read')); await s.press('trial'); await s.agent.publishDue(); assert.equal((s.seen.create as unknown as {metadata: {instagram: Record<string, unknown>}}).metadata.instagram.trialReelGraduationStrategy, 'automatic'); assert.equal(s.db.get(1)!.trial, 1); assert.ok(s.db.get(1)!.live_at);
+  const n = await reel(); await n.press('now'); await n.agent.publishDue(); assert.equal((n.seen.create as unknown as {metadata: {instagram: object}}).metadata.instagram.hasOwnProperty('trialReelGraduationStrategy'), false); n.agent.setTrial(false); assert.ok(!n.agent.trial());
+});
+test('if a trial is refused it is not posted to everyone instead', async () => { const s = await reel({create: 'refused'}); await s.press('trial'); await s.agent.publishDue(); await s.agent.publishDue(); assert.equal(s.n.create_post, 1); assert.equal(s.db.get(1)!.status, 'waiting'); assert.match(s.db.get(1)!.error!, /Post to everyone/); });

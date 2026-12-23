@@ -38,7 +38,7 @@ const RULES: Record<Project, string> = {
   website: 'Use only shutter, thrown, street and site. Include exactly one site. The caption must give the price ₹10,000 and ask people to DM "WEBSITE".',
 };
 export type Past = {idea: string; project: string; result?: string};
-export const writeDraft = async (run: Runner, project: Project, past: Past[], note: string | null, cwd: string): Promise<Draft> => {
+export const writeDraft = async (run: Runner, project: Project, past: Past[], note: string | null, cwd: string, plan: {opening: string; brief: string} | null = null): Promise<Draft> => {
   const base = `You write short Instagram reels for a small business in Bengaluru, India. Write one new reel for the project "${project}".
 
 ${readFileSync(resolve('config/facts.md'), 'utf8')}
@@ -54,7 +54,7 @@ Caption: 2 to 4 short sentences, then the action. 3 to 6 hashtags.
 
 Already made (do not repeat an idea, trade or hook; learn from any results):
 ${past.length ? past.map((p) => `- [${p.project}] ${p.idea}${p.result ? ` (${p.result})` : ''}`).join('\n') : '- nothing yet'}
-${note ? `\nThis is a remake. Change what is asked here and keep the rest strong:\n${note}\n` : ''}
+${plan ? `\n${plan.brief}\n` : ''}${note ? `\nThis is a remake. Change what is asked here and keep the rest strong:\n${note}\n` : ''}
 Answer with only this JSON:
 {"idea":"one sentence","brief":{"who":"","takeaway":"","action":"","proof":"","visual":""},"scenes":[...],"caption":"","hashtags":["#..."]}`;
   let extra = '';
@@ -62,7 +62,7 @@ Answer with only this JSON:
     const answer = await run(base + extra, {tools: '', cwd}); let bad: string[];
     try {
       const r = draftSchema.safeParse(firstJson(answer));
-      if (r.success) { bad = problems(project, r.data); if (!bad.length) return r.data; }
+      if (r.success) { bad = problems(project, r.data); if (plan && !note && r.data.scenes[0].type !== plan.opening) bad.push(`the first scene must be of type "${plan.opening}"`); if (!bad.length) return r.data; }
       else bad = r.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`);
     } catch (e) { bad = [(e as Error).message]; }
     extra = `\n\nYour last answer was refused. Fix every point and send the full JSON again:\n- ${bad.join('\n- ')}\n\nYour last answer:\n${answer.slice(0, 6000)}`;

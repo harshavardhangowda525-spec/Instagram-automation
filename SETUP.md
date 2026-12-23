@@ -47,6 +47,10 @@ You log in once. There are no keys to make.
 
 The button on each reel now says **Approve and post**. Nothing is posted until you press it. Reels approved for later get different times, between 9 in the morning and 9 at night. The PC must be on at that time.
 
+**Trial reels** are on. **Approve as a trial** shows the reel to people who don't follow you. If it does well in the first 72 hours, Instagram shares it with your followers by itself. Instagram decides, and does not offer trials to every account. **Post to everyone** skips the trial. You can turn trials off under **Instagram**.
+
+**It learns from results.** Once a day the agent reads the numbers for each reel. Three days after a reel goes live it is compared with your others, and Claude writes down what worked, what lagged and what to do next. The writer follows that. Two reels in three build on your best one, and one tests something new. See it under **Goal and learning**. Your targets are `GOAL_FOLLOWERS` and `GOAL_VIEWS` in `.env`.
+
 Under **The week** you can choose how many reels to make a day, up to 25. Buffer's free plan has enough requests for about 6 a day.
 
 Your Buffer login is saved only on this PC, in `.env.buffer`. To stop, press **Disconnect** on the page.
