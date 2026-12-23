@@ -5,10 +5,23 @@ Anything not on this page must not be claimed.
 ## Orbit (project "orbit")
 - Orbit gives small businesses an AI team that answers customers, takes bookings, sends reminders and keeps the books.
 - It is not launched. There is no launch date. Every post says "Coming soon".
-- Its AI receptionist is called Aria.
+- Its AI team has seven agents. Feature all of them in turn, never only Aria:
+  - Orbit, the manager: plans the work and gives the owner a morning and evening summary.
+  - Aria, the front desk: answers website chat and books.
+  - Vox, the voice: answers phone calls. Say "being built"; it needs a phone service connected.
+  - Nudge, reminders: appointment reminders, follow-ups with new enquiries, review requests.
+  - Ledger, invoices: makes invoices and reminds about overdue ones. Do not show a live payment.
+  - Khata, accounts: reads a photo of a bill, notes expenses and sales, makes the month's report.
+  - Spark, offers and social posts: planned only. Always label "coming soon", never show it working.
 - Working in the app today: answering and booking in website chat, stopping double bookings, reminders, a person taking over a chat, a daily summary, scanning bills, invoices, a counter QR code.
 - Do not show or mention WhatsApp, Instagram, SMS, phone calls, Google Calendar or payments as working.
 - Call to action: Follow @orbit_ai_bingo.
+
+## Infinity Web and Apps services
+- It makes websites, AI automations and mobile apps for businesses. Vary the service from reel to reel.
+- Only websites have a price. Never give a price for automations or apps; ask people to message.
+- Explain what an automation or app could do, with an example marked as an example. Never imply a past client or a result.
+- Any other service needs the owner's word before it goes in a reel.
 
 ## Website offer (project "website")
 - Infinity Web & Apps builds websites for small businesses in Bengaluru.
