@@ -31,7 +31,7 @@ const db = openDb('data/agent.db'), desk = new Desk(tg), agent = new Agent({cfg:
   const at = `http://localhost:${config.port}`, name = `Reel ${p.id}, ${p.project === 'orbit' ? 'Orbit' : 'website'}`;
   if (kind === 'started') return toast('Making today\'s reels', 'I will show you each one when it is ready.', at);
   if (kind === 'live') return toast('Your reel is live', name, p.permalink ?? at); if (kind === 'problem') return toast('A reel needs you', name, `${at}/watch/${p.id}`);
-  toast('Your reel is ready', `${name}. Watch it and say yes or no.`, `${at}/watch/${p.id}`); if (Date.now() - desk.watched > 6_000) openPopup(`${at}/watch/${p.id}`);
+  toast('Your reel is ready', p.status === 'waiting' ? `${name}. Watch it and say yes or no.` : `${name}. Watch it now. It posts by itself ${new Date(p.post_at!).toLocaleString('en-IN', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}.`, `${at}/watch/${p.id}`); if (Date.now() - desk.watched > 6_000) openPopup(`${at}/watch/${p.id}`);
 }});
 // One copy at a time: two would both answer you and could both post.
 const beat = Number(db.kv('alive') ?? 0);

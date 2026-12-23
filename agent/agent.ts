@@ -95,7 +95,7 @@ export class Agent {
       if (!best) { db.set(p.id, {status: 'rejected', error: why.slice(0, 1500)}); await this.say(`Reel ${p.id} (${p.project}) was dropped. It didn't reach 8 out of 10 after ${cfg.maxRemakes} remakes.\n\nLast scores: ${why}`); return; }
       const video = await this.d.render(p.id, {project: p.project, scenes: best.draft.scenes}, cfg.samples, this.step(p, 'render', 'Making the full video')), auto = this.auto(p.project);
       const q = db.set(p.id, {status: auto ? 'approved' : 'waiting', draft: JSON.stringify(best.draft), idea: best.draft.idea, caption: fullCaption(best.draft), video, seconds: lengthOf(video), trial: auto && this.trial() ? 1 : 0, scores: best.scores, post_at: auto ? this.slot() : null, error: null});
-      db.setKv('took', String(Date.now() - began)); await this.show(q, best.draft, auto); if (!auto) this.d.notify?.('ready', q);
+      db.setKv('took', String(Date.now() - began)); await this.show(q, best.draft, auto); this.d.notify?.('ready', q);
     } catch (e) {
       const m = redact((e as Error).message);
       // Your Claude plan is used up for now. That is not the reel's fault, so wait half an hour and carry on.

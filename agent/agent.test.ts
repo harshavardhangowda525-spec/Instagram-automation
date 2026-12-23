@@ -89,3 +89,6 @@ test('notification text cannot break out of its script', () => { const t = toast
 test('says when the script is tried again', async () => {
   const {writeDraft} = await import('./claude.ts'), told: string[] = []; await assert.rejects(writeDraft(async () => 'no', 'orbit', [], null, '.', null, (t) => told.push(t)), /3 times/); assert.equal(told.length, 2); assert.match(told[0], /try 2 of 3/);
 });
+test('shows each reel as soon as it is made, without waiting for the rest, also when it posts by itself', async () => {
+  for (const auto of [false, true]) { const s = setup({ig: {}, cfg: {perDay: 3, autoPublish: {orbit: auto, website: auto}}}), told: string[] = []; s.agent.d.notify = (k, p) => told.push(`${k} ${p.id} ${p.status}`); s.agent.plan(); await s.agent.makeNext(); assert.deepEqual(told.slice(1), [`ready 1 ${auto ? 'approved' : 'waiting'}`]); assert.equal(s.db.by('queued').length, 2); }
+});
