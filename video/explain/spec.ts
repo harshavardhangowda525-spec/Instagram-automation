@@ -1,7 +1,17 @@
 /** An explainer: one voice explains the service from start to end, and every picture moves on the word that names it. */
 import type {Project} from '../daily/spec.ts';
 export type Beat = {say: string; /** Words that get a box when spoken. */ keys: string[]};
+/** Something on a panel. It arrives on the phrase "on" and may change on the phrase "then". */
+export type Block = {on?: string; ring?: boolean} & (
+  {k: 'say'; who: string; text: string; mine?: boolean} | {k: 'row'; icon?: string; a: string; b?: string; look?: Look; then?: string; to?: {a: string; b?: string; look: Look; icon?: string}} | {k: 'hero'; text: string; chips?: string[]} | {k: 'photos'; icons: string[]}
+  | {k: 'map'; text: string} | {k: 'button'; icon: string; text: string; tap?: string} | {k: 'toast'; icon: string; title: string; text: string} | {k: 'sum'; title: string; rows: [string, string][]} | {k: 'load'; then: string} | {k: 'big'; icon: string; text: string; look?: Look; then?: string; to?: {icon: string; text: string; look: Look}} | {k: 'zoom'; text: string; then: string});
+export type Look = 'plain' | 'good' | 'bad' | 'tint';
+export type Panel = {skin: 'site' | 'orbit' | 'phone' | 'page' | 'note' | 'search'; title: string; blocks: Block[]};
+export type Stage = {k: 'two'; l: Panel; r: Panel} | {k: 'one'; p: Panel} | {k: 'pile'; icon: string; label: string; items: {icon: string; text: string; on: string}[]} | {k: 'cards'} | {k: 'orbit'; name: string; team: string; soon: string};
+export type Story = {turn: number; hook: Stage; promise: Stage; problem: Stage; /** One panel for each part, and the phrase on which its big card moves aside. */ parts: {dock: string; p: Panel}[]; /** Orbit only: beat eight. */ offer?: Stage; reply?: string};
 export type Film = {
+  /** Set for every film after the first two: its pictures, as data. */
+  story?: Story;
   project: Project; shop: {name: string; kind: string};
   /** The four parts. "title" stays on the side, "ask" is the big card. */
   parts: {title: string; ask: string; icon: string}[];
@@ -29,10 +39,17 @@ export const said = (f: Film) => { const s = spans(f); return (beat: number, phr
 export const moments = (f: Film) => {
   const s = spans(f), at = said(f), web = f.project === 'website', start = [3, 4, 5, 6].map((i) => s[i].at - 0.1);
   /** The big card leaves for the side when its question has been asked. */
-  const dock = (web ? [at(3, 'Your website'), at(4, 'They see'), at(5, 'Your timings'), at(6, 'One tap')] : [at(3, 'A customer'), at(4, 'She finds'), at(5, 'Your customer'), at(6, 'Scan')]).map((x) => x - 0.22);
+  const dock = (f.story ? f.story.parts.map((p, i) => at(i + 3, p.dock)) : web ? [at(3, 'Your website'), at(4, 'They see'), at(5, 'Your timings'), at(6, 'One tap')] : [at(3, 'A customer'), at(4, 'She finds'), at(5, 'Your customer'), at(6, 'Scan')]).map((x) => x - 0.22);
   return {s, start, dock, offer: s[7].at - 0.1, close: s[8].at - 0.1, promise: s[1].at - 0.05, problem: s[2].at - 0.05,
-    web: web ? {link: at(1, 'answers'), look: at(2, 'look you up'), none: at(2, 'nothing'), next: at(2, 'next shop'), work: at(3, 'your work'), services: at(3, 'services'), photos: at(4, 'real photos'), person: at(4, 'the person'), hours: at(5, 'timings'), map: at(5, 'map'), tap: at(6, 'One tap'), ring: at(6, 'phone'), us: at(7, 'Infinity'), city: at(7, 'Bengaluru'), price: at(7, '₹10,000'), type: at(8, 'WEBSITE'), tell: at(8, 'tell us')} : null,
-    orbit: web ? null : {night: at(0, 'never'), name: at(1, 'Orbit'), team: at(1, 'AI team'), soon: at(1, 'coming soon'), you: at(2, 'is you'), jobs: [at(2, 'You reply'), at(2, 'you write'), at(2, 'you remind'), at(2, 'you do')], ask: at(3, 'are you free'), aria: at(3, 'Aria'), answer: at(3, 'Aria') + 0.45, slot: at(4, 'free slot'), book: at(4, 'books it'), two: at(4, 'two people'), remind: at(5, 'gets one'), chase: at(5, 'have to chase'), scan: at(6, 'Scan'), noted: at(6, 'noted'), sum: at(6, 'one summary'), over: at(7, 'simply'), follow: at(8, 'Follow us')}};
+    web: web && !f.story ? {link: at(1, 'answers'), look: at(2, 'look you up'), none: at(2, 'nothing'), next: at(2, 'next shop'), work: at(3, 'your work'), services: at(3, 'services'), photos: at(4, 'real photos'), person: at(4, 'the person'), hours: at(5, 'timings'), map: at(5, 'map'), tap: at(6, 'One tap'), ring: at(6, 'phone'), us: at(7, 'Infinity'), city: at(7, 'Bengaluru'), price: at(7, '₹10,000'), type: at(8, 'WEBSITE'), tell: at(8, 'tell us')} : null,
+    orbit: web || f.story ? null : {night: at(0, 'never'), name: at(1, 'Orbit'), team: at(1, 'AI team'), soon: at(1, 'coming soon'), you: at(2, 'is you'), jobs: [at(2, 'You reply'), at(2, 'you write'), at(2, 'you remind'), at(2, 'you do')], ask: at(3, 'are you free'), aria: at(3, 'Aria'), answer: at(3, 'Aria') + 0.45, slot: at(4, 'free slot'), book: at(4, 'books it'), two: at(4, 'two people'), remind: at(5, 'gets one'), chase: at(5, 'have to chase'), scan: at(6, 'Scan'), noted: at(6, 'noted'), sum: at(6, 'one summary'), over: at(7, 'simply'), follow: at(8, 'Follow us')}};
+};
+/** Everything that lands, changes or is tapped in a story film, with its sound. */
+export const events = (f: Film) => {
+  const out: {t: number; s: 'land' | 'ding' | 'bad' | 'tap'}[] = [], at = said(f), m = moments(f), st = f.story; if (!st) return out;
+  const panel = (p: Panel, b: number, from: number) => { for (const x of p.blocks) { out.push({t: x.on ? at(b, x.on) : from + 0.35, s: 'ding'}); if ('then' in x && x.then) out.push({t: at(b, x.then), s: 'to' in x && x.to?.look === 'bad' ? 'bad' : 'ding'}); if (x.k === 'button' && x.tap) out.push({t: at(b, x.tap) + 0.2, s: 'tap'}); } };
+  const stage = (g: Stage, b: number, from: number) => { out.push({t: from, s: 'land'}); if (g.k === 'two') { panel(g.l, b, from); panel(g.r, b, from + 0.15); } if (g.k === 'one') panel(g.p, b, from); if (g.k === 'pile') g.items.forEach((x) => out.push({t: at(b, x.on), s: 'land'})); if (g.k === 'cards') [0, 1, 2, 3].forEach((i) => out.push({t: from + i * 0.13, s: 'land'})); if (g.k === 'orbit') [g.name, g.soon].forEach((x) => out.push({t: at(b, x), s: 'ding'})); };
+  stage(st.hook, 0, 0.02); stage(st.promise, 1, m.promise); stage(st.problem, 2, m.problem); st.parts.forEach((p, i) => panel(p.p, i + 3, m.start[i])); if (st.offer) stage(st.offer, 7, m.offer); return out;
 };
 /** Splits a beat into pages of at most two short lines. It looks for the split that keeps phrases together and leaves no word alone. */
 export const pages = (s: Span, max = 21) => {

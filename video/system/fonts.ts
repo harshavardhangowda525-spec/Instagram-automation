@@ -7,6 +7,7 @@ let p: Promise<void> | null = null;
 export const fontsReady = () =>
   (p ??= Promise.all([
     ['Jakarta', 'plus-jakarta-sans-latin-wght-normal', '200 800', LATIN], ['Jakarta', 'plus-jakarta-sans-latin-ext-wght-normal', '200 800', EXT],
+    ['Jakarta', 'noto-sans-kannada-kannada-800-normal', '200 800', 'U+0C80-0CFF'], ['Jakarta', 'noto-sans-devanagari-devanagari-800-normal', '200 800', 'U+0900-097F'],
     ['Anton', 'anton-latin-400-normal', '400', LATIN], ['Anton', 'anton-latin-ext-400-normal', '400', EXT],
   ].map(async ([family, file, weight, unicodeRange]) => {
     const f = new FontFace(family, `url(${staticFile(`fonts/${file}.woff2`)}) format('woff2')`, {weight, unicodeRange});
