@@ -1,12 +1,14 @@
 # Instagram content agent
 
-Makes Instagram reels for Infinity Web & Apps and Orbit as coded motion graphics. Nothing here runs in the background: there is no dashboard, no local page and no start-up program.
+Makes Instagram reels for Infinity Web & Apps and Orbit as coded motion graphics. Nothing runs on the owner's computer: there is no dashboard, no local page and no start-up program. The daily reels are made in the cloud; see `daily/README.md`.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
 | `agent/` | Writing, honesty rules, review, planning and posting code |
+| `daily/` | The daily run: setup, making, checking, and the steps to follow |
+| `video/explain/` | The explainer reels. Every film made so far is in `films.ts` |
 | `scripts/voice.ts` | The spoken voices: narrator, customer and Aria. Free (Kokoro, Apache 2.0) |
 | `scripts/today.ts` | Makes a day's reels from a plan file. It never posts |
 | `analysis/` | The cohort analysis page. `data.ts` adds a new reading from Buffer and keeps the old ones |
