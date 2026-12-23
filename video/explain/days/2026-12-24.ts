@@ -6,9 +6,9 @@ const meet = (n: string, job: string) => ({say: `Meet ${n}, the ${job} agent in 
 
 export const firstToAutomate: Film = {
   project: 'website', shop: {name: 'Example shop', kind: 'Shop'},
-  parts: [{title: 'It repeats?', ask: 'Does it\nrepeat?', icon: 'repeat'}, {title: 'It has a rule?', ask: 'Does it follow\na rule?', icon: 'list'}, {title: 'It waits?', ask: 'Does it wait\nfor you?', icon: 'clock'}, {title: 'Needs you?', ask: 'Does it\nneed you?', icon: 'person'}],
+  parts: [{title: 'Repeats?', ask: 'Does it\nrepeat?', icon: 'repeat'}, {title: 'Has a rule?', ask: 'Does it follow\na rule?', icon: 'list'}, {title: 'Waits?', ask: 'Does it wait\nfor you?', icon: 'clock'}, {title: 'Needs you?', ask: 'Does it\nneed you?', icon: 'person'}],
   beats: [
-    {say: 'Copying. Replying. Reminding. Sorting. Which of these should you still be doing by hand?', keys: ['by hand']},
+    {say: 'Stop doing these by hand. Copying. Replying. Reminding.', keys: ['Stop doing', 'by hand']},
     {say: 'Put every job through four quick tests, and you will know what to hand over to AI first.', keys: ['four quick tests', 'hand over']},
     {say: 'Because small jobs eat the day, and the work only you can do gets pushed to tomorrow.', keys: ['eat the day', 'tomorrow']},
     {say: 'Test one. Does it repeat? Copying every order into a sheet is the same job, again and again. Hand it over.', keys: ['repeat', 'Hand it over']},
@@ -18,8 +18,8 @@ export const firstToAutomate: Film = {
     {say: 'So start with one small job. At Infinity Web and Apps, we build AI automations for businesses in Bengaluru.', keys: ['one small job', 'AI automations']},
     {say: 'Send us a message that says AUTOMATION, and tell us the job you repeat the most.', keys: ['AUTOMATION']},
   ],
-  story: {turn: 1, reply: 'Copying orders by hand', service: AUTO, aside: {icon: 'bolt', text: 'One small\njob first'},
-    hook: {k: 'pile', icon: 'person', label: 'You', items: [{icon: 'list', text: 'Copying', on: 'Copying'}, {icon: 'chat', text: 'Replying', on: 'Replying'}, {icon: 'bell', text: 'Reminding', on: 'Reminding'}, {icon: 'note', text: 'Sorting', on: 'Sorting'}]},
+  story: {turn: 1, reply: 'Copying orders by hand', service: AUTO, aside: {icon: 'bolt', text: 'One small\njob first'}, last: {skin: 'note', title: 'Hand over first', blocks: [{k: 'row', icon: 'tick', a: 'Copying orders', look: 'good'}, {k: 'row', icon: 'tick', a: 'Price replies', look: 'good', on: 'start with'}, {k: 'row', icon: 'tick', a: 'Reminders', look: 'good', on: 'one small'}, {k: 'row', icon: 'person', a: 'You keep the rest', look: 'tint', on: 'job'}]},
+    hook: {k: 'pile', icon: 'person', label: 'You', items: [{icon: 'list', text: 'Copying', on: 'Stop'}, {icon: 'chat', text: 'Replying', on: 'these'}, {icon: 'bell', text: 'Reminding', on: 'by hand'}, {icon: 'clock', text: 'All day', on: 'Reminding'}]},
     promise: {k: 'cards'},
     problem: {k: 'one', p: {skin: 'note', title: 'My day (example)', blocks: [{k: 'row', icon: 'list', a: 'Copy orders', look: 'bad'}, {k: 'row', icon: 'chat', a: 'Same replies', look: 'bad', on: 'eat'}, {k: 'row', icon: 'star', a: 'Plan a new offer', b: 'Today', look: 'tint', on: 'only you', then: 'tomorrow', to: {a: 'Plan a new offer', b: 'Pushed to tomorrow', look: 'bad', icon: 'cross'}}]}},
     parts: [
@@ -143,17 +143,17 @@ export const meetTheTeam: Film = {
     {say: 'The seventh is Orbit, the manager. It plans the work, and sends you a summary every morning and evening.', keys: ['the manager', 'a summary']},
     {say: 'Seven agents. One team. You stay in charge. Follow us, and see it first.', keys: ['Follow us']},
   ],
-  story: {turn: 0,
+  story: {turn: 0, icons: ['chat', 'call', 'bell', 'note', 'book', 'star', 'list'],
     hook: {k: 'pile', icon: 'door', label: 'Shop', items: [{icon: 'chat', text: 'Answering', on: 'Answering'}, {icon: 'call', text: 'Calling', on: 'Calling'}, {icon: 'bell', text: 'Reminding', on: 'Reminding'}, {icon: 'rupee', text: 'Billing', on: 'Billing'}]},
     promise: {k: 'orbit', name: 'Orbit', team: 'seven AI', soon: 'coming soon'},
     problem: {k: 'one', p: {skin: 'note', title: 'Your day (example)', blocks: [{k: 'row', icon: 'door', a: 'You open', look: 'tint', on: 'You open'}, {k: 'row', icon: 'scissors', a: 'You serve', look: 'tint', on: 'you serve'}, {k: 'row', icon: 'call', a: 'You chase', look: 'tint', on: 'you chase'}, {k: 'row', icon: 'moon', a: 'You close', look: 'tint', on: 'you close'}]}},
     parts: [
-      {dock: 'Aria', p: {skin: 'orbit', title: 'Aria, by Orbit', blocks: [{k: 'say', who: 'Customer, on your website', text: 'Can I come at 5?', on: 'answers'}, {k: 'say', who: 'Aria', mine: true, text: 'Yes, 5 PM is free. Booked!', on: 'takes'}, {k: 'big', icon: 'call', text: 'Vox: being built', on: 'Vox'}]}},
+      {dock: 'Aria', p: {skin: 'orbit', title: 'Aria and Vox', blocks: [{k: 'say', who: 'Customer, on your website', text: 'Can I come at 5?', on: 'answers'}, {k: 'say', who: 'Aria', mine: true, text: 'Yes, 5 PM is free. Booked!', on: 'takes'}, {k: 'big', icon: 'call', text: 'Vox: being built', on: 'Vox'}]}},
       {dock: 'It sends', p: {skin: 'orbit', title: 'Nudge, by Orbit', blocks: [{k: 'toast', icon: 'bell', title: 'Reminder', text: 'See you tomorrow at 5 PM', on: 'reminders'}, {k: 'row', icon: 'chat', a: 'New enquiry', b: 'Followed up', look: 'good', on: 'follows up'}, {k: 'big', icon: 'star', text: 'Asks for a review', on: 'a review'}]}},
       {dock: 'Ledger', p: {skin: 'orbit', title: 'The money agents', blocks: [{k: 'row', icon: 'note', a: 'Ledger: invoice', b: 'Priya, ₹1,200', look: 'good', on: 'your invoices'}, {k: 'row', icon: 'camera', a: 'Khata: bill scanned', b: 'Towels, ₹900', look: 'good', on: 'your bills'}, {k: 'sum', title: 'This month', rows: [['Money in', '₹48,000'], ['Money out', '₹21,000']], on: 'the accounts'}]}},
-      {dock: 'Spark', p: {skin: 'orbit', title: 'Spark, by Orbit', blocks: [{k: 'row', icon: 'gift', a: 'Offers', b: 'Planned', look: 'tint', on: 'your offers'}, {k: 'row', icon: 'camera', a: 'Social posts', b: 'Planned', look: 'tint', on: 'posts'}, {k: 'big', icon: 'clock', text: 'Spark comes later', on: 'comes'}]}},
+      {dock: 'Spark', p: {skin: 'orbit', title: 'Spark, by Orbit', blocks: [{k: 'row', icon: 'gift', a: 'Offers', b: 'Coming later', look: 'tint', on: 'your offers'}, {k: 'row', icon: 'camera', a: 'Social posts', b: 'Coming later', look: 'tint', on: 'posts'}, {k: 'big', icon: 'clock', text: 'Spark comes later', on: 'comes'}]}},
     ],
-    offer: {k: 'one', p: {skin: 'orbit', title: 'Orbit, the manager', blocks: [{k: 'row', icon: 'list', a: 'Plans the work', look: 'tint', on: 'It plans'}, {k: 'sum', title: 'Your evening', rows: [['Bookings', '9'], ['New enquiries', '4'], ['Needs you', '1']], on: 'a summary'}]}}},
+    offer: {k: 'one', p: {skin: 'orbit', title: 'Orbit, the manager', blocks: [{k: 'row', icon: 'list', a: 'Plans the work', look: 'tint', on: 'It plans'}, {k: 'sum', title: 'Morning and evening', rows: [['Bookings', '9'], ['New enquiries', '4'], ['Needs you', '1']], on: 'a summary'}]}}},
 };
 export const billToReport: Film = {
   project: 'orbit', shop: {name: 'Example cafe', kind: 'Cafe'},
