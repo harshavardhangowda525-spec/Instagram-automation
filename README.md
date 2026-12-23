@@ -8,6 +8,8 @@ Makes Instagram reels for Infinity Web & Apps and Orbit as coded motion graphics
 |---|---|
 | `agent/` | Writing, honesty rules, review, planning and posting code |
 | `scripts/voice.ts` | The spoken voices: narrator, customer and Aria. Free (Kokoro, Apache 2.0) |
+| `scripts/today.ts` | Makes a day's reels from a plan file. It never posts |
+| `analysis/` | The cohort analysis page. `data.ts` adds a new reading from Buffer and keeps the old ones |
 | `config/facts.md` | The only facts the writer may use. Edit this when Orbit or your offer changes |
 | `video/daily/` | Turns a script into a finished reel |
 | `video/three/engine.tsx` | The renderer. Each frame averages many samples, so motion blur, depth of field and soft shadows are real |

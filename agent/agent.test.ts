@@ -14,7 +14,7 @@ import {type Button, Telegram} from './telegram.ts';
 
 const orbit: Draft = {idea: 'A tailor misses a fitting request', brief: {who: 'tailors', takeaway: 'late messages are customers', action: 'follow', proof: 'chat', visual: 'wall'},
   scenes: [{type: 'messages', headline: 'Shop shut.\nPhone still busy.', say: 'You closed the shop, but customers kept asking.', messages: Array.from({length: 12}, (_, i) => `Is it ready ${i}?`)}, {type: 'chat', headline: 'Aria answers.', say: 'Booked, while you were at home.', shop: 'Needle Nook', customer: 'Can I come for a fitting tomorrow?', reply: 'Yes, 5 PM is free. Shall I book it?', confirm: 'Yes please', booked: ['Fitting', 'Tomorrow, 5 PM']}],
-  caption: 'Your shop closes. Your customers keep asking. Orbit is coming soon. Follow @infinitywebapps.', hashtags: ['#tailor', '#bengaluru', '#smallbusiness']};
+  caption: 'Your shop closes. Your customers keep asking. Orbit is coming soon. Follow @orbit_ai_bingo.', hashtags: ['#tailor', '#bengaluru', '#smallbusiness']};
 const good = '{"purpose":9,"hook":8,"motion":8,"texture":9,"clarity":8,"fixes":[]}', poor = '{"purpose":9,"hook":5,"motion":8,"texture":9,"clarity":8,"fixes":["Shorter hook"]}';
 const video = join(mkdtempSync(join(tmpdir(), 'agent-')), 'v.mp4'); writeFileSync(video, 'video'); writeFileSync(join(video, '..', 'f001.jpg'), 'x');
 type IgOpts = {publish?: 'ok' | 'lost' | 'dead'; state?: string};
@@ -50,7 +50,7 @@ const setup = (o: {cfg?: Partial<Config>; reviews?: string[]; ig?: IgOpts; at?: 
 
 test('plans once a day, waits for approval, and hands over for posting by hand', async () => {
   const s = setup(); s.agent.plan(); s.agent.plan(); assert.equal(s.db.by('queued').length, 1); await s.agent.makeNext(); assert.equal(s.db.get(1)!.status, 'waiting');
-  await s.press('now'); assert.equal(s.db.get(1)!.status, 'handed'); assert.ok(s.said.at(-1)!.includes('Follow @infinitywebapps')); await s.press('posted'); assert.equal(s.db.get(1)!.status, 'posted');
+  await s.press('now'); assert.equal(s.db.get(1)!.status, 'handed'); assert.ok(s.said.at(-1)!.includes('Follow @orbit_ai_bingo')); await s.press('posted'); assert.equal(s.db.get(1)!.status, 'posted');
 });
 test('does not plan before MAKE_AT, and catches up if the computer was off', () => { const s = setup({at: '2026-12-22T07:59:00'}); s.agent.plan(); assert.equal(s.db.by('queued').length, 0); s.clock.t = new Date('2026-12-22T15:00:00'); s.agent.plan(); assert.equal(s.db.by('queued').length, 1); });
 test('no reply means it is never posted', async () => { const s = setup({ig: {}}); s.agent.plan(); await s.agent.makeNext(); s.clock.t = new Date('2027-01-05T19:30:00'); await s.agent.publishDue(); assert.equal(s.calls.publish, 0); assert.equal(s.db.get(1)!.status, 'waiting'); });

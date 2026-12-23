@@ -7,7 +7,7 @@ export const T = {
 export const DURATION = Math.round(T.total * FPS);
 export const copy = {
   hook1: 'This clinic is open.', hook2: 'Nobody can tell.', query: 'dentist near me', missing: 'No website to visit.', found1: 'Now they can see', found2: 'you’re open.',
-  offer: 'Your business website for', price: '₹10,000', cta: 'DM us “WEBSITE”', brand: 'Infinity Web & Apps', handle: '@infinitywebapps', note: 'Example businesses',
+  offer: 'Your business website for', price: '₹10,000', cta: 'DM us “WEBSITE”', brand: 'Infinity Web & Apps', handle: '@infinity.webandapps', note: 'Example businesses',
 };
 export const clinic = {name: 'Smile House', kind: 'Dental Clinic', headline: 'Gentle dental care in your neighbourhood', open: 'Open today until 9 PM'};
 export const results = ['Bright Teeth Dental', 'City Dental Studio', 'Pearl Dental Care'];

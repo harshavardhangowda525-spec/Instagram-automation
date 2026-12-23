@@ -8,7 +8,7 @@ Anything not on this page must not be claimed.
 - Its AI receptionist is called Aria.
 - Working in the app today: answering and booking in website chat, stopping double bookings, reminders, a person taking over a chat, a daily summary, scanning bills, invoices, a counter QR code.
 - Do not show or mention WhatsApp, Instagram, SMS, phone calls, Google Calendar or payments as working.
-- Call to action: Follow @infinitywebapps.
+- Call to action: Follow @orbit_ai_bingo.
 
 ## Website offer (project "website")
 - Infinity Web & Apps builds websites for small businesses in Bengaluru.

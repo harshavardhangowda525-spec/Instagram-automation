@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instagram cohort analysis</title>
+<meta name="claude:search" content="A cohort analysis of Instagram posts from two accounts, Orbit and Infinity Web &amp; Apps. Groups posts by account, week, posting time or story and compares views, reach, watch time and likes, as 3D glass bars or a table. Also shows the day's scheduled reels.">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="water" aria-hidden="true"></canvas>
+<main>
+<header><div><h1 id="title">Reading your results</h1><p id="lead"></p></div><p id="fresh"></p></header>
+<section class="goals gl" id="goals" aria-label="Views in the last 30 days"></section>
+<section class="stage gl">
+ <div class="bar"><label>Group by <select id="by"></select></label><div class="seg" id="metric" role="group" aria-label="Measure"></div><div class="seg" id="mode" role="group" aria-label="What each bar is"></div><div class="seg" id="view" role="group" aria-label="View"></div></div>
+ <p id="none" hidden></p><div class="split" id="split"><div id="scene"><canvas id="gl" tabindex="0" aria-label="Cohort chart in 3D. The table view holds the same numbers."></canvas><div id="labels" aria-hidden="true"></div><div id="flat" class="scroll" hidden></div></div>
+ <aside id="side" aria-live="polite"></aside></div>
+ <div class="foot" id="foot"><div id="scale"></div><p id="how"></p></div>
+</section>
+<section class="gl day" id="day"><h2 id="tt"></h2><ol id="slots"></ol></section>
+<section class="pair"><div class="gl" id="best"><h2 id="rt"></h2><ol id="reels"></ol></div><div class="gl"><h2>What this says</h2><ol id="log"></ol></div></section>
+</main><div id="tip" role="status" hidden></div>
+<script type="module" src="app.js"></script></body></html>

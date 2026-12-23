@@ -25,5 +25,5 @@ export const chat = {
 };
 export const copy = {
   hook1: 'Your shop is closed.', hook2: 'Your customers aren’t.', answer: 'Answered at 9:04 PM.', meet: 'Orbit answers for you.',
-  name: 'Orbit', what: 'The AI front desk\nfor small businesses', soon: 'Coming soon', cta: 'Follow @infinitywebapps', note: 'Example shop and messages',
+  name: 'Orbit', what: 'The AI front desk\nfor small businesses', soon: 'Coming soon', cta: 'Follow @orbit_ai_bingo', note: 'Example shop and messages',
 };

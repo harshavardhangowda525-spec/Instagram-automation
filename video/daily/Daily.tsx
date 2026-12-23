@@ -60,7 +60,7 @@ const End: React.FC<{project: Reel['project']; world?: World}> = ({project, worl
     <div style={{position: 'absolute', left: 0, right: 0, top: 922, textAlign: 'center'}}>
       <KineticType text="Orbit" at={0.1} size={210} align="center" by="char" tracking={-0.05} />
       <KineticType text={'The AI front desk\nfor small businesses'} at={0.45} size={66} align="center" weight={700} colour={orbit.ink} leading={1.18} style={{marginTop: 6}} />
-      <div style={{marginTop: 44}}><Pill text="Follow @infinitywebapps" at={1} bg={orbit.mint} ink={orbit.mintInk} /></div>
+      <div style={{marginTop: 44}}><Pill text="Follow @orbit_ai_bingo" at={1} bg={orbit.mint} ink={orbit.mintInk} /></div>
     </div></>
 ) : (
   <><Stage3D shot={L.hangingSign} props={{text: PRICE, world, turn: 1}} />{world && world !== 'steel' ? <Shade /> : null}

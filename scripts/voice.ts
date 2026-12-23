@@ -46,7 +46,7 @@ export const ensureVoice = async () => {
 };
 const ones = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 /** Written text → how a person says it. */
-export const spoken = (s: string) => s.replace(/\s+/g, ' ').replace(/₹\s?10,000/g, 'ten thousand rupees').replace(/(\d{1,2}):00 ?([AP])M/g, '$1 $2M').replace(/(\d{1,2}):0(\d) ?([AP])M/g, '$1 oh $2 $3M').replace(/(\d{1,2}):(\d\d) ?([AP])M/g, '$1 $2 $3M').replace(/\b([AP])M\b/g, '$1 M').replace(/\bDM\b/g, 'D M').replace(/\bAI\b/g, 'A I').replace(/@infinitywebapps/g, 'Infinity Web Apps').replace(/&/g, 'and').replace(/\b(\d|1[0-2])\b/g, (_, n: string) => ones[Number(n)]).trim();
+export const spoken = (s: string) => s.replace(/\s+/g, ' ').replace(/₹\s?10,000/g, 'ten thousand rupees').replace(/(\d{1,2}):00 ?([AP])M/g, '$1 $2M').replace(/(\d{1,2}):0(\d) ?([AP])M/g, '$1 oh $2 $3M').replace(/(\d{1,2}):(\d\d) ?([AP])M/g, '$1 $2 $3M').replace(/\b([AP])M\b/g, '$1 M').replace(/\bDM\b/g, 'D M').replace(/\bAI\b/g, 'A I').replace(/@infinity\.webandapps/g, 'Infinity Web and Apps').replace(/@orbit_ai_bingo/g, 'Orbit').replace(/&/g, 'and').replace(/\b(\d|1[0-2])\b/g, (_, n: string) => ones[Number(n)]).trim();
 let model: Promise<{run: (ids: number[], who: Who) => Promise<Float32Array>; ids: Map<string, number>}> | null = null;
 const load = async () => {
   await ensureVoice(); const s = await ort.InferenceSession.create(join(DIR, 'model.int8.onnx')), raw = readFileSync(join(DIR, 'voices.bin')), all = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
