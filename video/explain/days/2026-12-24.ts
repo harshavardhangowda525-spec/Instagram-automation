@@ -69,7 +69,7 @@ export const enquiryFlow: Film = {
     {say: 'Send us a message that says AUTOMATION, and tell us where your enquiries come from.', keys: ['AUTOMATION']},
   ],
   story: {turn: 2, reply: 'Mostly from our website', service: AUTO, aside: {icon: 'person', text: 'You do the\ntalking'}, last: {skin: 'note', title: 'Done for you', blocks: [{k: 'row', icon: 'chat', a: 'First reply', look: 'good'}, {k: 'row', icon: 'list', a: 'Details saved', look: 'good', on: 'You do'}, {k: 'row', icon: 'repeat', a: 'Follow-up', look: 'good', on: 'the talking'}, {k: 'row', icon: 'person', a: 'You: the talking', look: 'tint', on: 'At'}]},
-    hook: {k: 'one', p: {skin: 'phone', title: 'Your messages', blocks: [{k: 'say', who: 'Customer, Monday', text: 'What does a kitchen cost?'}, {k: 'row', icon: 'calendar', a: 'Thursday', b: 'Three days later', look: 'tint', on: 'Thursday'}, {k: 'row', icon: 'cross', a: 'No reply', look: 'bad', on: 'Did anyone'}]}},
+    hook: {k: 'one', p: {skin: 'phone', title: 'Your messages', blocks: [{k: 'say', who: 'Customer, Monday', text: 'What does a kitchen cost?'}, {k: 'row', icon: 'calendar', a: 'Monday', b: 'Just now', then: 'Thursday', to: {a: 'Thursday', b: 'Three days later', look: 'tint'}}, {k: 'row', icon: 'clock', a: 'Waiting for a reply', then: 'Did anyone', to: {a: 'No reply', look: 'bad', icon: 'cross'}}]}},
     promise: {k: 'cards'},
     problem: {k: 'pile', icon: 'person', label: 'You', items: [{icon: 'chat', text: 'The message', on: 'the message'}, {icon: 'call', text: 'The number', on: 'the number'}, {icon: 'clock', text: 'The follow-up', on: 'the follow-up'}, {icon: 'cross', text: 'No list', on: 'in your'}]},
     parts: [
@@ -93,8 +93,8 @@ export const pocketShop: Film = {
     {say: 'One icon, and your shop is right there. At Infinity Web and Apps, we build mobile apps for businesses in Bengaluru.', keys: ['One icon', 'mobile apps']},
     {say: 'Send us a message that says APP, and tell us what your customers buy again and again.', keys: ['APP']},
   ],
-  story: {turn: 3, reply: 'Fresh bread every day', service: APP, aside: {icon: 'phone', text: 'One icon\naway'},
-    hook: {k: 'one', p: {skin: 'phone', title: 'A regular customer', blocks: [{k: 'row', icon: 'cookie', a: 'Last week: bread', look: 'good'}, {k: 'row', icon: 'cookie', a: 'This week: bread', look: 'good', on: 'every week'}, {k: 'big', icon: 'repeat', text: 'Start from zero', look: 'bad', on: 'from zero'}]}},
+  story: {turn: 3, reply: 'Fresh bread every day', service: APP, aside: {icon: 'phone', text: 'One icon\naway'}, last: {skin: 'phone', title: "Meena's phone", blocks: [{k: 'big', icon: 'cake', text: 'Daily Bakes app'}, {k: 'button', icon: 'repeat', text: 'Order again', on: 'your shop'}, {k: 'row', icon: 'tick', a: 'One tap away', look: 'good', on: 'right there'}]},
+    hook: {k: 'one', p: {skin: 'phone', title: 'A regular customer', blocks: [{k: 'row', icon: 'cookie', a: 'Last week: bread', look: 'good'}, {k: 'row', icon: 'cookie', a: 'This week: bread', look: 'good'}, {k: 'big', icon: 'bag', text: 'Same order again', then: 'So why', to: {icon: 'repeat', text: 'Start from zero', look: 'bad'}}]}},
     promise: {k: 'one', p: {skin: 'phone', title: 'Daily Bakes app', blocks: [{k: 'hero', text: 'Good morning,\nMeena', chips: ['Bread', 'Cakes', 'Cookies'], on: 'a mobile app'}, {k: 'photos', icons: ['cake', 'cookie', 'cup'], on: 'a shop'}, {k: 'button', icon: 'repeat', text: 'Order again', on: 'come back'}]}},
     problem: {k: 'one', p: {skin: 'phone', title: 'Call from Meena', blocks: [{k: 'say', who: 'Meena', text: 'One brown bread, please', on: 'the same call'}, {k: 'say', who: 'Your shop', mine: true, text: 'Sure. What size?', on: 'questions'}, {k: 'say', who: 'Your shop', mine: true, text: 'And your address?', on: 'address'}, {k: 'row', icon: 'repeat', a: 'Same as last week', look: 'bad', on: 'all over'}]}},
     parts: [
@@ -194,7 +194,7 @@ export const beforeTheVisit: Film = {
     {say: 'It stays quiet at night. And if someone asks it to stop, it stops.', keys: ['quiet at night', 'it stops']},
     by('Nudge'),
   ],
-  story: {turn: 2, hook: {k: 'one', p: {skin: 'phone', title: 'Ravi, check-up', blocks: [{k: 'row', icon: 'calendar', a: 'Monday: booked', look: 'good'}, {k: 'row', icon: 'tooth', a: 'Saturday: the visit', look: 'tint', on: 'The visit'}, {k: 'big', icon: 'person', text: 'Will Ravi come?', look: 'bad', on: 'Will they'}]}},
+  story: {turn: 2, hook: {k: 'one', p: {skin: 'phone', title: 'Ravi, check-up', blocks: [{k: 'row', icon: 'calendar', a: 'Monday: booked', look: 'good'}, {k: 'row', icon: 'tooth', a: 'Saturday: the visit', look: 'tint'}, {k: 'big', icon: 'person', text: 'Five days to go', then: 'Will they', to: {icon: 'person', text: 'Will Ravi come?', look: 'bad'}}]}},
     promise: ORBIT,
     problem: {k: 'one', p: {skin: 'note', title: 'Saturday (example)', blocks: [{k: 'row', icon: 'person', a: '10 AM, Ravi', b: 'Forgot', look: 'bad', on: 'forget'}, {k: 'big', icon: 'chair', text: 'Empty chair', look: 'bad', on: 'the chair'}]}},
     parts: [
