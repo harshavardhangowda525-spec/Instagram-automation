@@ -18,7 +18,7 @@ Same explainer format. Five for each account, each with its own topic. Nothing h
 | Khata | From a photo of a bill to the month's accounts |
 | Nudge | What happens between a booking and the visit |
 | Ledger | The invoice you forgot to follow up |
-| Vox | When the phone rings and your hands are full (being built) |
+| Vox | When the phone rings and your hands are full: one call, from hello to booked (coming by the end of January) |
 
 ## Orbit, second set
 | Agent | Topic |

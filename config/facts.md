@@ -4,11 +4,11 @@ Anything not on this page must not be claimed.
 
 ## Orbit (project "orbit")
 - Orbit gives small businesses an AI team that answers customers, takes bookings, sends reminders and keeps the books.
-- It is not launched. There is no launch date. Every post says "Coming soon".
+- It is not launched. There is no launch date for Orbit as a whole. Every post says "Coming soon" (Vox has its own line below).
 - Its AI team has seven agents. Feature all of them in turn, never only Aria:
   - Orbit, the manager: plans the work and gives the owner a morning and evening summary.
   - Aria, the front desk: answers website chat and books.
-  - Vox, the voice: answers phone calls. Say "being built"; it needs a phone service connected.
+  - Vox, the voice: always explain what it does, never only that it is being built. It answers the shop's phone, greets the caller, answers about services, prices and timings, checks free times, books and moves a visit, takes a message, connects the caller to a person who asks for one, and leaves the written call in the inbox. English, Hindi and Kannada. It is not live yet: say "Coming by the end of January", for Vox only.
   - Nudge, reminders: appointment reminders, follow-ups with new enquiries, review requests.
   - Ledger, invoices: makes invoices and reminds about overdue ones. Do not show a live payment.
   - Khata, accounts: reads a photo of a bill, notes expenses and sales, makes the month's report.
@@ -31,4 +31,4 @@ Anything not on this page must not be claimed.
 
 ## Never
 - No testimonials, clients, user numbers, results, reviews or statistics.
-- No launch dates. No promises of more sales, bookings or search ranking.
+- No launch dates, except the owner's end of January for Vox. No promises of more sales, bookings or search ranking.
