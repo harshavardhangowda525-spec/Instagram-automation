@@ -21,7 +21,7 @@ export const noiseField = (size: number, cells: [number, number], octaves: numbe
   for (let i = 0; i < out.length; i++) out[i] /= total;
   return out;
 };
-const toTexture = (size: number, px: (i: number, x: number, y: number) => [number, number, number], srgb = false) => {
+export const toTexture = (size: number, px: (i: number, x: number, y: number) => [number, number, number], srgb = false) => {
   const d = new Uint8Array(size * size * 4);
   for (let y = 0, i = 0; y < size; y++) for (let x = 0; x < size; x++, i++) {
     const c = px(i, x, y); d[i * 4] = clamp(c[0]) * 255; d[i * 4 + 1] = clamp(c[1]) * 255; d[i * 4 + 2] = clamp(c[2]) * 255; d[i * 4 + 3] = 255;

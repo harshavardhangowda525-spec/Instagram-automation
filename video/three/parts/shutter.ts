@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {canvasTexture, noiseField, normalFrom} from '../materials';
 import {rng} from '../../system/time';
 
-export const makeShutter = (env: THREE.Texture, word: string, opts = {w: 9, h: 13, pitch: 0.36}) => {
+export const makeShutter = (env: THREE.Texture, word: string, paint: readonly string[] = ['#878c93', '#d9d4c6'], opts = {w: 9, h: 13, pitch: 0.36}) => {
   const {w, h, pitch} = opts, rows = Math.round(h / pitch), per = 12, pos: number[] = [], uv: number[] = [], idx: number[] = [];
   const cols = 2;
   for (let r = 0; r < rows; r++) for (let k = 0; k <= per; k++) {
@@ -25,14 +25,14 @@ export const makeShutter = (env: THREE.Texture, word: string, opts = {w: 9, h: 1
   const chips = Array.from({length: 900}, () => [rand() * W, H * (0.48 + rand() * 0.27), 0.6 + rand() ** 5 * 9, rand() * 3]);
   const grime = Array.from({length: 260}, () => [rand() * W, rand() * H, 2 + rand() * 10, 40 + rand() * 420, rand() * 0.13]);
   const map = canvasTexture(W, H, (c) => {
-    c.fillStyle = '#878c93'; c.fillRect(0, 0, W, H);
-    paintMask(c, W, H, '#d9d4c6');
-    c.fillStyle = '#7f848c'; for (const [x, y, s, a] of chips) { c.beginPath(); c.ellipse(x, y, s * 1.8, s * 0.6, a, 0, 7); c.fill(); }
+    c.fillStyle = paint[0]; c.fillRect(0, 0, W, H);
+    paintMask(c, W, H, paint[1]);
+    c.fillStyle = paint[0]; for (const [x, y, s, a] of chips) { c.beginPath(); c.ellipse(x, y, s * 1.8, s * 0.6, a, 0, 7); c.fill(); }
     for (const [x, y, gw, gh, a] of grime) { const l = c.createLinearGradient(0, y, 0, y + gh); l.addColorStop(0, `rgba(48,32,22,${a * 1.7})`); l.addColorStop(1, 'rgba(48,32,22,0)'); c.fillStyle = l; c.fillRect(x, y, gw, gh); }
     const l = c.createLinearGradient(0, H * 0.72, 0, H); l.addColorStop(0, 'rgba(40,28,22,0)'); l.addColorStop(1, 'rgba(30,20,16,.75)'); c.fillStyle = l; c.fillRect(0, 0, W, H);
   });
   const rm = canvasTexture(W, H, (c) => { // G rough, B metal
-    c.fillStyle = 'rgb(255,112,235)'; c.fillRect(0, 0, W, H);
+    c.fillStyle = paint[0] === '#878c93' ? 'rgb(255,112,235)' : 'rgb(255,120,110)'; c.fillRect(0, 0, W, H);
     for (const [x, y, gw, gh, a] of grime) { c.fillStyle = `rgba(255,205,120,${a * 2.4})`; c.fillRect(x, y, gw, gh); }
     paintMask(c, W, H, 'rgb(255,120,20)');
     c.fillStyle = 'rgb(255,112,235)'; for (const [x, y, s, a] of chips) { c.beginPath(); c.ellipse(x, y, s * 1.8, s * 0.6, a, 0, 7); c.fill(); }

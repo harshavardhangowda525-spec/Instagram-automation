@@ -1,4 +1,5 @@
 /** A daily reel is data: 2 to 4 scenes with words. The agent writes one of these; video and sound both read it. */
+import type {World} from '../system/worlds.ts';
 export type Project = 'orbit' | 'website';
 export type SceneSpec =
   | {type: 'shutter'; headline: string; say: string; word: string}
@@ -6,15 +7,20 @@ export type SceneSpec =
   | {type: 'thrown'; headline: string; say: string; text: string; time: string}
   | {type: 'chat'; headline: string; say: string; shop: string; customer: string; reply: string; confirm: string; booked: [string, string]}
   | {type: 'street'; headline: string; say: string; name: string; kind: string; lightsOn: boolean}
+  | {type: 'board'; headline: string; say: string; rows: string[]}
+  | {type: 'bill'; headline: string; say: string; title: string; lines: [string, string][]; total: string}
+  | {type: 'diary'; headline: string; say: string; day: string; slots: [string, string][]}
+  | {type: 'door'; headline: string; say: string; from: string; to: string; note: string}
+  | {type: 'clock'; headline: string; say: string; from: string; to: string}
   | {type: 'site'; headline: string; after: string; say: string; sayAfter: string; name: string; kind: string; search: string; others: string[]; siteHeadline: string; open: string};
 /** voice: how long each spoken line really is, in seconds, per scene and then the closing card. Left out, it is estimated. */
-export type Reel = {project: Project; scenes: SceneSpec[]; voice?: number[][]};
+export type Reel = {project: Project; scenes: SceneSpec[]; voice?: number[][]; /** Wall, light, colours and music. */ world?: World};
 export type Who = 'narrator' | 'customer' | 'aria';
 export type Line = {who: Who; text: string};
 
 export const FPS = 30;
 /** The shortest each scene may be. A scene grows to fit what is said in it. */
-export const SECONDS: Record<SceneSpec['type'] | 'end', number> = {shutter: 2.1, messages: 4.4, thrown: 2.3, chat: 5.9, street: 3, site: 7.3, end: 4.2};
+export const SECONDS: Record<SceneSpec['type'] | 'end', number> = {shutter: 2.1, messages: 4.4, thrown: 2.3, chat: 5.9, street: 3, board: 3.2, bill: 3.6, diary: 3.4, door: 2.6, clock: 2.8, site: 7.3, end: 4.2};
 export const PRICE = '₹10,000';
 const END: Record<Project, string> = {orbit: 'Orbit, the AI front desk for small businesses. Coming soon.', website: `Your business website, for ${PRICE}. DM us: website.`};
 /** Messages that have already landed when the scene opens, so the first frame is never empty. */
@@ -22,6 +28,8 @@ export const PILE_LEAD = 1.1;
 /** When message i of n lands, in seconds from the start of a scene of this length. Picture and sound both use this. */
 export const messageAt = (i: number, n: number, len: number) => (i / n) * (len - 1.4 + PILE_LEAD) - PILE_LEAD;
 
+/** When the clock's hands arrive, in a scene of this length. Picture and sound both use this. */
+export const clockStops = (len: number) => Math.max(1.7, len * 0.66);
 /** Everything spoken in a scene, in order. */
 export const linesOf = (s: SceneSpec): Line[] => {
   const say: Line = {who: 'narrator', text: s.say};

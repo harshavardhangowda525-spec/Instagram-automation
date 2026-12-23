@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {type Plan, planFor} from './growth.ts';
 import {mkdtempSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -20,11 +21,18 @@ const good = '{"purpose":9,"hook":8,"motion":8,"texture":9,"clarity":8,"fixes":[
 test('setup changes one setting and keeps the rest', () => { assert.equal(setEnv('A=1\nTELEGRAM_OWNER_ID=\nB=2\n', 'TELEGRAM_OWNER_ID', '5'), 'A=1\nTELEGRAM_OWNER_ID=5\nB=2\n'); assert.equal(setEnv('A=1', 'T', 'x$&y'), 'A=1\nT=x$&y\n'); });
 const video = join(mkdtempSync(join(tmpdir(), 'agent-')), 'v.mp4'); writeFileSync(video, 'video'); writeFileSync(join(video, '..', 'f001.jpg'), 'x');
 type IgOpts = {publish?: 'ok' | 'lost' | 'dead'; state?: string};
+const EACH: Record<string, object> = {
+  board: {type: 'board', headline: 'Tuition: 3 asked,\nnobody answered', say: 'Three parents asked.', rows: ['6:10 PM', '7:25 PM', 'NO REPLY']}, bill: {type: 'bill', headline: 'What tonight cost', say: 'Nobody sends this bill.', title: 'TONIGHT', lines: [['Haircut', 'no reply'], ['Trial', 'no reply'], ['Colour', 'no reply']], total: '3 people left'},
+  diary: {type: 'diary', headline: 'One empty slot', say: 'One slot stayed empty.', day: 'SATURDAY', slots: [['10 AM', 'Meera'], ['12 PM', 'Asha'], ['3 PM', ''], ['5 PM', 'Divya']]}, door: {type: 'door', headline: 'You closed at eight', say: 'The door shuts early.', from: 'OPEN', to: 'CLOSED', note: 'Back at 10 AM'},
+  clock: {type: 'clock', headline: 'A long wait', say: 'He asked at six.', from: '6:00 PM', to: '9:40 PM'}, street: {type: 'street', headline: 'Dark every night', say: 'Nobody answers here.', name: 'Glow', kind: 'Salon', lightsOn: false}, shutter: {type: 'shutter', headline: 'Shut for the night', say: 'You close at eight.', word: 'CLOSED'},
+  thrown: {type: 'thrown', headline: 'She asked once', say: 'One late reply.', text: 'Found another one.', time: '9:15 PM'}, messages: orbit.scenes[0], chat: orbit.scenes.find((x) => x.type === 'chat')!};
+/** A stand-in writer that does what the plan asks. */
+const follow = (prompt: string) => { const a = /first scene must be of type "(\w+)"/.exec(prompt)?.[1], b = /must also use a "(\w+)"/.exec(prompt)?.[1]; return a ? {...orbit, scenes: [EACH[a], ...(b ? [EACH[b]] : []), EACH.chat]} : orbit; };
 const setup = (o: {cfg?: Partial<Config>; reviews?: string[]; ig?: IgOpts; at?: string} = {}) => {
   const said: string[] = [], buttons: Button[][][] = [], clock = {t: new Date(o.at ?? '2026-12-22T09:00:00')}, calls = {publish: 0, render: 0, frames: 0, write: 0}; let live = false, n = 100;
   const tg = {say: async (t: string, r?: Button[][]) => { said.push(t); if (r) buttons.push(r); return {message_id: ++n}; }, video: async (_: string, t: string, r?: Button[][]) => { said.push(t); if (r) buttons.push(r); return {message_id: ++n}; }, answer: async (_: string, t = '') => { said.push(`toast:${t}`); }, clearButtons: async () => undefined};
   const reviews = [...(o.reviews ?? [good])];
-  const claude: Runner = async (_, {tools}) => { if (tools) return reviews.length > 1 ? reviews.shift()! : reviews[0]; calls.write++; return JSON.stringify(orbit); };
+  const claude: Runner = async (prompt, {tools}) => { if (tools) return reviews.length > 1 ? reviews.shift()! : reviews[0]; calls.write++; return JSON.stringify(follow(prompt)); };
   const db = openDb(':memory:');
   const f = (async (url: string, init?: RequestInit) => {
     const u = String(url), j = (x: object, s = 200) => new Response(JSON.stringify(x), {status: s}), caption = db.recent(1)[0]?.caption;
@@ -91,4 +99,10 @@ test('says when the script is tried again', async () => {
 });
 test('shows each reel as soon as it is made, without waiting for the rest, also when it posts by itself', async () => {
   for (const auto of [false, true]) { const s = setup({ig: {}, cfg: {perDay: 3, autoPublish: {orbit: auto, website: auto}}}), told: string[] = []; s.agent.d.notify = (k, p) => told.push(`${k} ${p.id} ${p.status}`); s.agent.plan(); await s.agent.makeNext(); assert.deepEqual(told.slice(1), [`ready 1 ${auto ? 'approved' : 'waiting'}`]); assert.equal(s.db.by('queued').length, 2); }
+});
+test('ten reels in a row: no two neighbours look alike, and every plan can be written', () => {
+  const db = openDb(':memory:'), plans: Plan[] = [], mix: string[] = [];
+  for (let i = 0; i < 20; i++) { const project = i % 2 ? 'website' as const : 'orbit' as const, p = planFor(project, db); plans.push(p); mix.push(`${project} ${p.opening} ${p.second}`); assert.notEqual(p.opening, p.second); db.set(db.add({project, source: 'you', day: 'd'}).id, {plan: JSON.stringify(p)});
+    if (project === 'orbit') { const d = {...orbit, scenes: [EACH[p.opening], EACH[p.second!], EACH.chat]}, r = draftSchema.safeParse(d); assert.ok(r.success, JSON.stringify(r.error?.issues)); assert.deepEqual(problems('orbit', r.data), [], p.opening); } }
+  for (let i = 0; i < 13; i++) assert.equal(new Set(plans.slice(i, i + 7).map((p) => p.world)).size, 7); assert.ok(new Set(mix.slice(0, 10)).size === 10); assert.ok(new Set(plans.slice(0, 10).map((p) => p.opening)).size >= 7);
 });

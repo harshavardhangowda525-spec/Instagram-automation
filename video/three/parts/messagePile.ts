@@ -4,16 +4,16 @@ import * as THREE from 'three';
 import {canvasTexture, slab} from '../materials';
 import {lerp, rng} from '../../system/time';
 
-export type Msg = {text: string; time: string; at: number; x: number; tone?: 'white' | 'lilac' | 'dark'};
+export type Msg = {text: string; time: string; at: number; x: number; tone?: 'white' | 'lilac' | 'dark' | readonly string[]};
 export type Tile = {mesh: THREE.Mesh; w: number; h: number; pose: (t: number) => {x: number; y: number; a: number; speed: number}; landed: number; seed: number};
 
 const TONES = {white: ['#ece9e2', '#090812', '#5d5a70'], lilac: ['#cfc8ff', '#0e0b2b', '#48427e'], dark: ['#3b3670', '#f4f2ff', '#a8a3d2'], coral: ['#ff7a55', '#0d0200', '#3a0e02']} as const;
-export const messageTile = (text: string, time: string, tone: keyof typeof TONES, env: THREE.Texture, scale = 1) => {
+export const messageTile = (text: string, time: string, tone: keyof typeof TONES | readonly string[], env: THREE.Texture, scale = 1) => {
   const c = document.createElement('canvas').getContext('2d')!; c.font = '700 60px Jakarta';
   const lines: string[] = []; let line = '';
   for (const w of text.split(' ')) { const n = line ? `${line} ${w}` : w; if (c.measureText(n).width > 560 && line) { lines.push(line); line = w; } else line = n; } lines.push(line);
   const tw = Math.max(...lines.map((l) => c.measureText(l).width)), pw = Math.max(330, tw + 100), ph = lines.length * 72 + 96;
-  const [bg, ink, sub] = TONES[tone], w = (pw / 230) * scale, h = (ph / 230) * scale;
+  const [bg, ink, sub] = typeof tone === 'string' ? TONES[tone] : tone, w = (pw / 230) * scale, h = (ph / 230) * scale;
   const map = canvasTexture(pw * 1.5, ph * 1.5, (k) => {
     k.scale(1.5, 1.5); k.fillStyle = bg; k.fillRect(0, 0, pw, ph); k.fillStyle = ink; k.font = '700 60px Jakarta'; k.textBaseline = 'middle';
     lines.forEach((l, i) => k.fillText(l, 50, 58 + i * 72)); k.fillStyle = sub; k.font = '600 32px Jakarta'; k.textAlign = 'right'; k.fillText(time, pw - 44, ph - 34);

@@ -7,12 +7,18 @@ const line = (max: number) => z.string().trim().min(1).max(max);
 const headline = z.string().trim().min(1).refine((s) => s.split('\n').length <= 2 && s.split('\n').every((l) => l.length <= 21), 'a headline is at most 2 lines of 21 characters, split with \\n');
 /** What the narrator says. Short enough to be spoken while the scene plays. */
 const say = z.string().trim().min(8).max(75).refine((s) => !/[@#₹\n]/.test(s), 'spoken lines use plain words only');
+const clock = z.string().regex(/^(1[0-2]|[1-9]):[0-5]\d [AP]M$/, 'a time looks like 6:00 PM');
 const scene = z.discriminatedUnion('type', [
   z.object({type: z.literal('shutter'), headline, say, word: z.string().trim().regex(/^[A-Z ]{3,8}$/, 'word is 3 to 8 capital letters')}),
   z.object({type: z.literal('messages'), headline, say, messages: z.array(line(24)).min(8).max(12)}),
   z.object({type: z.literal('thrown'), headline, say, text: line(30), time: z.string().regex(/^\d{1,2}:\d\d [AP]M$/)}),
   z.object({type: z.literal('chat'), headline, say, shop: line(18), customer: line(48), reply: line(70), confirm: line(20), booked: z.tuple([line(16), line(20)])}),
   z.object({type: z.literal('street'), headline, say, name: line(14), kind: line(18), lightsOn: z.boolean()}),
+  z.object({type: z.literal('board'), headline, say, rows: z.array(z.string().trim().transform((s) => s.toUpperCase()).pipe(z.string().regex(/^[A-Z0-9 :.?-]{1,9}$/, 'a board row is at most 9 letters, numbers or : . ? -'))).min(3).max(4)}),
+  z.object({type: z.literal('bill'), headline, say, title: line(16), lines: z.array(z.tuple([line(15), line(10)])).min(3).max(4), total: line(18)}),
+  z.object({type: z.literal('diary'), headline, say, day: line(12), slots: z.array(z.tuple([line(8), z.string().trim().max(16)])).min(4).max(5).refine((s) => s.some(([, x]) => !x) && s.some(([, x]) => x), 'the diary needs at least one empty slot and one full one')}),
+  z.object({type: z.literal('door'), headline, say, from: z.string().trim().regex(/^[A-Z ]{3,8}$/), to: z.string().trim().regex(/^[A-Z ]{3,8}$/), note: z.string().trim().max(22)}),
+  z.object({type: z.literal('clock'), headline, say, from: clock, to: clock}),
   z.object({type: z.literal('site'), headline, after: headline, say, sayAfter: say, name: line(14), kind: line(18), search: line(20), others: z.array(line(20)).length(3), siteHeadline: line(42), open: line(24)}),
 ]);
 export const draftSchema = z.object({
@@ -23,7 +29,7 @@ export const draftSchema = z.object({
   hashtags: z.array(z.string().regex(/^#[A-Za-z0-9_]{2,30}$/)).min(3).max(6),
 });
 export type Draft = z.infer<typeof draftSchema>;
-const allowed: Record<Project, string[]> = {orbit: ['shutter', 'messages', 'thrown', 'street', 'chat'], website: ['shutter', 'thrown', 'street', 'site']};
+const allowed: Record<Project, string[]> = {orbit: ['shutter', 'messages', 'thrown', 'street', 'board', 'bill', 'diary', 'door', 'clock', 'chat'], website: ['shutter', 'thrown', 'street', 'board', 'bill', 'door', 'clock', 'site']};
 const banned: [RegExp, string][] = [
   [/\d\s*%|\bper ?cent\b/i, 'a percentage (no saved source)'], [/\b\d[\d,]*\s*\+|\b\d[\d,.]*\s*(?:k|lakhs?|crores?|thousand|million|clients|customers|users|businesses|owners|shops|clinics)\b/i, 'a number of people or businesses'],
   [/\bout of \d|\b(?:studies|surveys?|research|statistics)\b/i, 'a statistic'], [/\btestimonials?\b|\breviews? (?:from|by|say)|\bour (?:clients|customers) (?:say|love|trust)|\btrusted by\b/i, 'a testimonial or client claim'],

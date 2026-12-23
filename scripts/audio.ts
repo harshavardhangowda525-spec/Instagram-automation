@@ -6,7 +6,8 @@ import {writeFileSync} from 'node:fs';
 import {rng} from '../video/system/time.ts';
 import * as A from '../video/reels/after-hours.data.ts';
 import * as L from '../video/reels/lights-on.data.ts';
-import {messageAt, type Reel, timeline, totalSeconds} from '../video/daily/spec.ts';
+import {clockStops, messageAt, type Reel, timeline, totalSeconds} from '../video/daily/spec.ts';
+import {lookOf} from '../video/system/worlds.ts';
 import {pathToFileURL} from 'node:url';
 
 const SR = 48000, TAU = Math.PI * 2;
@@ -91,20 +92,25 @@ const lightsOn = () => {
 /** Soundtrack for a daily reel: a pulse and pads under effects placed on each scene's own cues. */
 /** clips: the spoken lines, 24 kHz mono, in the order of timeline(reel). Music and effects drop under every line. */
 export const dailySound = (reel: Reel, path: string, clips: Float32Array[][] = []) => {
-  const total = totalSeconds(reel), m = new Mix(total), tl = timeline(reel), end = tl[tl.length - 1].at, orbit = reel.project === 'orbit', root = orbit ? 38 : 40;
+  const total = totalSeconds(reel), m = new Mix(total), tl = timeline(reel), end = tl[tl.length - 1].at, orbit = reel.project === 'orbit', {key: up, beat} = lookOf(reel.world), root = (orbit ? 38 : 40) + up;
   pad(m, 0, end + 0.2, [root, root + 7, root + 12, root + 15], 0.4, (t) => 220 + 60 * t, 0.2, 0.4);
-  for (let t = 0.6, i = 0; t < end - 0.4; t += 0.5, i++) { kick(m, t, i % 2 ? 0.3 : 0.42); hat(m, t + 0.25, 0.06); }
+  for (let t = 0.6, i = 0; t < end - 0.4; t += beat, i++) { kick(m, t, i % 2 ? 0.3 : 0.42); hat(m, t + beat / 2, 0.06); }
   tl.forEach((s, i) => {
     const a = s.at, sc = reel.scenes[i]; if (i) { whoosh(m, a - 0.3, 0.5, 0.6, 300, 2600, 0.65); boom(m, a, 0.5, 40); }
     if (s.type === 'shutter') { clang(m, a + 0.34, 0.8); boom(m, a + 0.34, 0.9); }
     if (s.type === 'messages' && sc?.type === 'messages') sc.messages.forEach((_, k) => { const t = a + messageAt(k, sc.messages.length, s.len) + 0.45; if (t < a) return; clack(m, t, 0.34, 420 + (k * 137) % 400, k % 2 ? 0.4 : -0.4); bell(m, Math.max(0, t - 0.35), 79 + (k % 3) * 2, 0.05, 0, 0.12); });
     if (s.type === 'thrown') { boom(m, a + 0.1, 1.1, 33); clack(m, a + 0.1, 0.8, 260, 0); }
+    if (sc?.type === 'board') sc.rows.forEach((_, r) => { if (!r) return; for (let k = 0; k < 9; k++) key(m, a + 0.2 + r * 0.42 + k * 0.05, 0.3); clack(m, a + 0.73 + r * 0.42, 0.4, 520 - r * 60, 0); });
+    if (sc?.type === 'bill') for (let r = 0; r < sc.lines.length + 2; r++) { for (let k = 0; k < 5; k++) key(m, a + 0.15 + r * 0.4 + k * 0.045, 0.34); clack(m, a + 0.39 + r * 0.4, 0.22, 900, 0.1); }
+    if (sc?.type === 'diary') { whoosh(m, a, 0.6, 0.5, 900, 3200, 0.5); sc.slots.forEach(([, x], r) => { clack(m, a + 0.6 + r * 0.38, x ? 0.4 : 0.7, x ? 480 : 230, 0); if (!x) boom(m, a + 0.6 + r * 0.38, 0.5, 36); }); }
+    if (sc?.type === 'door') { bell(m, a + 0.12, 88, 0.16, 0.4, 0.5); bell(m, a + 0.24, 84, 0.13, 0.4, 0.5); whoosh(m, a + 0.55, 0.45, 0.5, 500, 1800, 0.6); clack(m, a + 1.05, 0.7, 240, 0); }
+    if (sc?.type === 'clock') { const to = clockStops(s.len), n = Math.round(to * 13); for (let k = 0; k < n; k++) key(m, a + 0.2 + (to - 0.2) * (0.5 - Math.cos((k / (n - 1)) * Math.PI) / 2), 0.24); boom(m, a + to, 0.9, 34); bell(m, a + to, 62, 0.2, 0, 0.9); }
     if (s.chat) { const c = s.chat; pop(m, a + c.m1, 74, 0.42); pop(m, a + c.m2, 81, 0.5); pop(m, a + c.m3, 76, 0.42); bell(m, a + c.booked + 0.1, 86, 0.2, -0.2, 0.7); bell(m, a + c.booked + 0.22, 93, 0.2, 0.2, 1); }
     if (s.site) { const c = s.site; for (let k = 0; k < 12; k++) key(m, a + 0.85 + k * 0.055); c.rows.forEach((t, k) => pop(m, a + t, 71 + k * 3, 0.34)); boom(m, a + 2.4, 0.7, 34); c.blocks.forEach((t, k) => { clack(m, a + t + 0.2, 0.55, [196, 247, 294, 370][k], 0); bell(m, a + t + 0.2, [64, 68, 71, 76][k], 0.13, 0, 0.5); }); riser(m, a + c.charge, 0.9, 0.5, 52); bell(m, a + c.live, 88, 0.2, 0, 0.8); }
     if (s.type === 'street' && sc?.type === 'street' && sc.lightsOn) { zap(m, a + 0.7, 0.3, 0.5); boom(m, a + 1.12, 1.1, 36); [76, 80, 83, 88].forEach((n, k) => bell(m, a + 1.12 + k * 0.09, n, 0.13, 0, 1)); }
   });
-  boom(m, end + 0.15, 0.9, 36); pad(m, end + 0.1, total - end - 0.1, orbit ? [38, 50, 57, 62, 66, 69] : [40, 52, 56, 59, 64, 68], 0.65, () => 1500, 0.2, 1.5);
-  (orbit ? [74, 78, 81, 86] : [76, 80, 83, 88]).forEach((n, i) => bell(m, end + 0.25 + i * 0.09, n, 0.14, (i - 1.5) * 0.4, 1.2)); pop(m, end + 1.05, 76, 0.35);
+  boom(m, end + 0.15, 0.9, 36); pad(m, end + 0.1, total - end - 0.1, (orbit ? [38, 50, 57, 62, 66, 69] : [40, 52, 56, 59, 64, 68]).map((n) => n + up), 0.65, () => 1500, 0.2, 1.5);
+  (orbit ? [74, 78, 81, 86] : [76, 80, 83, 88]).forEach((n, i) => bell(m, end + 0.25 + i * 0.09, n + up, 0.14, (i - 1.5) * 0.4, 1.2)); pop(m, end + 1.05, 76, 0.35);
   m.reverb(1, 0.82);
   const says = tl.flatMap((s, i) => s.says.map((l, k) => ({at: s.at + l.start, clip: clips[i]?.[k]}))).filter((x) => x.clip);
   if (says.length) {

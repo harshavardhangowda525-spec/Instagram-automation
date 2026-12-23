@@ -2,6 +2,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {z} from 'zod';
 import type {Project} from '../video/daily/spec.ts';
+import {type World, WORLDS} from '../video/system/worlds.ts';
 import {firstJson, type Runner} from './claude.ts';
 import type {Db, Post} from './db.ts';
 
@@ -16,9 +17,11 @@ export const ANGLES = {
   before_after: 'the same shop on two evenings: how it goes now, then how it could go',
 } as const;
 export type Angle = keyof typeof ANGLES;
-export const OPENINGS: Record<Project, string[]> = {orbit: ['messages', 'thrown', 'shutter', 'street'], website: ['thrown', 'site', 'street', 'shutter']};
+export const OPENINGS: Record<Project, string[]> = {orbit: ['board', 'messages', 'door', 'bill', 'clock', 'diary', 'thrown', 'shutter', 'street'], website: ['clock', 'site', 'board', 'street', 'bill', 'thrown', 'door', 'shutter']};
+/** The scene after the opening. Kept apart from the openings, so two reels rarely share the same pair. */
+const SECOND: Record<Project, string[]> = {orbit: ['thrown', 'clock', 'diary', 'street', 'messages', 'board', 'door', 'bill'], website: ['bill', 'thrown', 'door', 'clock', 'street', 'board']};
 /** What a reel is for: a "test" tries something you have little data on, a "build" repeats what worked. */
-export type Plan = {kind: 'test' | 'build'; angle: Angle; opening: string; from: number | null};
+export type Plan = {kind: 'test' | 'build'; angle: Angle; opening: string; from: number | null; /** The second kind of scene, and the look. Older reels have neither. */ second?: string; world?: World};
 export type Measured = {id: number; project: Project; angle: Angle | null; opening: string; idea: string; hook: string; seconds: number | null; trial: boolean; views: number; watched: number | null; shares: number; follows: number; saves: number; score: number; won: string[]; lagged: string[]};
 export type Lessons = {at: number; count: number; won: string[]; lagged: string[]; rules: string[]; next: string};
 export type Goal = {followers: number; views: number};
@@ -47,11 +50,13 @@ export const measure = (db: Db): Measured[] => {
 /** Two reels build on what works, then one tests something new. Until there are enough results, every reel is a test. */
 export const planFor = (project: Project, db: Db, best = measure(db)): Plan => {
   const past = db.planned(project).map((p) => json<Plan>(p.plan)).filter((x): x is Plan => !!x), mine = best.filter((m) => m.project === project), angles = Object.keys(ANGLES) as Angle[], openings = OPENINGS[project];
-  if (mine.length < ENOUGH || past.length % 3 === 2) { const least = <T extends string>(all: T[], used: string[]) => [...all].sort((a, b) => used.filter((u) => u === a).length - used.filter((u) => u === b).length)[0]; return {kind: 'test', angle: least(angles, past.map((p) => p.angle)), opening: least(openings, past.map((p) => p.opening)), from: null}; }
+  const everyone = [...db.planned('orbit'), ...db.planned('website')].sort((a, b) => a.id - b.id).map((p) => json<Plan>(p.plan)), oldest = <T extends string>(all: readonly T[], used: (string | undefined)[]) => [...all].sort((a, b) => used.lastIndexOf(a) - used.lastIndexOf(b))[0];
+  const fresh = (opening: string) => ({second: oldest(SECOND[project].filter((s) => s !== opening), past.flatMap((p) => [p.opening, p.second])), world: oldest(WORLDS, everyone.map((p) => p?.world ?? 'steel'))});
+  if (mine.length < ENOUGH || past.length % 3 === 2) { const least = <T extends string>(all: T[], used: string[]) => [...all].sort((a, b) => used.filter((u) => u === a).length - used.filter((u) => u === b).length)[0]; const opening = least(openings, past.map((p) => p.opening)); return {kind: 'test', angle: least(angles, past.map((p) => p.angle)), opening, from: null, ...fresh(opening)}; }
   // One lucky reel must not decide everything, so a kind with little data is pulled towards the middle.
   // Builds take turns between the best two, because the same reel ten times a day wears people out.
   const turn = past.length % 2, top = <T extends string>(all: T[], get: (m: Measured) => string | null, i: number) => [...all].map((k) => { const s = mine.filter((m) => get(m) === k).map((m) => m.score); return {k, v: (s.reduce((a, b) => a + b, 0) + 0.5) / (s.length + 1)}; }).sort((a, b) => b.v - a.v)[i].k;
-  return {kind: 'build', angle: top(angles, (m) => m.angle, turn), opening: top(openings, (m) => m.opening, past.length % 6 > 2 ? 1 : 0), from: mine[0].id};
+  const opening = top(openings, (m) => m.opening, past.length % 6 > 2 ? 1 : 0); return {kind: 'build', angle: top(angles, (m) => m.angle, turn), opening, from: mine[0].id, ...fresh(opening)};
 };
 
 const schema = z.object({won: z.array(z.string()), lagged: z.array(z.string()), rules: z.array(z.string()).min(1), next: z.string()});
@@ -78,7 +83,7 @@ export const briefFor = (project: Project, plan: Plan, db: Db) => {
   return `The aim is to be watched to the end and sent on by people who have never heard of this account. So it must not feel like an advert: give the owner something true about their own day first, and let the product be the answer. One idea only. The first line must make them need the next one, and the last line must pay it off. Include one line that an owner would send to another owner.
 Angle for this reel: ${ANGLES[plan.angle]}.
 The first scene must be of type "${plan.opening}", unless a change asked for below needs another.
-${from ? `This builds on the best ${project} reel so far (hook: "${hook}", idea: ${from.idea}). Keep what made it work and change the trade, the moment and the words.` : 'This reel is a test. Commit fully to the angle above, even where a lesson below prefers another angle, or the test tells us nothing.'}
+${plan.second ? `The reel must also use a "${plan.second}" scene, straight after the opening, so it does not look like the last few reels. Give it a trade and a moment that none of the reels already made has used.\n` : ''}${from ? `This builds on the best ${project} reel so far (hook: "${hook}", idea: ${from.idea}). Keep what made it work and change the trade, the moment and the words.` : 'This reel is a test. Commit fully to the angle above, even where a lesson below prefers another angle, or the test tells us nothing.'}
 ${l ? `Lessons from this account's own results. Follow them unless they clash with the facts and limits above:\n- ${l.rules.join('\n- ')}` : ''}`;
 };
 
