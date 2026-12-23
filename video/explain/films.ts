@@ -161,7 +161,7 @@ export const notebook: Film = {
   project: 'orbit', shop: {name: 'Fit Studio', kind: 'Fitness studio'},
   parts: [{title: 'Reply', ask: 'It cannot\nreply', icon: 'chat'}, {title: 'Clashes', ask: 'It cannot\nstop a clash', icon: 'calendar'}, {title: 'Remind', ask: 'It cannot\nremind', icon: 'bell'}, {title: 'Add up', ask: 'It cannot\nadd up', icon: 'book'}],
   beats: [
-    {say: 'Your booking notebook is good. But there are four things it can never do.', keys: ['booking notebook', 'four things']},
+    {say: 'There are four things your booking notebook can never do.', keys: ['four things', 'never']},
     {say: 'Orbit is being built to do all four. It is an AI team for small businesses, coming soon.', keys: ['Orbit', 'all four', 'coming soon']},
     {say: 'A notebook only knows what you write in it. So when you are busy, the page stays empty.', keys: ['busy', 'empty']},
     {say: 'One. It cannot reply. With Orbit, Aria, the AI receptionist, answers in your website chat while you work.', keys: ['cannot reply', 'answers']},
@@ -172,14 +172,14 @@ export const notebook: Film = {
     END,
   ],
   story: {turn: 1,
-    hook: {k: 'one', p: {skin: 'note', title: 'Bookings (example)', blocks: [{k: 'row', icon: 'pen', a: '6 PM, Ravi', look: 'plain'}, {k: 'row', icon: 'cross', a: 'Reply', look: 'bad', on: 'But'}, {k: 'row', icon: 'cross', a: 'Stop a clash', look: 'bad', on: 'are'}, {k: 'row', icon: 'cross', a: 'Remind', look: 'bad', on: 'things'}, {k: 'row', icon: 'cross', a: 'Add up', look: 'bad', on: 'can never'}]}},
+    hook: {k: 'one', p: {skin: 'note', title: 'Bookings (example)', blocks: [{k: 'row', icon: 'pen', a: '6 PM, Ravi', look: 'plain'}, {k: 'row', icon: 'cross', a: 'Reply', look: 'bad', on: 'four'}, {k: 'row', icon: 'cross', a: 'Stop a clash', look: 'bad', on: 'things'}, {k: 'row', icon: 'cross', a: 'Remind', look: 'bad', on: 'booking'}, {k: 'row', icon: 'cross', a: 'Add up', look: 'bad', on: 'never'}]}},
     promise: {k: 'orbit', name: 'Orbit is', team: 'AI team', soon: 'small businesses'},
-    problem: {k: 'one', p: {skin: 'note', title: 'Bookings (example)', blocks: [{k: 'row', icon: 'pen', a: '10 AM, Anil', on: 'you write'}, {k: 'row', icon: 'chat', a: '3 people wrote to you', look: 'bad', on: 'busy'}, {k: 'row', icon: 'cross', a: 'Nothing written', look: 'bad', on: 'empty'}]}},
+    problem: {k: 'one', p: {skin: 'note', title: 'Bookings (example)', blocks: [{k: 'row', icon: 'pen', a: 'Only what you write', on: 'you write'}, {k: 'row', icon: 'person', a: 'You: busy with a class', look: 'tint', on: 'busy'}, {k: 'row', icon: 'cross', a: 'Nothing written', look: 'bad', on: 'empty'}]}},
     parts: [
       {dock: 'With Orbit', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'say', who: 'Customer, on your website', text: 'Do you have a morning class?', on: 'With Orbit'}, {k: 'say', who: 'Aria', mine: true, text: 'Yes, at 7 AM, Monday to Friday. Shall I book you in?', on: 'Aria'}, {k: 'row', icon: 'tick', a: 'You kept working', look: 'good', on: 'while you'}]}},
-      {dock: 'Orbit sees', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'row', icon: 'calendar', a: '6 PM, Ravi', b: 'Taken', look: 'bad', on: 'six'}, {k: 'say', who: 'Kiran', text: 'Can I come at 6?', on: 'taken'}, {k: 'say', who: 'Aria', mine: true, text: '6 is taken. How about 7?', on: 'offers'}, {k: 'row', icon: 'tick', a: '7 PM is free', b: 'So no clash', look: 'good', on: 'instead'}]}},
+      {dock: 'Orbit sees', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'row', icon: 'calendar', a: '6 PM, Ravi', b: 'Taken', look: 'bad', on: 'six'}, {k: 'say', who: 'Kiran', text: 'Can I come at 6?', on: 'taken'}, {k: 'say', who: 'Aria', mine: true, text: '6 is taken. How about 7?', on: 'offers'}, {k: 'say', who: 'Kiran', text: '7 works!', on: 'instead'}]}},
       {dock: 'Orbit sends', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'big', icon: 'bell', text: 'Goes out by itself', on: 'Orbit sends'}, {k: 'toast', icon: 'bell', title: 'Reminder', text: 'Hi Kiran, see you at 7 PM today', on: 'a reminder'}, {k: 'row', icon: 'tick', a: 'Before the visit', look: 'good', on: 'before'}]}},
-      {dock: 'Orbit sends', p: {skin: 'orbit', title: 'Your books', blocks: [{k: 'row', icon: 'calendar', a: 'Bookings', b: '8 today', look: 'tint', on: 'your bookings'}, {k: 'row', icon: 'note', a: 'Bills', b: '2 noted', look: 'tint', on: 'your bills'}, {k: 'sum', title: 'Your day', rows: [['Bookings', '8'], ['New enquiries', '3'], ['Bills noted', '2']], on: 'one summary'}]}},
+      {dock: 'Orbit sends', p: {skin: 'orbit', title: 'Your books', blocks: [{k: 'row', icon: 'calendar', a: 'Bookings', b: '8 today', look: 'tint', on: 'your bookings'}, {k: 'row', icon: 'note', a: 'Bills', b: '2 noted', look: 'tint', on: 'your bills'}, {k: 'sum', title: 'Your day', rows: [['Bookings', '8'], ['New enquiries', '3'], ['Bills noted', '₹3,400']], on: 'one summary'}]}},
     ],
     offer: {k: 'one', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'say', who: 'Customer', text: 'I want to talk to a person', on: 'in charge'}, {k: 'button', icon: 'person', text: 'Take over', done: 'You took over', on: 'a chat', tap: 'simply'}, {k: 'row', icon: 'chat', a: 'Aria pauses', look: 'tint', on: 'simply'}, {k: 'say', who: 'You', mine: true, text: 'Hi, this is Arun.', on: 'take over'}]}}},
 };
