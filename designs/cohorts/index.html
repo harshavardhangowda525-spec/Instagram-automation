@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reel cohort dashboard</title>
+<meta name="claude:search" content="A design for an Instagram reel analytics dashboard built on cohort analysis. Glass bars rise over moving water: each row is a group of reels, each column is their age in days, and height is views per reel. Switch the grouping and the measure, turn it into a flat table, or pick a row to compare it. All numbers are example data. Similar to a retention heatmap or cohort table.">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="water" aria-hidden="true"></canvas>
+<main>
+<header><div><h1 id="title">Are newer reels doing better?</h1><p id="lead"></p></div><p class="tag">Design preview with example data</p></header>
+<section class="goals gl" id="goals" aria-label="Your monthly targets"></section>
+<section class="stage gl">
+ <div class="bar"><label>Group reels by <select id="by"></select></label><div class="seg" id="metric" role="group" aria-label="Measure"></div><div class="seg" id="view" role="group" aria-label="View"></div></div>
+ <div class="split"><div id="scene"><canvas id="gl" tabindex="0" aria-label="Cohort chart in 3D. The table view holds the same numbers."></canvas><div id="labels" aria-hidden="true"></div><div id="flat" class="scroll" hidden></div></div>
+ <aside id="side" aria-live="polite"></aside></div>
+ <div class="foot"><div id="scale"></div><p id="how"></p></div>
+</section>
+<section class="gl day"><h2>Today's 10 reels</h2><ol id="slots"></ol></section>
+<section class="pair"><div class="gl"><h2>What the agent changed, and when</h2><ol id="log"></ol></div><div class="gl"><h2 id="rt"></h2><ol id="reels"></ol></div></section>
+</main><div id="tip" role="status" hidden></div>
+<script type="module" src="app.js"></script></body></html>
