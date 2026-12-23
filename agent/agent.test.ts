@@ -86,3 +86,6 @@ test('finds the Instagram account from the token', async () => {
   assert.deepEqual(await accounts('EAA', 'v26.0', f({data: [{}, {instagram_business_account: {id: '9', username: 'shop'}}]})), [{id: '9', username: 'shop'}]); await assert.rejects(accounts('EAA', 'v26.0', f({error: {message: 'expired'}}, false)), /expired/);
 });
 test('notification text cannot break out of its script', () => { const t = toastScript('a"><x>', "');Remove-Item", 'http://localhost:4600/watch/1'); assert.ok(!t.includes('Remove-Item')); const doc = Buffer.from(/FromBase64String\('([^']+)'/.exec(t)![1], 'base64').toString(); assert.ok(doc.includes('&#34;') && !doc.includes('<x>')); });
+test('says when the script is tried again', async () => {
+  const {writeDraft} = await import('./claude.ts'), told: string[] = []; await assert.rejects(writeDraft(async () => 'no', 'orbit', [], null, '.', null, (t) => told.push(t)), /3 times/); assert.equal(told.length, 2); assert.match(told[0], /try 2 of 3/);
+});

@@ -10,9 +10,11 @@ export type Runner = (prompt: string, o: {tools: string; cwd: string}) => Promis
 export const claudeRunner = (maxUsd: number): Runner => (prompt, {tools, cwd}) => new Promise((ok, no) => {
   // Claude never sees the Telegram or Instagram keys.
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(TELEGRAM|INSTAGRAM)_/.test(k))), win = process.platform === 'win32';
-  const args = ['-p', '--output-format', 'json', '--restricted', '--strict-mcp-config', '--no-session-persistence', '--max-budget-usd', String(maxUsd), '--tools', tools || (win ? '""' : '')];
+  // Writing needs no long thinking. The reviewer reads many pictures, so it gets more time and keeps its usual effort.
+  const limit = tools ? 600_000 : 240_000, args = ['-p', '--output-format', 'json', '--restricted', '--strict-mcp-config', '--no-session-persistence', '--max-budget-usd', String(maxUsd), ...(tools ? [] : ['--effort', 'medium']), '--tools', tools || (win ? '""' : '')];
   const p = spawn('claude', args, {cwd, env, shell: win, windowsHide: true}); let out = '', err = '';
-  const timer = setTimeout(() => { p.kill(); no(new Error('Claude took longer than 10 minutes')); }, 600_000);
+  // On Windows, killing the shell alone would leave Claude running behind it.
+  const timer = setTimeout(() => { if (win && p.pid) spawn('taskkill', ['/pid', String(p.pid), '/T', '/F'], {windowsHide: true, stdio: 'ignore'}).on('error', () => undefined); else p.kill(); no(new Error(`Claude gave no answer in ${Math.round(limit / 60_000)} minutes. Check your internet, or run claude in PowerShell to see if it asks for something`)); }, limit);
   p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { err += d; });
   p.on('error', (e) => { clearTimeout(timer); no(new Error(`Claude Code could not start (${e.message}). Install it and sign in, then try again.`)); });
   p.on('close', () => {
@@ -38,7 +40,7 @@ const RULES: Record<Project, string> = {
   website: 'Use only shutter, thrown, street and site. Include exactly one site. The caption must give the price ₹10,000 and ask people to DM "WEBSITE".',
 };
 export type Past = {idea: string; project: string; result?: string};
-export const writeDraft = async (run: Runner, project: Project, past: Past[], note: string | null, cwd: string, plan: {opening: string; brief: string} | null = null): Promise<Draft> => {
+export const writeDraft = async (run: Runner, project: Project, past: Past[], note: string | null, cwd: string, plan: {opening: string; brief: string} | null = null, tell: (text: string) => void = () => undefined): Promise<Draft> => {
   const base = `You write short Instagram reels for a small business in Bengaluru, India. Write one new reel for the project "${project}".
 
 ${readFileSync(resolve('config/facts.md'), 'utf8')}
@@ -59,6 +61,7 @@ Answer with only this JSON:
 {"idea":"one sentence","brief":{"who":"","takeaway":"","action":"","proof":"","visual":""},"scenes":[...],"caption":"","hashtags":["#..."]}`;
   let extra = '';
   for (let i = 0; i < 3; i++) {
+    if (i) tell(`Script try ${i + 1} of 3. The last one broke a rule`);
     const answer = await run(base + extra, {tools: '', cwd}); let bad: string[];
     try {
       const r = draftSchema.safeParse(firstJson(answer));
