@@ -5,20 +5,11 @@ Same explainer format. Five for each account, each with its own topic. Nothing h
 ## Infinity Web and Apps
 | Service | Topic |
 |---|---|
-| AI automation | The work you repeat every day: which jobs to hand over first |
-| Mobile app | Does your business need an app, or is a website enough? |
-| AI automation | From enquiry to follow-up, step by step, without typing |
-| Mobile app | What a customer app can do for a shop people return to |
-| Website | What to keep ready before you get a website made |
-
-## Orbit, first set
-| Agent | Topic |
-|---|---|
-| Orbit | Meet the whole team: seven agents, seven jobs |
-| Khata | From a photo of a bill to the month's accounts |
-| Nudge | What happens between a booking and the visit |
-| Ledger | The invoice you forgot to follow up |
-| Vox | When the phone rings and your hands are full: one call, from hello to booked (coming by the end of January) |
+| AI automation | One order, typed four times: where the same details get copied again |
+| Mobile app | What should the first screen of your app show? |
+| Website | Read your own website like a stranger: a check you can do in one minute |
+| AI automation | What to write down before you automate a job |
+| Mobile app | An app for your own staff: jobs, stock and timings in one place |
 
 ## Orbit, second set
 | Agent | Topic |
@@ -29,4 +20,6 @@ Same explainer format. Five for each account, each with its own topic. Nothing h
 | Khata and Ledger | Money in, money out: who does what |
 | Nudge and Aria | A new enquiry that would have gone cold |
 
-Then the two sets alternate, always with new topics.
+Then the first set of agents (Orbit, Khata, Nudge, Ledger, Vox) comes round again, with new topics. The two sets alternate.
+
+Used on 24 December 2026: see `video/explain/days/2026-12-24.ts`.

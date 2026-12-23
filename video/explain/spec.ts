@@ -8,7 +8,7 @@ export type Block = {on?: string; ring?: boolean} & (
 export type Look = 'plain' | 'good' | 'bad' | 'tint';
 export type Panel = {skin: 'site' | 'orbit' | 'phone' | 'page' | 'note' | 'search'; title: string; blocks: Block[]};
 export type Stage = {k: 'two'; l: Panel; r: Panel} | {k: 'one'; p: Panel} | {k: 'pile'; icon: string; label: string; items: {icon: string; text: string; on: string}[]} | {k: 'cards'} | {k: 'orbit'; name: string; team: string; soon: string};
-export type Story = {turn: number; hook: Stage; promise: Stage; problem: Stage; /** One panel for each part, and the phrase on which its big card moves aside. */ parts: {dock: string; p: Panel}[]; /** Orbit only: beat eight. */ offer?: Stage; reply?: string; /** Website only: a card beside the panel until our name is said. */ aside?: {icon: string; text: string}};
+export type Story = {turn: number; /** Infinity only, for a service without a price: what the card says, the badge, the phrase it lands on, and the word people send. */ service?: {card: string; badge: string; icon: string; on: string; word: string}; /** Orbit only: replaces "Coming soon". */ soon?: string; hook: Stage; promise: Stage; problem: Stage; /** One panel for each part, and the phrase on which its big card moves aside. */ parts: {dock: string; p: Panel}[]; /** Orbit only: beat eight. */ offer?: Stage; reply?: string; /** Website only: a card beside the panel until our name is said. */ aside?: {icon: string; text: string}};
 export type Film = {
   /** Set for every film after the first two: its pictures, as data. */
   story?: Story;
