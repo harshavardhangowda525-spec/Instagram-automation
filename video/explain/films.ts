@@ -83,7 +83,7 @@ export const sameAnswers: Film = {
 };
 export const closeWebsite: Film = {
   project: 'website', shop: {name: 'City Dental', kind: 'Dentist'},
-  parts: [{title: 'Slow', ask: 'It is\nslow', icon: 'clock'}, {title: 'Too small', ask: 'Too small\nto read', icon: 'zoom'}, {title: 'Old details', ask: 'The details\nare old', icon: 'calendar'}, {title: 'No button', ask: 'No clear\nnext step', icon: 'cross'}],
+  parts: [{title: 'Speed', ask: 'It is\nslow', icon: 'clock'}, {title: 'Text size', ask: 'Too small\nto read', icon: 'zoom'}, {title: 'Details', ask: 'The details\nare old', icon: 'calendar'}, {title: 'Next step', ask: 'No clear\nnext step', icon: 'cross'}],
   beats: [
     {say: 'Four things can make a customer close your website. Check yours now.', keys: ['Four things', 'close your website']},
     {say: 'Fix these four, and your page is easy to read, and easy to call from.', keys: ['Fix these four']},
@@ -95,15 +95,15 @@ export const closeWebsite: Film = {
     {say: 'Or start fresh with us. At Infinity Web and Apps, we build websites for small businesses in Bengaluru, for ₹10,000.', keys: ['build websites', '₹10,000']},
     {say: 'Send us a message that says WEBSITE, and tell us your business name.', keys: ['WEBSITE']},
   ],
-  story: {turn: 3, reply: 'City Dental, Jayanagar', aside: {icon: 'star', text: 'Or start\nfresh'},
+  story: {turn: 3, reply: 'Our business name is…', aside: {icon: 'star', text: 'Or start\nfresh'},
     hook: {k: 'cards'},
     promise: {k: 'one', p: {skin: 'site', title: 'City Dental', blocks: [{k: 'row', icon: 'clock', a: 'Slow', look: 'bad', then: 'Fix these', to: {a: 'Opens sooner', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'zoom', a: 'Too small', look: 'bad', then: 'four', to: {a: 'Easy to read', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'calendar', a: 'Old details', look: 'bad', then: 'easy to read', to: {a: 'Right details', look: 'good', icon: 'tick'}}, {k: 'button', icon: 'call', text: 'Call us', on: 'easy to call'}]}},
     problem: {k: 'one', p: {skin: 'search', title: 'dentist near me', blocks: [{k: 'row', icon: 'globe', a: 'City Dental', b: 'Open website', on: 'open your page', then: 'hard work', to: {a: 'City Dental', b: 'They went back', look: 'bad', icon: 'cross'}}, {k: 'row', icon: 'globe', a: 'Smile Care', b: 'Open website', on: 'open your page', then: 'open the next', to: {a: 'Smile Care', b: 'Opened instead', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'globe', a: 'Bright Dental', b: 'Open website', on: 'open your page'}]}},
     parts: [
       {dock: 'Heavy photos', p: {skin: 'site', title: 'City Dental', blocks: [{k: 'load', then: 'lighter ones', on: 'Heavy photos'}, {k: 'row', icon: 'camera', a: 'Heavy photos', look: 'bad', on: 'Heavy photos', then: 'lighter ones', to: {a: 'Lighter photos', look: 'good'}}, {k: 'photos', icons: ['tooth', 'person', 'chair'], on: 'page opens'}, {k: 'hero', text: 'Gentle dental care', chips: ['Cleaning', 'Fillings'], on: 'opens sooner'}]}},
-      {dock: 'Open it', p: {skin: 'site', title: 'City Dental', blocks: [{k: 'zoom', text: 'We are open from 10 AM to 7 PM, Monday to Saturday.', on: 'your own phone', then: 'make the words'}, {k: 'row', icon: 'zoom', a: 'You have to zoom', look: 'bad', on: 'have to zoom', then: 'bigger', to: {a: 'Read at a glance', look: 'good', icon: 'tick'}}]}},
+      {dock: 'Open it', p: {skin: 'phone', title: 'City Dental', blocks: [{k: 'zoom', text: 'We are open from 10 AM to 7 PM, Monday to Saturday.', on: 'your own phone', then: 'make the words'}, {k: 'row', icon: 'zoom', a: 'You have to zoom', look: 'bad', on: 'have to zoom', then: 'the words', to: {a: 'Read at a glance', look: 'good', icon: 'tick'}}]}},
       {dock: 'A wrong', p: {skin: 'site', title: 'City Dental', blocks: [{k: 'row', icon: 'call', a: 'Old phone number', look: 'bad', on: 'A wrong', then: 'Check', to: {a: 'New phone number', look: 'good'}}, {k: 'row', icon: 'rupee', a: "Last year's price", look: 'bad', on: "last year's", then: 'them', to: {a: "This year's price", look: 'good'}}, {k: 'row', icon: 'clock', a: 'Old timings', look: 'bad', on: 'breaks trust', then: 'today', to: {a: 'Right timings', look: 'good'}}, {k: 'big', icon: 'calendar', text: 'Checked today', look: 'good', on: 'today'}]}},
-      {dock: 'Put one', p: {skin: 'site', title: 'City Dental', blocks: [{k: 'hero', text: 'Tooth pain?\nCome in today.'}, {k: 'photos', icons: ['tooth', 'person', 'chair']}, {k: 'button', icon: 'call', text: 'Call the clinic', on: 'one big button', ring: true, tap: 'reach'}]}},
+      {dock: 'Put one', p: {skin: 'phone', title: 'City Dental', blocks: [{k: 'hero', text: 'Tooth pain?\nCome in today.'}, {k: 'photos', icons: ['tooth', 'person', 'chair']}, {k: 'row', icon: 'clock', a: '10 AM to 7 PM', on: 'Put'}, {k: 'button', icon: 'call', text: 'Call the clinic', on: 'one big button', ring: true, tap: 'reach'}]}},
     ]},
 };
 export const toldAFriend: Film = {
@@ -187,9 +187,9 @@ export const oneDay: Film = {
   project: 'orbit', shop: {name: 'Stitch Studio', kind: 'Tailor'},
   parts: [{title: 'Morning', ask: 'Morning', icon: 'sun'}, {title: 'Afternoon', ask: 'Afternoon', icon: 'scissors'}, {title: 'Evening', ask: 'Evening', icon: 'note'}, {title: 'Night', ask: 'Night', icon: 'moon'}],
   beats: [
-    {say: 'Follow one shop owner from morning to night, with an AI team beside them.', keys: ['morning to night', 'AI team']},
-    {say: 'The team is called Orbit. It is for small businesses, and it is coming soon.', keys: ['Orbit', 'coming soon']},
-    {say: 'Without help, that same day is messages, bookings, reminders and bills. All on one person.', keys: ['one person']},
+    {say: 'Messages. Bookings. Reminders. Bills. What if one person did not have to do it all?', keys: ['one person']},
+    {say: 'That is why we are building Orbit. An AI team for small businesses, coming soon.', keys: ['Orbit', 'coming soon']},
+    {say: 'So follow one shop owner, from morning to night, with Orbit beside them.', keys: ['morning to night']},
     {say: 'Morning. Two people wrote while the shop was closed. Aria, the AI receptionist, has already replied.', keys: ['Morning', 'already replied']},
     {say: 'Afternoon. Your hands are busy with a customer, and a new booking goes in without you.', keys: ['hands are busy', 'new booking']},
     {say: 'Evening. A supplier hands you a bill. You scan it, and it is noted.', keys: ['scan it', 'noted']},
@@ -198,14 +198,14 @@ export const oneDay: Film = {
     END,
   ],
   story: {turn: 2,
-    hook: {k: 'cards'},
-    promise: {k: 'orbit', name: 'Orbit', team: 'It is for', soon: 'small businesses'},
-    problem: {k: 'pile', icon: 'person', label: 'You', items: [{icon: 'chat', text: 'Messages', on: 'messages'}, {icon: 'calendar', text: 'Bookings', on: 'bookings'}, {icon: 'bell', text: 'Reminders', on: 'reminders'}, {icon: 'note', text: 'Bills', on: 'bills'}]},
+    hook: {k: 'pile', icon: 'person', label: 'You', items: [{icon: 'chat', text: 'Messages', on: 'Messages'}, {icon: 'calendar', text: 'Bookings', on: 'Bookings'}, {icon: 'bell', text: 'Reminders', on: 'Reminders'}, {icon: 'note', text: 'Bills', on: 'Bills'}]},
+    promise: {k: 'orbit', name: 'building', team: 'An AI team', soon: 'small businesses'},
+    problem: {k: 'cards'},
     parts: [
-      {dock: 'Two people', p: {skin: 'orbit', title: 'While you slept', blocks: [{k: 'row', icon: 'chat', a: 'Do you stitch blouses?', b: 'Wrote at 10:20 PM', on: 'Two people', then: 'Aria', to: {a: 'Do you stitch blouses?', b: 'Aria replied', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'chat', a: 'Open on Sunday?', b: 'Wrote at 6:45 AM', on: 'wrote', then: 'has', to: {a: 'Open on Sunday?', b: 'Aria replied', look: 'good', icon: 'tick'}}, {k: 'say', who: 'Aria', mine: true, text: 'Yes, we do. Would you like a fitting?', on: 'already'}]}},
-      {dock: 'Your hands', p: {skin: 'orbit', title: 'Today', blocks: [{k: 'row', icon: 'scissors', a: '3 PM, Lakshmi', b: 'With you now', look: 'tint', on: 'Your hands'}, {k: 'row', icon: 'calendar', a: '4 PM', b: 'Free', on: 'Your hands', then: 'new booking', to: {a: '4 PM, Divya', b: 'Booked by Aria', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'person', a: 'You did not stop', look: 'good', on: 'without you'}]}},
-      {dock: 'A supplier', p: {skin: 'orbit', title: 'Your books', blocks: [{k: 'big', icon: 'note', text: 'Bill: cloth, ₹2,300', on: 'a bill', then: 'scan it', to: {icon: 'camera', text: 'Scanning', look: 'tint'}}, {k: 'row', icon: 'book', a: 'Cloth', b: '₹2,300', on: 'scan it', then: 'noted', to: {a: 'Cloth, ₹2,300', b: 'Noted', look: 'good', icon: 'tick'}}]}},
-      {dock: 'One summary', p: {skin: 'orbit', title: 'Your day', blocks: [{k: 'sum', title: 'One summary', rows: [['Bookings', '7'], ['New enquiries', '5'], ['Bills noted', '1']], on: 'One summary'}, {k: 'row', icon: 'calendar', a: 'Bookings', look: 'tint', on: 'Your bookings'}, {k: 'row', icon: 'chat', a: 'Enquiries', look: 'tint', on: 'your enquiries'}, {k: 'row', icon: 'note', a: 'Bills', look: 'tint', on: 'your bills'}]}},
+      {dock: 'Two people', p: {skin: 'orbit', title: 'While you slept', blocks: [{k: 'row', icon: 'chat', a: 'Do you stitch blouses?', b: 'Wrote at 10:20 PM', on: 'Two people', then: 'Aria', to: {a: 'Do you stitch blouses?', b: 'Aria replied', look: 'good', icon: 'tick'}}, {k: 'say', who: 'Aria', mine: true, text: 'Yes, we do!', on: 'receptionist'}, {k: 'row', icon: 'chat', a: 'Open on Sunday?', b: 'Wrote at 6:45 AM', on: 'wrote', then: 'has', to: {a: 'Open on Sunday?', b: 'Aria replied', look: 'good', icon: 'tick'}}, {k: 'say', who: 'Aria', mine: true, text: 'Yes, from 10 to 4', on: 'already'}]}},
+      {dock: 'Your hands', p: {skin: 'orbit', title: 'Today', blocks: [{k: 'row', icon: 'scissors', a: '3 PM, Lakshmi', b: 'With you now', look: 'tint', on: 'Your hands'}, {k: 'row', icon: 'calendar', a: '4 PM', b: 'Free', on: 'Your hands', then: 'new booking', to: {a: '4 PM, Divya', b: 'Booked by Aria', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'person', a: 'You kept working', look: 'good', on: 'without you'}]}},
+      {dock: 'A supplier', p: {skin: 'orbit', title: 'Your books', blocks: [{k: 'big', icon: 'note', text: 'Bill: cloth, ₹2,300', on: 'a bill', then: 'scan it', to: {icon: 'camera', text: 'Bill scanned', look: 'good'}}, {k: 'row', icon: 'book', a: 'Cloth', b: '₹2,300', on: 'scan it', then: 'noted', to: {a: 'Cloth, ₹2,300', b: 'Noted', look: 'good', icon: 'tick'}}]}},
+      {dock: 'One summary', p: {skin: 'orbit', title: 'Your day', blocks: [{k: 'sum', title: 'One summary', rows: [['Bookings', '7'], ['New enquiries', '5'], ['Bills noted', '1']], on: 'One summary'}, {k: 'big', icon: 'moon', text: 'Your day at a glance', on: 'Your bookings'}]}},
     ],
     offer: {k: 'one', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'row', icon: 'person', a: 'You run the shop', look: 'tint', on: 'run'}, {k: 'say', who: 'Customer', text: 'I have a special request', on: 'a chat'}, {k: 'button', icon: 'person', text: 'Take over', on: 'a chat', tap: 'simply'}, {k: 'say', who: 'You', mine: true, text: 'Sure, tell me about it', on: 'take over'}]}}},
 };
