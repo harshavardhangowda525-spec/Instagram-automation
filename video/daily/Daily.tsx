@@ -7,6 +7,7 @@ import {KineticType, Pill, Scrim} from '../system/type';
 import * as L from '../scenes/library';
 import {Stage3D} from '../three/engine';
 import {lookOf, type World} from '../system/worlds';
+import {PaperReel} from './PaperReel';
 import {FPS, messageAt, PILE_LEAD, PRICE, type Reel, type SceneSpec, type Timed, timeline} from './spec';
 
 const tones = ['white', 'lilac', 'white', 'dark'] as const;
@@ -36,6 +37,8 @@ const Scene: React.FC<{s: SceneSpec; t: Timed; world?: World; turn: number}> = (
     case 'door': return <><Stage3D shot={L.doorSign} props={{from: s.from, to: s.to, note: s.note, seconds: len, world, turn}} /><Headline text={s.headline} len={len} /></>;
     case 'clock': return <><Stage3D shot={L.clockRace} props={{from: s.from, to: s.to, seconds: len, world, turn}} /><Headline text={s.headline} len={len} /></>;
     case 'site': return <><Stage3D shot={L.phoneSite} props={{query: s.search, results: s.others.slice(0, 3), missing: 'No website to visit.', dental: isDental(s.kind), toast: 'Website is live', site: {name: s.name, kind: s.kind, headline: s.siteHeadline, open: s.open}, at: t.site!, world, turn}} /><Headline text={s.headline} len={len} note="Example businesses" out={t.site!.build - 0.15} /><Headline text={s.after} len={len} at={t.site!.build + 0.25} scrim={false} /></>;
+    // Paper scenes are drawn together by PaperReel, never one at a time.
+    case 'cards': case 'step': case 'versus': return null;
   }
 };
 /** The narrator's words, a few at a time, each lit as it is spoken. */
@@ -73,7 +76,7 @@ const Whip: React.FC<{len: number; first: boolean; last: boolean; children: Reac
 export type DailyProps = {reel: Reel; audio?: string};
 export const Daily: React.FC<DailyProps> = ({reel, audio}) => (
   <AbsoluteFill style={{background: '#000'}}>
-    {timeline(reel).map((t, i) => (
+    {reel.paper ? <PaperReel reel={reel} /> : timeline(reel).map((t, i) => (
       <Sequence key={i} from={Math.round(t.at * FPS)} durationInFrames={Math.round((t.at + t.len) * FPS) - Math.round(t.at * FPS)}>
         <Whip len={t.len} first={i === 0} last={t.type === 'end'}>{t.type === 'end' ? <End project={reel.project} world={reel.world} /> : <Scene s={reel.scenes[i]} t={t} world={reel.world} turn={i} />}</Whip>
         {t.type === 'end' ? null : <Captions t={t} top={['messages', 'chat', 'site'].includes(t.type) ? 462 : t.type === 'bill' ? 1510 : t.type === 'clock' ? 1490 : t.type === 'diary' ? 1470 : 1410} accent={reel.world && reel.world !== 'steel' ? lookOf(reel.world).accent : reel.project === 'orbit' ? orbit.mint : '#ffd84d'} />}
