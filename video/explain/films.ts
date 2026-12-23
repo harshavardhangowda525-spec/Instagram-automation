@@ -33,7 +33,7 @@ export const frontDesk: Film = {
 const ARIA = 'Aria, by Orbit', END = {say: 'Orbit. The AI front desk for small businesses. Follow us, and see it first.', keys: ['Follow us']};
 export const instaPage: Film = {
   project: 'website', shop: {name: 'Meera Bakes', kind: 'Home bakery'},
-  parts: [{title: 'Menu', ask: 'Your\nmenu', icon: 'cake'}, {title: 'Address', ask: 'Your\naddress', icon: 'pin'}, {title: 'Best work', ask: 'Your\nbest work', icon: 'star'}, {title: 'Next step', ask: 'One clear\nbutton', icon: 'chat'}],
+  parts: [{title: 'Menu', ask: 'Your\nmenu', icon: 'cake'}, {title: 'Address', ask: 'Your\naddress', icon: 'pin'}, {title: 'Best work', ask: 'Your\nbest work', icon: 'star'}, {title: 'One button', ask: 'One clear\nbutton', icon: 'chat'}],
   beats: [
     {say: 'You already have an Instagram page. So why do you need a website?', keys: ['Instagram page', 'website']},
     {say: 'Because they do two different jobs. Instagram gets you noticed. A website helps people decide.', keys: ['noticed', 'decide']},
@@ -46,7 +46,7 @@ export const instaPage: Film = {
     {say: 'Send us a message that says WEBSITE, and tell us what you sell.', keys: ['WEBSITE']},
   ],
   story: {turn: 1, reply: 'I sell cakes from home.', aside: {icon: 'heart', text: 'Keep your\nInstagram'},
-    hook: {k: 'two', l: {skin: 'page', title: 'Your page', blocks: [{k: 'photos', icons: ['cake', 'heart', 'cup']}, {k: 'photos', icons: ['star', 'cake', 'heart']}, {k: 'photos', icons: ['cup', 'heart', 'cake']}]}, r: {skin: 'site', title: 'Meera Bakes', blocks: [{k: 'big', icon: 'globe', text: 'Do you need one?'}, {k: 'row', icon: 'cake', a: 'Menu', on: 'why', look: 'tint'}, {k: 'row', icon: 'pin', a: 'Address', on: 'need', look: 'tint'}]}},
+    hook: {k: 'two', l: {skin: 'page', title: 'Your page', blocks: [{k: 'big', icon: 'heart', text: 'Your Instagram'}, {k: 'photos', icons: ['cake', 'heart', 'cookie']}, {k: 'photos', icons: ['star', 'cake', 'heart']}]}, r: {skin: 'site', title: 'Meera Bakes', blocks: [{k: 'big', icon: 'cross', text: 'No website', look: 'bad', then: 'why', to: {icon: 'globe', text: 'Need one?', look: 'tint'}}, {k: 'row', icon: 'cake', a: 'Menu', on: 'why', look: 'tint'}, {k: 'row', icon: 'pin', a: 'Address', on: 'need', look: 'tint'}]}},
     promise: {k: 'two', l: {skin: 'page', title: 'Instagram', blocks: [{k: 'big', icon: 'heart', text: 'Gets you noticed', on: 'two different'}, {k: 'photos', icons: ['cake', 'star', 'cup'], on: 'noticed'}]}, r: {skin: 'site', title: 'Website', blocks: [{k: 'big', icon: 'tick', text: 'Helps them decide', look: 'good', on: 'jobs'}, {k: 'row', icon: 'cake', a: 'Menu and price', on: 'decide', look: 'good'}, {k: 'row', icon: 'pin', a: 'Map and timings', on: 'decide', look: 'good'}]}},
     problem: {k: 'one', p: {skin: 'page', title: 'Meera Bakes', blocks: [{k: 'photos', icons: ['cake', 'heart', 'cookie', 'star', 'cup', 'cake', 'heart', 'cookie', 'star'], roll: true, on: 'customer'}, {k: 'row', icon: 'search', a: 'Where is the menu?', on: 'your menu', look: 'bad'}, {k: 'row', icon: 'search', a: 'What is the price?', on: 'your price', look: 'bad'}, {k: 'row', icon: 'search', a: 'Where are you?', on: 'your address', look: 'bad'}]}},
     parts: [
@@ -142,20 +142,20 @@ export const nineAtNight: Film = {
     {say: 'One minute later. She offers a free time, they say yes, and it is booked.', keys: ['free time', 'booked']},
     {say: 'On Friday, a reminder goes out, so they remember the visit.', keys: ['reminder']},
     {say: 'On Saturday, you open the shop, and your day is already laid out.', keys: ['your day']},
-    {say: 'You slept through all of it. And if a chat needs you, you simply take over.', keys: ['slept', 'take over']},
+    {say: 'You did none of it by hand. And if a chat needs you, you simply take over.', keys: ['none of it', 'take over']},
     END,
   ],
   story: {turn: 3,
-    hook: {k: 'one', p: {skin: 'phone', title: '9:00 PM', blocks: [{k: 'big', icon: 'moon', text: 'Shop closed'}, {k: 'toast', icon: 'chat', title: 'New message', text: 'Hi, are you free on Saturday?', on: 'a customer'}]}},
+    hook: {k: 'one', p: {skin: 'phone', title: '9:00 PM', blocks: [{k: 'big', icon: 'moon', text: 'Shop closed'}, {k: 'toast', icon: 'chat', title: 'New message', text: 'Haircut on Saturday?', on: 'a customer'}]}},
     promise: {k: 'orbit', name: 'Orbit would', team: 'AI team', soon: 'small businesses'},
-    problem: {k: 'one', p: {skin: 'phone', title: 'Your messages', blocks: [{k: 'say', who: 'Customer, 9:00 PM', text: 'Free on Saturday?'}, {k: 'row', icon: 'clock', a: 'No reply yet', look: 'bad', on: 'waits'}, {k: 'row', icon: 'sun', a: '9:30 next morning', on: 'morning'}, {k: 'say', who: 'Customer', text: 'I booked elsewhere', on: 'they may'}]}},
+    problem: {k: 'one', p: {skin: 'phone', title: 'Your messages', blocks: [{k: 'say', who: 'Customer, 9:00 PM', text: 'Haircut on Saturday?'}, {k: 'row', icon: 'clock', a: 'No reply yet', look: 'bad', on: 'waits'}, {k: 'row', icon: 'sun', a: '9:30 next morning', on: 'morning'}, {k: 'say', who: 'Customer', text: 'I booked elsewhere', on: 'they may'}]}},
     parts: [
-      {dock: 'They ask', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'say', who: 'Customer, on your website', text: 'Haircut on Saturday?', on: 'a haircut'}, {k: 'say', who: 'Aria', mine: true, text: 'Yes! We have 11 AM, 2 PM or 5 PM. Which suits you?', on: 'replies'}, {k: 'row', icon: 'moon', a: 'You are off work', look: 'good', on: 'website chat'}]}},
-      {dock: 'She offers', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'say', who: 'Aria', mine: true, text: '11 AM is free', on: 'She offers'}, {k: 'say', who: 'Customer', text: '11 AM please', on: 'they say'}, {k: 'row', icon: 'calendar', a: 'Saturday, 11 AM', b: 'Haircut, Priya', look: 'plain', on: 'they say', then: 'it is', to: {a: 'Saturday, 11 AM', b: 'Booked for Priya', look: 'good', icon: 'tick'}}]}},
-      {dock: 'a reminder', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'row', icon: 'calendar', a: 'Saturday, 11 AM', b: 'Haircut, Priya'}, {k: 'toast', icon: 'bell', title: 'Reminder', text: 'Hi Priya, see you tomorrow at 11 AM', on: 'goes out'}, {k: 'row', icon: 'tick', a: 'She remembers', look: 'good', on: 'remember'}]}},
+      {dock: 'They ask', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'say', who: 'Customer, on your website', text: 'Haircut on Saturday?', on: 'a haircut'}, {k: 'say', who: 'Aria', mine: true, text: 'Yes, of course! Let me check the free times.', on: 'replies'}, {k: 'row', icon: 'moon', a: 'You are off work', look: 'good', on: 'website chat'}]}},
+      {dock: 'She offers', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'say', who: 'Aria', mine: true, text: '11 AM, 2 PM or 5 PM. Which one?', on: 'She offers'}, {k: 'say', who: 'Customer', text: '11 AM please', on: 'they say'}, {k: 'row', icon: 'calendar', a: 'Saturday, 11 AM', b: 'Haircut, Priya', look: 'plain', on: 'they say', then: 'it is', to: {a: 'Saturday, 11 AM', b: 'Booked for Priya', look: 'good', icon: 'tick'}}]}},
+      {dock: 'a reminder', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'row', icon: 'calendar', a: 'Saturday, 11 AM', b: 'Haircut, Priya'}, {k: 'toast', icon: 'bell', title: 'Reminder', text: 'Hi Priya, see you tomorrow at 11 AM', on: 'goes out'}, {k: 'row', icon: 'tick', a: 'Reminder sent', look: 'good', on: 'remember'}]}},
       {dock: 'you open', p: {skin: 'orbit', title: 'Your Saturday', blocks: [{k: 'row', icon: 'scissors', a: '11 AM, Priya', b: 'Haircut', look: 'tint', on: 'your day', ring: true}, {k: 'row', icon: 'scissors', a: '12 PM, Meena', b: 'Hair colour', on: 'already'}, {k: 'row', icon: 'scissors', a: '2 PM, Ravi', b: 'Beard trim', on: 'laid'}, {k: 'row', icon: 'door', a: 'Ready to open', look: 'good', on: 'out'}]}},
     ],
-    offer: {k: 'one', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'row', icon: 'moon', a: 'You were asleep', look: 'tint', on: 'slept'}, {k: 'say', who: 'Customer', text: 'Can I speak to the owner?', on: 'a chat'}, {k: 'button', icon: 'person', text: 'Take over', on: 'a chat', tap: 'simply'}, {k: 'row', icon: 'chat', a: 'You are replying', look: 'good', on: 'take over'}]}}},
+    offer: {k: 'one', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'row', icon: 'chat', a: 'Aria is replying', look: 'tint', on: 'none', then: 'take over', to: {a: 'You are replying', look: 'good', icon: 'person'}}, {k: 'say', who: 'Customer', text: 'Can I speak to the owner?', on: 'a chat'}, {k: 'button', icon: 'person', text: 'Take over', on: 'a chat', tap: 'simply'}, {k: 'say', who: 'You', mine: true, text: 'Hi, this is Asha.', on: 'over'}]}}},
 };
 export const notebook: Film = {
   project: 'orbit', shop: {name: 'Fit Studio', kind: 'Fitness studio'},
