@@ -4,9 +4,8 @@ import {allLines, type Project, type Reel} from '../video/daily/spec.ts';
 import {type Draft, fullCaption} from './rules.ts';
 import {MARKS, type Past, passes, reviewFrames, type Runner, writeDraft} from './claude.ts';
 import {type Config, redact} from './config.ts';
-import {keep} from './cohorts.ts';
 import type {Db, Post} from './db.ts';
-import {briefFor, DAY, lengthOf, lessonsOf, measure, type Plan, planFor, report, study} from './growth.ts';
+import {briefFor, DAY, keep, lengthOf, lessonsOf, measure, type Plan, planFor, report, study} from './growth.ts';
 import {type Poster, Refused} from './instagram.ts';
 import type {Button, Incoming, Telegram} from './telegram.ts';
 

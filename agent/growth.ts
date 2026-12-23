@@ -81,6 +81,9 @@ Write for a busy owner in simple English, one short sentence each, at most 3 und
 };
 export const lessonsOf = (db: Db) => json<Lessons>(db.kv('lessons'));
 
+export type Change = {at: number; count: number; rules: string[]};
+/** Lessons are kept, so it is known what changed and when. Only new rules are added. */
+export const keep = (db: Db, l: Lessons) => { const all = json<Change[]>(db.kv('changes')) ?? [], old = new Set(all.flatMap((c) => c.rules)), rules = l.rules.filter((r) => !old.has(r)); if (rules.length) db.setKv('changes', JSON.stringify([...all, {at: l.at, count: l.count, rules}].slice(-40))); };
 /** What the writer is told before each reel. */
 export const briefFor = (project: Project, plan: Plan, db: Db) => {
   const l = lessonsOf(db), from = plan.from ? db.get(plan.from) : null, hook = json<{scenes: {headline: string}[]}>(from?.draft)?.scenes[0].headline.replace('\n', ' ');

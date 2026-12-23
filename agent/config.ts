@@ -16,7 +16,7 @@ export const config = {
   igVersion: e.INSTAGRAM_GRAPH_VERSION?.trim() || 'v26.0', aiLabel: on('INSTAGRAM_AI_LABEL', true),
   autoPublish: {orbit: on('AUTO_PUBLISH_ORBIT'), website: on('AUTO_PUBLISH_WEBSITE')} as Record<Project, boolean>,
   goal: {followers: num('GOAL_FOLLOWERS', 50_000), views: num('GOAL_VIEWS', 10_000_000)},
-  claudeUsd: num('CLAUDE_MAX_USD', 1), samples: num('RENDER_SAMPLES', 5), port: num('PAGE_PORT', 4600),
+  claudeUsd: num('CLAUDE_MAX_USD', 1), samples: num('RENDER_SAMPLES', 5),
 };
 export type Config = typeof config;
 /** Logins that are not in .env, such as Buffer's. */

@@ -1,18 +1,13 @@
 # Instagram content agent
 
-Makes Instagram posts for Infinity Web & Apps and Orbit as coded motion graphics. The full agent will run on your own computer and publish only what you approve.
-
-**To install it, follow [SETUP.md](SETUP.md).**
-
-Every day it writes reels, checks them against the honesty rules, has a second Claude score still frames, renders the ones that pass, and shows them to you on a page on your PC (Telegram is optional). Nothing is posted without your approval.
+Makes Instagram reels for Infinity Web & Apps and Orbit as coded motion graphics. Nothing here runs in the background: there is no dashboard, no local page and no start-up program.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `agent/` | The daily agent: writing, rules, review, approval page, Telegram, Instagram, schedule |
-| `install.ps1`, `agent/setup.ts` | One-command setup for Windows |
-| `scripts/voice.ts` | The spoken voices: narrator, customer and Aria. Runs on your PC, free (Kokoro, Apache 2.0) |
+| `agent/` | Writing, honesty rules, review, planning and posting code |
+| `scripts/voice.ts` | The spoken voices: narrator, customer and Aria. Free (Kokoro, Apache 2.0) |
 | `config/facts.md` | The only facts the writer may use. Edit this when Orbit or your offer changes |
 | `video/daily/` | Turns a script into a finished reel |
 | `video/three/engine.tsx` | The renderer. Each frame averages many samples, so motion blur, depth of field and soft shadows are real |
@@ -24,11 +19,7 @@ Every day it writes reels, checks them against the honesty rules, has a second C
 
 ## Commands
 
-Run the agent, or its safety tests:
-
-```bash
-npm run agent
-```
+Run the safety tests:
 
 ```bash
 npm test

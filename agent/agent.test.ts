@@ -9,16 +9,13 @@ import type {Runner} from './claude.ts';
 import {type Config, config} from './config.ts';
 import {openDb} from './db.ts';
 import {accounts, Instagram} from './instagram.ts';
-import {toastScript} from './popup.ts';
 import {type Draft, draftSchema, problems} from './rules.ts';
-import {setEnv} from './setup.ts';
 import {type Button, Telegram} from './telegram.ts';
 
 const orbit: Draft = {idea: 'A tailor misses a fitting request', brief: {who: 'tailors', takeaway: 'late messages are customers', action: 'follow', proof: 'chat', visual: 'wall'},
   scenes: [{type: 'messages', headline: 'Shop shut.\nPhone still busy.', say: 'You closed the shop, but customers kept asking.', messages: Array.from({length: 12}, (_, i) => `Is it ready ${i}?`)}, {type: 'chat', headline: 'Aria answers.', say: 'Booked, while you were at home.', shop: 'Needle Nook', customer: 'Can I come for a fitting tomorrow?', reply: 'Yes, 5 PM is free. Shall I book it?', confirm: 'Yes please', booked: ['Fitting', 'Tomorrow, 5 PM']}],
   caption: 'Your shop closes. Your customers keep asking. Orbit is coming soon. Follow @infinitywebapps.', hashtags: ['#tailor', '#bengaluru', '#smallbusiness']};
 const good = '{"purpose":9,"hook":8,"motion":8,"texture":9,"clarity":8,"fixes":[]}', poor = '{"purpose":9,"hook":5,"motion":8,"texture":9,"clarity":8,"fixes":["Shorter hook"]}';
-test('setup changes one setting and keeps the rest', () => { assert.equal(setEnv('A=1\nTELEGRAM_OWNER_ID=\nB=2\n', 'TELEGRAM_OWNER_ID', '5'), 'A=1\nTELEGRAM_OWNER_ID=5\nB=2\n'); assert.equal(setEnv('A=1', 'T', 'x$&y'), 'A=1\nT=x$&y\n'); });
 const video = join(mkdtempSync(join(tmpdir(), 'agent-')), 'v.mp4'); writeFileSync(video, 'video'); writeFileSync(join(video, '..', 'f001.jpg'), 'x');
 type IgOpts = {publish?: 'ok' | 'lost' | 'dead'; state?: string};
 const EACH: Record<string, object> = {
@@ -93,7 +90,6 @@ test('finds the Instagram account from the token', async () => {
   const f = (b: object, ok = true) => (async () => new Response(JSON.stringify(b), {status: ok ? 200 : 400})) as unknown as typeof fetch;
   assert.deepEqual(await accounts('EAA', 'v26.0', f({data: [{}, {instagram_business_account: {id: '9', username: 'shop'}}]})), [{id: '9', username: 'shop'}]); await assert.rejects(accounts('EAA', 'v26.0', f({error: {message: 'expired'}}, false)), /expired/);
 });
-test('notification text cannot break out of its script', () => { const t = toastScript('a"><x>', "');Remove-Item", 'http://localhost:4600/watch/1'); assert.ok(!t.includes('Remove-Item')); const doc = Buffer.from(/FromBase64String\('([^']+)'/.exec(t)![1], 'base64').toString(); assert.ok(doc.includes('&#34;') && !doc.includes('<x>')); });
 test('says when the script is tried again', async () => {
   const {writeDraft} = await import('./claude.ts'), told: string[] = []; await assert.rejects(writeDraft(async () => 'no', 'orbit', [], null, '.', null, (t) => told.push(t)), /3 times/); assert.equal(told.length, 2); assert.match(told[0], /try 2 of 3/);
 });
