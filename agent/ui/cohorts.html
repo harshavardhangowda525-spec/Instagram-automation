@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cohorts</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/cohorts.css"></head><body>
+<canvas id="water" aria-hidden="true"></canvas>
+<main>
+<header><div><h1 id="title">Reading your results</h1><p id="lead"></p></div><nav aria-label="Pages"><a id="need" href="/" hidden></a><a class="tag" href="/">Back to the agent</a></nav></header>
+<section class="goals gl" id="goals" aria-label="Your monthly targets"></section>
+<section class="stage gl">
+ <div class="bar"><label>Group reels by <select id="by"></select></label><div class="seg" id="metric" role="group" aria-label="Measure"></div><div class="seg" id="view" role="group" aria-label="View"></div></div>
+ <p id="none" hidden></p><div class="split" id="split"><div id="scene"><canvas id="gl" tabindex="0" aria-label="Cohort chart in 3D. The table view holds the same numbers."></canvas><div id="labels" aria-hidden="true"></div><div id="flat" class="scroll" hidden></div></div>
+ <aside id="side" aria-live="polite"></aside></div>
+ <div class="foot" id="foot"><div id="scale"></div><p id="how"></p></div>
+</section>
+<section class="gl day"><h2 id="tt">Today's reels</h2><ol id="slots"></ol></section>
+<section class="pair"><div class="gl"><h2>What the agent learned, and when</h2><ol id="log"></ol></div><div class="gl" id="best"><h2 id="rt"></h2><ol id="reels"></ol></div></section>
+</main><div id="tip" role="status" hidden></div>
+<script type="module" src="/cohorts.js"></script></body></html>

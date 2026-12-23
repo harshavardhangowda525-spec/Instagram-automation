@@ -53,6 +53,8 @@ To be asked first, open **Instagram** on the page and press **Ask me first**. **
 
 **It learns from results.** Once a day the agent reads the numbers for each reel. Three days after a reel goes live it is compared with your others, and Claude writes down what worked, what lagged and what to do next. The writer follows that. Two reels in three build on your best one, and one tests something new. See it under **Goal and learning**. Your targets are `GOAL_FOLLOWERS` and `GOAL_VIEWS` in `.env`.
 
+**Cohorts** opens the page that compares groups of reels at the same age: by week, kind of story, opening scene, posting time or what they promote. The first bars appear 1 to 2 days after your first reel goes live. Results are read once a day, so keep the agent running or start it every day.
+
 Under **The week** you can choose how many reels to make a day, up to 25. Buffer's free plan has enough requests for about 11 a day. If your Claude plan runs out, the agent waits and carries on later.
 
 Your Buffer login is saved only on this PC, in `.env.buffer`. To stop, press **Disconnect** on the page.

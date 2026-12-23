@@ -6,6 +6,7 @@ import {join, resolve} from 'node:path';
 import {allLines, type Reel} from '../video/daily/spec.ts';
 import {type Agent, dayOf} from './agent.ts';
 import type {BufferPoster} from './buffer.ts';
+import {cohortPage} from './cohorts.ts';
 import {type Config, redact} from './config.ts';
 import type {Db, Post} from './db.ts';
 import type {Plan} from './growth.ts';
@@ -33,7 +34,7 @@ export const viewOf = (p: Post, cfg: Config, direct: boolean, results: Record<st
     hasVideo: !!p.video && p.status !== 'queued' && p.status !== 'making', canChange: p.status === 'waiting', results, trial: !!p.trial, liveAt: p.live_at, plan: parsePlan(p.plan), brief: d?.brief ?? null, voice: d && p.status !== 'queued' && p.status !== 'making' ? allLines({project: p.project, scenes: d.scenes}).flat() : [], buttons};
 };
 /** The only files the page may load. */
-const UI: Record<string, [string, string]> = {'/app.js': ['agent/ui/app.js', 'text/javascript; charset=utf-8'], '/style.css': ['agent/ui/style.css', 'text/css; charset=utf-8'], '/font.woff2': ['designs/fonts/hanken.woff2', 'font/woff2']};
+const UI: Record<string, [string, string]> = {'/app.js': ['agent/ui/app.js', 'text/javascript; charset=utf-8'], '/style.css': ['agent/ui/style.css', 'text/css; charset=utf-8'], '/cohorts': ['agent/ui/cohorts.html', 'text/html; charset=utf-8'], '/cohorts.js': ['agent/ui/cohorts.js', 'text/javascript; charset=utf-8'], '/group.js': ['agent/ui/group.js', 'text/javascript; charset=utf-8'], '/cohorts.css': ['agent/ui/cohorts.css', 'text/css; charset=utf-8'], '/three.module.js': ['node_modules/three/build/three.module.js', 'text/javascript; charset=utf-8'], '/three.core.js': ['node_modules/three/build/three.core.js', 'text/javascript; charset=utf-8'], '/font.woff2': ['designs/fonts/hanken.woff2', 'font/woff2']};
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const send = (res: ServerResponse, code: number, type: string, body: string | Buffer) => { res.writeHead(code, {'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'content-security-policy': CSP}); res.end(body); };
 
@@ -48,6 +49,8 @@ export const startPage = (o: {agent: Agent; desk: Desk; db: Db; cfg: Config; por
       const url = new URL(req.url ?? '/', 'http://x'), path = url.pathname;
       if (req.method === 'GET' && (path === '/' || /^\/watch(\/\d+)?$/.test(path))) return send(res, 200, 'text/html; charset=utf-8', readFileSync(resolve('agent/ui/index.html'), 'utf8').replace('__KEY__', key));
       if (req.method === 'GET' && UI[path]) return send(res, 200, UI[path][1], readFileSync(resolve(UI[path][0])));
+      if (req.method === 'GET' && path === '/rounded.js') return send(res, 200, 'text/javascript; charset=utf-8', readFileSync(resolve('node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js'), 'utf8').replace("'three'", "'/three.module.js'"));
+      if (req.method === 'GET' && path === '/cohorts.json') return send(res, 200, 'application/json', JSON.stringify({...cohortPage(agent, db), name: buffer && agent.d.ig === buffer ? buffer.view().name : null, results: buffer && agent.d.ig === buffer ? buffer.view().results : true}));
       if (req.method === 'GET' && path === '/state') { if (url.searchParams.has('watch')) desk.watched = Date.now(); const last = db.latest(30), ids = new Set(last.map((p) => p.id)), posts = [...last, ...db.by('queued', 'waiting', 'approved', 'scheduled', 'publishing', 'handed', 'check').filter((p) => !ids.has(p.id)).reverse()], slot = agent.slotText(), now = agent.now(), L = agent.live, dr = L && L.stage !== 'write' ? parse(db.get(L.id)?.draft ?? null) : null; return send(res, 200, 'application/json', JSON.stringify({boot, now: now.getTime(), startedToday: db.kv('planned') === dayOf(now), today: db.onDay(dayOf(now)).length, trial: agent.trial(), canTrial: !!agent.d.ig?.trials, growth: agent.growth(), max: agent.max(), perDay: agent.perDay(), took: Number(db.kv('took') ?? 0) || null, buffer: buffer ? {...buffer.view(), on: agent.d.ig === buffer} : null, postAt: cfg.postAt, marks: agent.marks, stills: L ? stills(L.id).length : 0, lines: dr ? allLines({project: L!.project, scenes: dr.scenes}).flat().map((l) => ({who: l.who, text: l.text})) : [], paused: agent.paused(), makeAt: agent.makeAt(), live: agent.live, direct: direct(), daily: cfg.daily, auto: agent.auto('orbit') || agent.auto('website'), canAuto: !!agent.d.ig?.schedule, times: agent.times(), resting: Date.now() < agent.rest ? agent.rest : null, log: desk.log, posts: posts.map((p) => viewOf(p, cfg, direct(), p.media_id ? db.metrics(p.id) : null, slot, agent.trial()))})); }
       const st = /^\/still\/(\d+)\/(\d+)$/.exec(path);
       if (req.method === 'GET' && st) { const f = stills(st[1])[Number(st[2])]; return f ? send(res, 200, 'image/jpeg', readFileSync(f)) : send(res, 404, 'text/plain', 'No picture'); }

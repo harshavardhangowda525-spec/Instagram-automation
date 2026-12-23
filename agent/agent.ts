@@ -4,6 +4,7 @@ import {allLines, type Project, type Reel} from '../video/daily/spec.ts';
 import {type Draft, fullCaption} from './rules.ts';
 import {MARKS, type Past, passes, reviewFrames, type Runner, writeDraft} from './claude.ts';
 import {type Config, redact} from './config.ts';
+import {keep} from './cohorts.ts';
 import type {Db, Post} from './db.ts';
 import {briefFor, DAY, lengthOf, lessonsOf, measure, type Plan, planFor, report, study} from './growth.ts';
 import {type Poster, Refused} from './instagram.ts';
@@ -17,7 +18,7 @@ export type Live = {id: number; project: Project; stage: 'write' | 'stills' | 'c
 export type Marks = {id: number; scores: Record<string, number>; fixes: string[]; passed: boolean};
 const pad = (n: number) => String(n).padStart(2, '0');
 export const dayOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const timeOf = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+export const timeOf = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const LATE = 3 * 3_600_000;
 /** Buffer's help pages say Instagram allows 25 posts in 24 hours. */
 export const MOST = 25;
@@ -226,8 +227,8 @@ export class Agent {
   async learn() {
     const {db, ig} = this.d, day = dayOf(this.now()); if (!ig || db.kv('metrics') === day) return; db.setKv('metrics', day);
     const live = db.by('published').filter((p) => p.media_id && this.now().getTime() - (p.live_at ?? p.updated_at) < 30 * 86_400_000), got = await ig.numbers(live.map((p) => p.media_id!));
-    for (const p of live) { const m = got.get(p.media_id!); if (m) db.saveMetrics(p.id, day, m); }
+    for (const p of live) { const m = got.get(p.media_id!); if (m) db.saveMetrics(p.id, day, {at: this.now().getTime(), ...m}); }
     // New lessons only when new reels are old enough to judge.
-    const all = measure(db), last = lessonsOf(db); if (all.length >= 3 && all.length !== last?.count) db.setKv('lessons', JSON.stringify(await study(this.d.claude, all, this.d.cfg.goal, last, this.d.work, this.now().getTime())));
+    const all = measure(db), last = lessonsOf(db); if (all.length >= 3 && all.length !== last?.count) { const l = await study(this.d.claude, all, this.d.cfg.goal, last, this.d.work, this.now().getTime()); if (last && !db.kv('changes')) keep(db, last); db.setKv('lessons', JSON.stringify(l)); keep(db, l); }
   }
 }

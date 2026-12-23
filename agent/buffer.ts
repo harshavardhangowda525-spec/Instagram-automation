@@ -153,7 +153,7 @@ export class BufferPoster implements Poster {
   async numbers(ids: string[]) {
     const out = new Map<string, Record<string, number | null>>(); if (!ids.length) return out;
     const names: Record<string, string> = {views: 'views', reach: 'reach', reactions: 'likes', comments: 'comments', shares: 'shares', saves: 'saved', follows: 'follows', averageTimeWatched: 'ig_reels_avg_watch_time'};
-    for (const p of await this.pages(Date.now() - 30 * 86_400_000, 4, {status: ['sent'], includeMetrics: true})) if (ids.includes(String(p.id)) && Array.isArray(p.metrics)) { const m: Record<string, number | null> = Object.fromEntries(Object.values(names).map((k) => [k, null])); for (const x of p.metrics as Json[]) { const k = names[String(x.type)]; if (k && typeof x.value === 'number' && x.value > 0) m[k] = x.type === 'averageTimeWatched' ? x.value * 1000 : x.value; } out.set(String(p.id), m); }
+    for (const p of await this.pages(Date.now() - 30 * 86_400_000, 4, {status: ['sent'], includeMetrics: true})) if (ids.includes(String(p.id)) && Array.isArray(p.metrics)) { const m: Record<string, number | null> = Object.fromEntries(Object.values(names).map((k) => [k, null])); for (const x of p.metrics as Json[]) { const k = names[String(x.type)]; if (k && typeof x.value === 'number' && x.value > 0) m[k] = x.type === 'averageTimeWatched' ? x.value * 1000 : x.value; } const read = Date.parse(String(p.metricsUpdatedAt)); if (read) m.at = read; out.set(String(p.id), m); }
     return out;
   }
 }

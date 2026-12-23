@@ -26,7 +26,7 @@ export type Goal = {followers: number; views: number};
 const json = <T>(s: string | null | undefined): T | null => { try { return s ? (JSON.parse(s) as T) : null; } catch { return null; } };
 /** The real length of an mp4, read from its header. */
 export const lengthOf = (path: string | null) => { if (!path || !existsSync(path)) return null; const b = readFileSync(path), i = b.indexOf('mvhd'); if (i < 0 || i + 36 > b.length) return null; const v1 = b[i + 4] === 1, scale = b.readUInt32BE(i + (v1 ? 24 : 16)), n = v1 ? Number(b.readBigUInt64BE(i + 28)) : b.readUInt32BE(i + 20); return scale ? n / scale : null; };
-const liveAt = (p: Post) => p.live_at ?? p.updated_at;
+export const liveAt = (p: Post) => p.live_at ?? p.updated_at;
 const median = (a: number[]) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : 0; };
 
 /** Every reel that is old enough and has real numbers, each scored only against the others. */

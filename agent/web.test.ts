@@ -42,5 +42,8 @@ test('the caption can be edited until the reel is approved, for the version on s
   } finally { s.page.close(); }
 });
 test('the page loads only its own files, and never shows a made-up number', async () => {
-  const s = await start(); try { for (const f of ['/app.js', '/style.css', '/font.woff2']) assert.equal((await s.call(f)).status, 200); assert.equal((await s.call('/agent/config.ts')).status, 404); const p = JSON.parse((await s.call('/state')).text).posts[0]; assert.equal(p.results, null); } finally { s.page.close(); }
+  const s = await start(); try { for (const f of ['/app.js', '/style.css', '/font.woff2', '/cohorts', '/cohorts.js', '/cohorts.css', '/group.js', '/rounded.js', '/three.module.js', '/three.core.js']) assert.equal((await s.call(f)).status, 200); assert.equal((await s.call('/agent/config.ts')).status, 404); const p = JSON.parse((await s.call('/state')).text).posts[0]; assert.equal(p.results, null); } finally { s.page.close(); }
+});
+test('the cohort page has no made-up numbers, and other websites cannot read it', async () => {
+  const s = await start(); try { const d = JSON.parse((await s.call('/cohorts.json')).text); assert.deepEqual(d.reels, []); assert.equal(d.goal.views, null); assert.equal(d.need, 1); assert.ok(d.today.every((x: {state: string}) => x.state === 'free')); assert.equal((await s.call('/cohorts.json', {headers: {host: 'evil.example'}})).status, 403); } finally { s.page.close(); }
 });
