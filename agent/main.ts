@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {Agent} from './agent.ts';
 import {claudeRunner} from './claude.ts';
+import {BufferPoster} from './buffer.ts';
 import {config, redact} from './config.ts';
 import {openDb} from './db.ts';
 import {Instagram} from './instagram.ts';
@@ -24,7 +25,8 @@ if (command === 'check') {
   if (ig) await test('Instagram', async () => `connected to @${await ig.account()}`); else console.log('SKIP  Instagram: no keys yet, so you post by hand');
   console.log(bad ? `\n${bad} to fix.` : '\nReady. Start it with: npm run agent'); process.exit(bad ? 1 : 0);
 }
-need(!config.publishing || ig, 'PUBLISHING is on, but the Instagram keys are empty.');
+const buffer = new BufferPoster(), viaBuffer = buffer.ready();
+need(!config.publishing || ig || viaBuffer, 'PUBLISHING is on, but the Instagram keys are empty.');
 const db = openDb('data/agent.db'), desk = new Desk(tg), agent = new Agent({cfg: config, db, tg: desk, ig, claude, frames: renderFrames, render: renderReel, work, notify: (kind, p) => {
   const at = `http://localhost:${config.port}`, name = `Reel ${p.id}, ${p.project === 'orbit' ? 'Orbit' : 'website'}`;
   if (kind === 'started') return toast('Making today\'s reels', 'I will show you each one when it is ready.', at);
@@ -38,8 +40,9 @@ need(Date.now() - beat > 90_000, 'The agent is already running, or stopped less 
 db.setKv('alive', String(Date.now())); setInterval(() => db.setKv('alive', String(Date.now())), 20_000);
 for (const s of ['SIGINT', 'SIGTERM'] as const) process.on(s, () => { db.setKv('alive', '0'); process.exit(0); });
 const guard = async (name: string, f: () => unknown) => { try { await f(); } catch (e) { console.error(`${name}: ${redact((e as Error).message)}`); } };
+if (viaBuffer) agent.connect(buffer); // Posting still needs your yes for every reel.
 await guard('recover', () => agent.recover());
-const page = await startPage({agent, desk, db, cfg: config, port: config.port}).catch((e) => { db.setKv('alive', '0'); console.error(`The page could not start: ${(e as Error).message}`); process.exit(1); });
+const page = await startPage({agent, desk, db, cfg: config, port: config.port, buffer}).catch((e) => { db.setKv('alive', '0'); console.error(`The page could not start: ${(e as Error).message}`); process.exit(1); });
 console.log(`The agent is running. Keep this window open. Your page: ${page.url}`); if (process.env.OPEN_PAGE) openBrowser(page.url); writeFileSync('data/started.txt', new Date().toISOString());
 const every = async (name: string, ms: number, f: () => unknown) => { for (;;) { await guard(name, f); await sleep(ms); } };
 void every('plan', 30_000, () => agent.plan()); void every('make', 5_000, () => agent.makeNext()); void every('publish', 15_000, () => agent.publishDue()); void every('numbers', 600_000, () => agent.learn());

@@ -18,5 +18,7 @@ export const config = {
   claudeUsd: num('CLAUDE_MAX_USD', 1), samples: num('RENDER_SAMPLES', 5), port: num('PAGE_PORT', 4600),
 };
 export type Config = typeof config;
+/** Logins that are not in .env, such as Buffer's. */
+export const secrets = new Set<string>();
 /** Removes secrets from any text before it is logged or sent. */
-export const redact = (s: string) => [config.telegramToken, config.igToken].filter((x) => x.length > 5).reduce((a, x) => a.replaceAll(x, '[secret]'), s);
+export const redact = (s: string) => [config.telegramToken, config.igToken, ...secrets].filter((x) => x.length > 5).reduce((a, x) => a.replaceAll(x, '[secret]'), s);

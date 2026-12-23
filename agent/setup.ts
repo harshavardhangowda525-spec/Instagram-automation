@@ -36,7 +36,7 @@ const main = async () => {
     rl.close(); console.log('Close the agent window and start it again to use Telegram.'); return;
   }
   if (process.argv[2] === 'instagram') {
-    step('Instagram'); console.log('This lets the agent post a reel after you approve it. SETUP.md, part 3, shows how to get the token.');
+    step('Instagram'); console.log('This lets the agent post a reel after you approve it. SETUP.md, part 4, shows how to get the token.');
     const {accounts, Instagram} = await import('./instagram.ts'); let token = '', list: {id: string; username: string}[] = [];
     while (!list.length) {
       token = await ask('Paste your Instagram access token here, not in any chat:'); if (!token) continue;

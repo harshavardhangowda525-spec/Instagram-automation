@@ -37,7 +37,25 @@ Change the daily mix in the `.env` file, then restart the window.
 
 **Want reels on your phone too?** Telegram is optional. Open PowerShell in the `Instagram-automation` folder, run `npm.cmd run telegram`, and restart the agent.
 
-## 3. Let it post for you (optional)
+## 3. Let it post for you
+
+You log in once. There are no keys to make.
+
+1. Instagram app: **Settings → Account type and tools → Switch to professional account**. Choose **Business** or **Creator**.
+2. Make a free account at https://buffer.com and add your Instagram to it.
+3. On your page (http://localhost:4600), press **Connect Instagram**, then **Connect with Buffer**, then **Allow**.
+
+The button on each reel now says **Approve and post**. Nothing is posted until you press it. Reels approved for later get different times, between 9 in the morning and 9 at night. The PC must be on at that time.
+
+Under **The week** you can choose how many reels to make a day, up to 25. Buffer's free plan has enough requests for about 6 a day.
+
+Your Buffer login is saved only on this PC, in `.env.buffer`. To stop, press **Disconnect** on the page.
+
+Turn off any other tool that posts to this account first, such as the Jarvis autopilot.
+
+## 4. Without Buffer (only if you want to)
+
+This posts straight to Instagram with your own keys. It is more work.
 
 You need an Instagram **Business** account linked to a Facebook Page, and a Meta app. Meta changes these screens, so names may differ slightly.
 
