@@ -4,8 +4,8 @@ import {dirname} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
 import type {Project} from '../video/daily/spec.ts';
 
-/** queued → making → waiting → approved → publishing → published. Or: handed (you post it), posted, rejected, failed, check. */
-export type Status = 'queued' | 'making' | 'waiting' | 'approved' | 'publishing' | 'published' | 'handed' | 'posted' | 'rejected' | 'failed' | 'check';
+/** queued → making → waiting → approved → publishing → published. Or: scheduled (Buffer has it, with its time), handed (you post it), posted, rejected, failed, check. */
+export type Status = 'queued' | 'making' | 'waiting' | 'approved' | 'publishing' | 'published' | 'handed' | 'posted' | 'rejected' | 'failed' | 'check' | 'scheduled';
 export type Post = {
   id: number; project: Project; status: Status; source: 'schedule' | 'you'; day: string; note: string | null; tries: number; remakes: number;
   idea: string | null; draft: string | null; caption: string | null; scores: string | null; video: string | null; post_at: number | null;

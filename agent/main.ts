@@ -10,7 +10,7 @@ import {openDb} from './db.ts';
 import {Instagram} from './instagram.ts';
 import {renderFrames, renderReel} from './render.ts';
 import {Telegram} from './telegram.ts';
-import {openBrowser, openPopup, toast} from './popup.ts';
+import {keepAwake, openBrowser, openPopup, toast} from './popup.ts';
 import {Desk, startPage} from './web.ts';
 
 const work = resolve('data/work'); mkdirSync(work, {recursive: true});
@@ -45,7 +45,7 @@ await guard('recover', () => agent.recover());
 const page = await startPage({agent, desk, db, cfg: config, port: config.port, buffer}).catch((e) => { db.setKv('alive', '0'); console.error(`The page could not start: ${(e as Error).message}`); process.exit(1); });
 console.log(`The agent is running. Keep this window open. Your page: ${page.url}`); if (process.env.OPEN_PAGE) openBrowser(page.url); writeFileSync('data/started.txt', new Date().toISOString());
 const every = async (name: string, ms: number, f: () => unknown) => { for (;;) { await guard(name, f); await sleep(ms); } };
-void every('plan', 30_000, () => agent.plan()); void every('make', 5_000, () => agent.makeNext()); void every('publish', 15_000, () => agent.publishDue()); void every('numbers', 600_000, () => agent.learn());
+void every('awake', 15_000, () => keepAwake(agent.busy || (!agent.paused() && db.by('queued').length > 0))); void every('plan', 30_000, () => agent.plan()); void every('make', 5_000, () => agent.makeNext()); void every('publish', 15_000, () => agent.publishDue()); void every('numbers', 600_000, () => agent.learn());
 if (tg) for (;;) {
   try { for (const u of await tg.updates(Number(db.kv('offset') ?? 0))) { db.setKv('offset', String(u.update_id + 1)); const i = tg.read(u); if (i) await guard('message', () => agent.handle(i)); } }
   catch (e) { console.error(redact((e as Error).message)); await sleep(5_000); }

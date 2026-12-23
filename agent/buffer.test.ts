@@ -12,7 +12,7 @@ const BACK = 'http://localhost:4600/buffer/callback';
 type O = {create?: 'ok' | 'lost' | 'dead' | 'refused' | 'error' | 'slow'; channels?: object[]; sse?: boolean; renew?: 'ok' | 'ended' | 'down'; busy?: boolean};
 /** A stand-in for Buffer that behaves as its guide describes. */
 const fake = (o: O = {}) => {
-  const n: Record<string, number> = {}, posts: {id: string; text: string; status: string; externalLink?: string; metrics?: object[]}[] = [], seen: {create?: Record<string, never>; put?: number; auth: string[]} = {auth: []}; let access = 0;
+  const n: Record<string, number> = {}, posts: {id: string; text: string; status: string; externalLink?: string; error?: object; metrics?: object[]}[] = [], seen: {create?: Record<string, never>; put?: number; auth: string[]} = {auth: []}; let access = 0;
   const f = (async (input: string, init: RequestInit = {}) => {
     const u = String(input), h = init.headers as Record<string, string>, J = (x: object, status = 200, headers = {}) => new Response(JSON.stringify(x), {status, headers: {'content-type': 'application/json', ...headers}}), hit = (k: string) => { n[k] = (n[k] ?? 0) + 1; };
     if (u.endsWith('/reg')) { hit('reg'); return J({client_id: 'app1'}, 201); }
@@ -25,7 +25,8 @@ const fake = (o: O = {}) => {
     if (b.method === 'initialize') return ok({protocolVersion: '2025-06-18'}); if (b.method.startsWith('notifications')) return new Response('', {status: 202}); hit(b.params.name); if (o.busy) return J({}, 429, {'retry-after': '7200'});
     if (b.params.name === 'get_account') return out({account: {id: 'me', organizations: [{id: 'org1', name: 'Mine'}]}}); if (b.params.name === 'list_channels') return out({channels: o.channels ?? [{id: 'c1', service: 'instagram', name: 'shop'}, {id: 'c2', service: 'twitter', name: 'x'}]});
     if (b.params.name === 'upload_asset') return out({asset: {id: 'asset1'}, upload: {url: 'https://uploads.buffer.com/put/abc?sig=1', evil: 'https://evil.example/put'}});
-    if (b.params.name === 'create_post') { seen.create = a as never; if (o.create === 'dead') throw new Error('socket closed'); if (o.create === 'refused') return ok({isError: true, content: [{type: 'text', text: 'Daily limit reached'}]}); posts.push({id: 'p1', text: String(a.text), status: 'sending'}); if (o.create === 'lost') { posts[0].status = 'sent'; throw new Error('socket closed'); } return out({post: posts[0]}); }
+    if (b.params.name === 'create_post') { seen.create = a as never; if (o.create === 'dead') throw new Error('socket closed'); if (o.create === 'refused') return ok({isError: true, content: [{type: 'text', text: 'Daily limit reached'}]}); const later = a.mode === 'customScheduled'; if (later) assert.ok(Date.parse(String(a.dueAt))); posts.push({id: `p${posts.length + 1}`, text: String(a.text), status: later ? 'scheduled' : 'sending'}); if (o.create === 'lost') { if (!later) posts[0].status = 'sent'; throw new Error('socket closed'); } return out({post: posts.at(-1)}); }
+    if (b.params.name === 'delete_post') { const i = posts.findIndex((p) => p.id === a.postId); if (i < 0 || posts[i].status !== 'scheduled') return ok({isError: true, content: [{type: 'text', text: 'Cannot delete'}]}); posts.splice(i, 1); return out({deleted: true}); }
     if (b.params.name === 'get_post') { const p = posts[0]; if (o.create === 'error') return out({post: {...p, status: 'error', error: {message: 'Wrong shape'}}}); if (o.create !== 'slow') { p.status = 'sent'; p.externalLink = 'https://www.instagram.com/reel/R1/'; } return out({post: p}); }
     if (b.params.name === 'list_posts') return out({posts: posts.map((p) => ({...p, metrics: [{type: 'views', value: 50}, {type: 'reach', value: 0}, {type: 'averageTimeWatched', value: 4.5}]}))}); throw new Error(`unexpected ${b.params.name}`);
   }) as unknown as typeof fetch;
@@ -33,9 +34,9 @@ const fake = (o: O = {}) => {
 };
 const video = join(mkdtempSync(join(tmpdir(), 'buf-')), 'v.mp4'); writeFileSync(video, 'video');
 const login = async (o: O = {}) => { const s = fake(o), file = join(mkdtempSync(join(tmpdir(), 'buf-')), '.env.buffer'), b = new BufferPoster(file, s.f, async () => undefined), go = new URL(await b.begin(BACK)); await b.finish(new URLSearchParams({code: 'c', state: go.searchParams.get('state')!})); return {...s, b, file, go}; };
-const reel = async (o: O = {}) => {
-  const s = await login(o), db = openDb(':memory:'), said: string[] = [], cfg = {...config, publishing: false}, tg = {say: async (t: string) => { said.push(t); return {message_id: 1}; }, video: async () => ({message_id: 1}), answer: async () => undefined, clearButtons: async () => undefined};
-  const agent = new Agent({cfg, db, tg: tg as never, ig: null, claude: async () => '', render: async () => video, frames: async () => ({dir: '', spoken: ''}), work: '.', wait: async () => undefined}); agent.connect(s.b);
+const reel = async (o: O = {}, auto = false) => {
+  const s = await login(o), db = openDb(':memory:'), said: string[] = [], cfg = {...config, publishing: false, perDay: 2}, tg = {say: async (t: string) => { said.push(t); return {message_id: 1}; }, video: async () => ({message_id: 1}), answer: async () => undefined, clearButtons: async () => undefined};
+  const agent = new Agent({cfg, db, tg: tg as never, ig: null, claude: async () => '', render: async () => video, frames: async () => ({dir: '', spoken: ''}), work: '.', wait: async () => undefined}); agent.connect(s.b); if (!auto) agent.setAuto(false);
   db.add({project: 'orbit', source: 'you', day: '2026-12-23'}); db.set(1, {status: 'waiting', caption: 'Hello #a', video}); const press = (a = 'now') => agent.handle({kind: 'button', id: 'q', data: `${a}:1:0`, message: 1}); return {...s, agent, db, said, press};
 };
 
@@ -69,7 +70,7 @@ test('a number Buffer may not know is never shown as 0', async () => { const s =
 test('disconnecting stops posting, and approved reels wait again', async () => { const s = await reel(); await s.press(); s.agent.connect(null); await s.agent.publishDue(); assert.equal(s.n.create_post, undefined); assert.equal(s.db.get(1)!.status, 'waiting'); });
 test('many reels a day: each gets its own time, in the daytime, and unmade ones do not pile up', async () => {
   const s = await reel(), t = new Date('2026-12-23T08:00:00'); s.agent.d.now = () => t; assert.match(s.agent.setPerDay(26), /1 to 25/); assert.match(s.agent.setPerDay(25), /25 reels/); s.agent.setMakeAt('07:00'); s.agent.plan(); assert.equal(s.db.by('queued').length, 24);
-  const at: number[] = []; for (const p of s.db.by('queued')) { const x = s.agent.slot(); at.push(x); s.db.set(p.id, {status: 'approved', post_at: x}); } const d = at.map((x) => new Date(x)); assert.equal(d[0].getHours(), 19); assert.ok(d.every((x) => x.getDate() === 23 && x.getHours() >= 9 && x.getHours() <= 21)); at.sort((a, b) => a - b); assert.ok(at.every((x, i) => !i || x - at[i - 1] >= 14 * 60_000));
+  const at: number[] = []; for (const p of s.db.by('queued')) { const x = s.agent.slot(); at.push(x); s.db.set(p.id, {status: 'approved', post_at: x}); } const d = at.map((x) => new Date(x)); assert.equal(d[0].getHours(), 9); assert.ok(d.every((x) => x.getDate() === 23 && x.getHours() >= 9 && x.getHours() <= 21)); at.sort((a, b) => a - b); assert.ok(at.every((x, i) => !i || x - at[i - 1] >= 25 * 60_000));
   for (const p of s.db.by('approved')) s.db.set(p.id, {status: 'queued'}); t.setDate(24); s.agent.plan(); assert.equal(s.db.by('queued').length, 25);
 });
 test('a trial goes out as a trial only when you chose it, and the login asks for results', async () => {
@@ -77,3 +78,17 @@ test('a trial goes out as a trial only when you chose it, and the login asks for
   const n = await reel(); await n.press('now'); await n.agent.publishDue(); assert.equal((n.seen.create as unknown as {metadata: {instagram: object}}).metadata.instagram.hasOwnProperty('trialReelGraduationStrategy'), false); n.agent.setTrial(false); assert.ok(!n.agent.trial());
 });
 test('if a trial is refused it is not posted to everyone instead', async () => { const s = await reel({create: 'refused'}); await s.press('trial'); await s.agent.publishDue(); await s.agent.publishDue(); assert.equal(s.n.create_post, 1); assert.equal(s.db.get(1)!.status, 'waiting'); assert.match(s.db.get(1)!.error!, /Post to everyone/); });
+
+/** Three finished reels, posting by itself, at 08:00. */
+const hands = async (o: O = {}) => { const s = await reel(o, true), t = {at: new Date('2026-12-23T08:00:00')}; s.agent.d.now = () => t.at; s.agent.setPerDay(10); for (const id of [1, 2, 3]) { if (id > 1) s.db.add({project: 'orbit', source: 'schedule', day: '2026-12-23'}); s.db.set(id, {status: 'approved', caption: `Reel ${id}`, video, post_at: s.agent.slot(), trial: 1}); } return {...s, t}; };
+test('10 a day have 10 separate times from 9 in the morning to 9 at night', async () => { const s = await hands(); assert.equal(s.agent.times().length, 10); assert.equal(s.agent.times()[0], 540); assert.equal(s.agent.times()[9], 1260); assert.equal(new Set([1, 2, 3].map((i) => s.db.get(i)!.post_at)).size, 3); });
+test('posts by itself: gives each reel to Buffer once with its time, and sees that it went live', async () => {
+  const s = await hands(); for (let i = 0; i < 5; i++) await s.agent.publishDue(); assert.equal(s.n.create_post, 3); assert.equal(s.db.by('scheduled').length, 3); assert.equal((s.seen.create as unknown as {mode: string; dueAt: string}).dueAt, new Date(s.db.get(3)!.post_at!).toISOString());
+  s.t.at = new Date('2026-12-23T12:30:00'); for (const p of s.posts) p.status = 'sent'; await s.agent.publishDue(); assert.equal(s.db.by('published').length, 3); assert.equal(s.db.get(1)!.live_at, s.db.get(1)!.post_at); assert.equal(s.n.create_post, 3); assert.ok(s.n.list_posts <= 1);
+});
+test('a lost answer while scheduling never makes a second post', async () => { const s = await hands({create: 'lost'}); for (const id of [2, 3]) s.db.set(id, {status: 'failed'}); for (let i = 0; i < 3; i++) await s.agent.publishDue(); assert.equal(s.n.create_post, 1); assert.equal(s.db.get(1)!.status, 'scheduled'); });
+test('pause and Ask me first take scheduled reels back from Buffer', async () => {
+  for (const how of ['pause', 'ask']) { const s = await hands(); for (let i = 0; i < 3; i++) await s.agent.publishDue(); assert.equal(s.posts.length, 3); if (how === 'pause') await s.agent.handle({kind: 'text', text: '/pause', message: 1} as never); else await s.agent.setAuto(false); assert.equal(s.posts.length, 0); await s.agent.publishDue(); assert.equal(s.posts.length, 0); assert.equal(s.db.by(how === 'pause' ? 'approved' : 'waiting').length, 3); }
+});
+test('after a long pause, overdue reels get new times instead of going out together', async () => { const s = await hands(); s.t.at = new Date('2026-12-23T20:00:00'); await s.agent.publishDue(); assert.equal(s.n.create_post, undefined); const at = [1, 2, 3].map((i) => s.db.get(i)!.post_at!); assert.equal(new Set(at).size, 3); assert.ok(at.every((x) => x > s.t.at.getTime())); });
+test('stops by itself after 3 failures in a row, and tells you', async () => { const s = await hands({create: 'refused'}); for (let i = 0; i < 6; i++) await s.agent.publishDue(); assert.equal(s.n.create_post, 3); assert.equal(s.agent.auto('orbit'), false); assert.ok(s.db.by('waiting').length); assert.ok(s.said.some((x) => /3 times in a row/.test(x))); });

@@ -49,8 +49,9 @@ export const planFor = (project: Project, db: Db, best = measure(db)): Plan => {
   const past = db.planned(project).map((p) => json<Plan>(p.plan)).filter((x): x is Plan => !!x), mine = best.filter((m) => m.project === project), angles = Object.keys(ANGLES) as Angle[], openings = OPENINGS[project];
   if (mine.length < ENOUGH || past.length % 3 === 2) { const least = <T extends string>(all: T[], used: string[]) => [...all].sort((a, b) => used.filter((u) => u === a).length - used.filter((u) => u === b).length)[0]; return {kind: 'test', angle: least(angles, past.map((p) => p.angle)), opening: least(openings, past.map((p) => p.opening)), from: null}; }
   // One lucky reel must not decide everything, so a kind with little data is pulled towards the middle.
-  const top = <T extends string>(all: T[], get: (m: Measured) => string | null) => [...all].map((k) => { const s = mine.filter((m) => get(m) === k).map((m) => m.score); return {k, v: (s.reduce((a, b) => a + b, 0) + 0.5) / (s.length + 1)}; }).sort((a, b) => b.v - a.v)[0].k;
-  return {kind: 'build', angle: top(angles, (m) => m.angle), opening: top(openings, (m) => m.opening), from: mine[0].id};
+  // Builds take turns between the best two, because the same reel ten times a day wears people out.
+  const turn = past.length % 2, top = <T extends string>(all: T[], get: (m: Measured) => string | null, i: number) => [...all].map((k) => { const s = mine.filter((m) => get(m) === k).map((m) => m.score); return {k, v: (s.reduce((a, b) => a + b, 0) + 0.5) / (s.length + 1)}; }).sort((a, b) => b.v - a.v)[i].k;
+  return {kind: 'build', angle: top(angles, (m) => m.angle, turn), opening: top(openings, (m) => m.opening, past.length % 6 > 2 ? 1 : 0), from: mine[0].id};
 };
 
 const schema = z.object({won: z.array(z.string()), lagged: z.array(z.string()), rules: z.array(z.string()).min(1), next: z.string()});

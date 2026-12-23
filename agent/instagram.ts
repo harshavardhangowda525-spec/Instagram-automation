@@ -13,7 +13,9 @@ export type State = 'IN_PROGRESS' | 'FINISHED' | 'PUBLISHED' | 'ERROR' | 'EXPIRE
 /** A way to post. Instagram directly, or Buffer. */
 export type Poster = {
   account: () => Promise<string>; room: () => Promise<number>; trials: boolean; container: (caption: string, aiLabel: boolean, coverMs: number, trial?: boolean) => Promise<string>; upload: (id: string, path: string) => Promise<void>;
-  state: (id: string) => Promise<{state: State; detail: string}>; publish: (id: string) => Promise<string>; permalink: (id: string) => Promise<string>; find: (caption: string, since: number) => Promise<{id: string} | null>; numbers: (ids: string[]) => Promise<Map<string, Record<string, number | null>>>;
+  state: (id: string) => Promise<{state: State; detail: string}>; publish: (id: string) => Promise<string>; permalink: (id: string) => Promise<string>; find: (caption: string, since: number) => Promise<{id: string; scheduled?: boolean} | null>;
+  /** Only Buffer can hold a post until its time. */
+  schedule?: (id: string, at: number) => Promise<string>; cancel?: (post: string) => Promise<void>; check?: (posts: string[], since: number) => Promise<Map<string, {status: string; error: string | null}>>; numbers: (ids: string[]) => Promise<Map<string, Record<string, number | null>>>;
 };
 const METRICS = ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'ig_reels_avg_watch_time'];
 export class Instagram implements Poster {

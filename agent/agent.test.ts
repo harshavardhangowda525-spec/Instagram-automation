@@ -37,7 +37,7 @@ const setup = (o: {cfg?: Partial<Config>; reviews?: string[]; ig?: IgOpts; at?: 
     if (u.includes('/C1')) return j({status_code: o.ig?.state ?? 'FINISHED'});
     return j({error: {message: `unexpected ${u}`}}, 400);
   }) as typeof fetch;
-  const cfg: Config = {...config, makeAt: '08:00', postAt: '19:00', daily: ['orbit'], publishing: !!o.ig, autoPublish: {orbit: false, website: false}, maxRemakes: 2, maxPerDay: 4, ...o.cfg};
+  const cfg: Config = {...config, makeAt: '08:00', postAt: '19:00', daily: ['orbit'], perDay: 1, publishing: !!o.ig, autoPublish: {orbit: false, website: false}, maxRemakes: 2, maxPerDay: 4, ...o.cfg};
   const agent = new Agent({cfg, db, tg: tg as never, ig: o.ig ? new Instagram({token: 'EAAsecret', user: 'U1', version: 'v26.0'}, f) : null, claude, render: async () => { calls.render++; return video; }, frames: async () => { calls.frames++; return {dir: join(video, '..'), spoken: ''}; }, work: '.', now: () => clock.t, wait: async () => undefined});
   const press = (a: string, id = 1, v = 0) => agent.handle({kind: 'button', id: 'q', data: `${a}:${id}:${v}`, message: 1});
   return {agent, db, said, buttons, calls, clock, press};

@@ -120,13 +120,19 @@ export class BufferPoster implements Poster {
     d.asset = asset;
   }
   async state(id: string): Promise<{state: State; detail: string}> { return this.drafts.get(id)?.asset ? {state: 'FINISHED', detail: 'uploaded'} : {state: 'unknown', detail: 'not known'}; }
-  /** Creates the post once. If the answer is lost, the agent looks for the post instead of sending it again. */
-  async publish(id: string) {
-    const d = this.drafts.get(id), c = this.channel(); if (!d?.asset) throw new Refused('The video was not uploaded.'); this.drafts.delete(id); let j: unknown; const since = Date.now();
-    try { j = await this.tool('create_post', {channelId: c.id, schedulingType: 'automatic', mode: 'shareNow', text: d.caption, assets: [{video: {id: d.asset, metadata: {thumbnailOffset: d.cover}}}], metadata: {instagram: {type: 'reel', shouldShareToFeed: true, isAiGenerated: d.ai, ...(d.trial ? {trialReelGraduationStrategy: 'automatic'} : {})}}}); }
+  private async create(id: string, when: Json) {
+    const d = this.drafts.get(id), c = this.channel(); if (!d?.asset) throw new Refused('The video was not uploaded.'); this.drafts.delete(id); const since = Date.now(); let j: unknown;
+    try { j = await this.tool('create_post', {channelId: c.id, schedulingType: 'automatic', ...when, text: d.caption, assets: [{video: {id: d.asset, metadata: {thumbnailOffset: d.cover}}}], metadata: {instagram: {type: 'reel', shouldShareToFeed: true, isAiGenerated: d.ai, ...(d.trial ? {trialReelGraduationStrategy: 'automatic'} : {})}}}); }
     catch (e) { if (e instanceof ToolError && !(await this.list(since).then((l) => l.some((p) => this.same(p, d.caption)), () => true))) throw new Refused(e.message); throw e; }
-    const post = objects(j, 'id', 'status')[0]?.id as string | undefined; if (!post) throw new IgError('Buffer did not name the post.', true); return this.sent(post, [15, 20, 30, 45, 60, 90, 120, 180, 240]);
+    const post = objects(j, 'id', 'status')[0]?.id as string | undefined; if (!post) throw new IgError('Buffer did not name the post.', true); return post;
   }
+  /** Creates the post once. If the answer is lost, the agent looks for the post instead of sending it again. */
+  publish = async (id: string) => this.sent(await this.create(id, {mode: 'shareNow'}), [15, 20, 30, 45, 60, 90, 120, 180, 240]);
+  /** Gives Buffer the reel with its time. Buffer posts it then, even if this computer is off. */
+  schedule = (id: string, at: number) => this.create(id, {mode: 'customScheduled', dueAt: new Date(at).toISOString()});
+  async cancel(post: string) { await this.tool('delete_post', {postId: post}); }
+  /** One request for many posts. */
+  async check(posts: string[], since: number) { const out = new Map<string, {status: string; error: string | null}>(); for (const p of await this.pages(since, 1)) if (posts.includes(String(p.id))) { this.keep(String(p.id), p); out.set(String(p.id), {status: String(p.status), error: text(p.error, 'message')}); } return out; }
   private async sent(post: string, waits: number[]) {
     for (const w of waits) { await this.wait(w * 1000); let j: unknown; try { j = await this.tool('get_post', {postId: post}); } catch (e) { if (e instanceof IgError && e.transient) continue; throw e; }
       const p = objects(j, 'id', 'status').find((x) => x.id === post); if (p?.status === 'sent') { this.keep(post, j); return post; } if (p?.status === 'error') throw new Refused(`Instagram did not accept it: ${text([...walk(j)].map((o) => o.error), 'message') ?? 'Buffer gave no reason'}`); }
@@ -136,14 +142,18 @@ export class BufferPoster implements Poster {
   async permalink(id: string) { if (!this.links.has(id)) this.keep(id, await this.tool('get_post', {postId: id})); const l = this.links.get(id); if (!l) throw new IgError('no link yet', true); return l; }
   private same = (p: Json, caption: string) => typeof p.text === 'string' && p.text.trim() === caption.trim();
   private async list(since: number, extra: Json = {}) { const c = this.channel(); return objects(await this.tool('list_posts', {organizationId: c.org, channelIds: [c.id], createdAt: {start: new Date(since - 120_000).toISOString()}, first: 20, ...extra}), 'id', 'status'); }
-  async find(caption: string, since: number) {
-    for (const w of [0, 30, 60]) { if (w) await this.wait(w * 1000); const p = (await this.list(since)).find((x) => this.same(x, caption)); if (!p || p.status === 'error') return null; if (p.status === 'sent') { this.keep(String(p.id), p); return {id: String(p.id)}; } } return null;
+  private async pages(since: number, max: number, extra: Json = {}) {
+    const c = this.channel(), out: Json[] = []; let after: string | null = null;
+    for (let i = 0; i < max; i++) { const j: unknown = await this.tool('list_posts', {organizationId: c.org, channelIds: [c.id], createdAt: {start: new Date(since - 120_000).toISOString()}, first: 100, ...extra, ...(after ? {after} : {})}), got = objects(j, 'id', 'status'); out.push(...got); after = [...walk(j)].some((o) => o.hasNextPage === true) ? text(j, 'endCursor') : null; if (!after) break; } return out;
   }
-  /** One request for all recent posts. Buffer says 0 both for "none" and "not known", so 0 is shown as not known. */
+  async find(caption: string, since: number) {
+    for (const w of [0, 30, 60]) { if (w) await this.wait(w * 1000); const p = (await this.list(since)).find((x) => this.same(x, caption)); if (!p || p.status === 'error') return null; if (p.status === 'sent') { this.keep(String(p.id), p); return {id: String(p.id)}; } if (p.status === 'scheduled') return {id: String(p.id), scheduled: true}; } return null;
+  }
+  /** One request for each 100 recent posts. Buffer says 0 both for "none" and "not known", so 0 is shown as not known. */
   async numbers(ids: string[]) {
     const out = new Map<string, Record<string, number | null>>(); if (!ids.length) return out;
     const names: Record<string, string> = {views: 'views', reach: 'reach', reactions: 'likes', comments: 'comments', shares: 'shares', saves: 'saved', follows: 'follows', averageTimeWatched: 'ig_reels_avg_watch_time'};
-    for (const p of await this.list(Date.now() - 30 * 86_400_000, {status: ['sent'], first: 100, includeMetrics: true})) if (ids.includes(String(p.id)) && Array.isArray(p.metrics)) { const m: Record<string, number | null> = Object.fromEntries(Object.values(names).map((k) => [k, null])); for (const x of p.metrics as Json[]) { const k = names[String(x.type)]; if (k && typeof x.value === 'number' && x.value > 0) m[k] = x.type === 'averageTimeWatched' ? x.value * 1000 : x.value; } out.set(String(p.id), m); }
+    for (const p of await this.pages(Date.now() - 30 * 86_400_000, 4, {status: ['sent'], includeMetrics: true})) if (ids.includes(String(p.id)) && Array.isArray(p.metrics)) { const m: Record<string, number | null> = Object.fromEntries(Object.values(names).map((k) => [k, null])); for (const x of p.metrics as Json[]) { const k = names[String(x.type)]; if (k && typeof x.value === 'number' && x.value > 0) m[k] = x.type === 'averageTimeWatched' ? x.value * 1000 : x.value; } out.set(String(p.id), m); }
     return out;
   }
 }
