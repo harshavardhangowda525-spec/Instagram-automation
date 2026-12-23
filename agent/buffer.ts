@@ -16,6 +16,11 @@ type Json = Record<string, unknown>;
 class ToolError extends IgError {}
 const walk = function* (x: unknown): Generator<Json> { if (Array.isArray(x)) for (const v of x) yield* walk(v); else if (x && typeof x === 'object') { yield x as Json; for (const v of Object.values(x)) yield* walk(v); } };
 const objects = (x: unknown, ...keys: string[]) => [...walk(x)].filter((o) => keys.every((k) => typeof o[k] === 'string'));
+const idOf = (o: Json) => [o.id, o._id, o.channelId, o.organizationId].find((x): x is string => typeof x === 'string' && !!x) ?? null;
+/** Only the names of the fields, never what is in them. */
+const shape = (x: unknown, deep = 0): string => (Array.isArray(x) ? `[${x.length ? shape(x[0], deep + 1) : ''}]` : x && typeof x === 'object' ? (deep > 5 ? '{}' : `{${Object.entries(x).map(([k, v]) => `${k}:${shape(v, deep + 1)}`).join(',')}}`) : typeof x);
+/** Some servers put words before or after the JSON. */
+const parsed = (t: string): unknown => { for (const x of [t, ...['{', '['].map((a) => (t.includes(a) ? t.slice(t.indexOf(a), t.lastIndexOf(a === '{' ? '}' : ']') + 1) : ''))]) try { const j = JSON.parse(x) as unknown; if (j && typeof j === 'object') return j; } catch { /* try the next */ } return {text: t}; };
 const text = (x: unknown, key: string) => { for (const o of walk(x)) if (typeof o[key] === 'string' && o[key]) return o[key] as string; return null; };
 const url64 = (b: Buffer) => b.toString('base64url');
 
@@ -32,7 +37,7 @@ export class BufferPoster implements Poster {
   loggedIn = () => !!(this.s.key || this.s.refresh || this.s.access);
   ready = () => this.loggedIn() && !!this.s.channel;
   view = () => ({name: this.s.channel?.name ?? null, loggedIn: this.loggedIn(), problem: this.problem, results: !!this.s.key || /insights:read|unknown/.test(this.s.scope ?? ''), options: this.options.map(({id, name, problem}) => ({id, name, problem}))});
-  forget() { this.s = {client: this.s.client, redirect: this.s.redirect}; this.options = []; this.problem = null; this.session = null; this.started = false; rmSync(this.file, {force: true}); }
+  forget() { this.s = {client: this.s.client, redirect: this.s.redirect}; this.options = []; this.problem = null; this.looks = 0; this.session = null; this.started = false; rmSync(this.file, {force: true}); }
 
   /* ---- logging in ---- */
   /** The Buffer page where you press Allow. */
@@ -46,7 +51,7 @@ export class BufferPoster implements Poster {
   }
   /** Buffer sends the browser back here. The state proves that this login was started on this page. */
   async finish(q: URLSearchParams) {
-    const flow = this.flow; if (!flow || q.get('state') !== flow.state) throw new IgError('That login was not started here, or is too old. Press Connect again.'); this.flow = null;
+    const flow = this.flow; if (!flow || q.get('state') !== flow.state) throw new IgError('That login was not started here, or is too old. Press Connect again.'); this.flow = null; this.looks = 0;
     if (q.get('error') || !q.get('code')) throw new IgError(q.get('error') === 'access_denied' ? 'You did not allow it, so nothing was connected.' : `Buffer did not finish the login (${q.get('error') ?? 'no code'}).`);
     const t = await this.token({grant_type: 'authorization_code', code: q.get('code')!, redirect_uri: this.s.redirect!, code_verifier: flow.verifier}); this.session = null; this.started = false; this.save({...t, key: undefined, channel: undefined}); await this.pick();
   }
@@ -62,11 +67,20 @@ export class BufferPoster implements Poster {
     return (this.renewing ??= (async () => { try { if (!this.s.refresh) throw new ToolError('no renewal'); this.save(await this.token({grant_type: 'refresh_token', refresh_token: this.s.refresh})); } catch (e) { if (!(e instanceof ToolError)) throw e; this.save({access: undefined, refresh: undefined}); this.problem = 'Your Buffer login has ended. Connect again.'; throw new IgError(this.problem); } })().finally(() => { this.renewing = null; }));
   }
   /** The Instagram accounts in your Buffer. Connects by itself if there is only one. */
+  private looked = 0; private looks = 0;
+  /** Logged in, but no Instagram yet: looks again by itself while the page is open, every 30 seconds for half an hour. */
+  async look(now = Date.now()) { if (!this.loggedIn() || this.s.channel || this.options.length || this.looks >= 60 || now - this.looked < 30_000) return false; this.looked = now; this.looks++; await this.pick(); return this.ready() && !this.problem; }
   async pick(id?: string) {
     if (!id) {
-      const orgs = new Set<string>(); for (const o of walk(await this.tool('get_account', {}))) if (Array.isArray(o.organizations)) for (const x of o.organizations as Json[]) if (typeof x.id === 'string') orgs.add(x.id);
-      this.options = []; for (const org of orgs) for (const c of objects(await this.tool('list_channels', {organizationId: org}), 'id', 'service')) if (String(c.service).toLowerCase() === 'instagram') this.options.push({id: c.id as string, org, name: String(c.name ?? c.displayName ?? 'Instagram').replace(/^@/, ''), problem: c.isDisconnected === true ? 'Buffer has lost its connection to this account. Reconnect it in Buffer.' : c.isLocked === true ? 'This account is locked in Buffer.' : null});
-      if (this.options.length !== 1) { this.problem = this.options.length ? null : 'You are logged in, but your Buffer has no Instagram account yet. Add it in Buffer, then press Check again.'; return; } id = this.options[0].id;
+      this.session = null; this.started = false; // A new session, so an account added a minute ago is seen.
+      const me = await this.tool('get_account', {}), orgs = new Map<string, string>(), all = new Map<string, Json>(); let raw: unknown = me;
+      for (const o of walk(me)) for (const [k, v] of Object.entries(o)) if (/organi[sz]ation/i.test(k)) { if (typeof v === 'string' && /id$/i.test(k)) orgs.set(v, orgs.get(v) ?? ''); for (const x of walk(v)) { const org = idOf(x); if (org && !/plan|limit|member/i.test(k)) orgs.set(org, String(x.name ?? '')); } }
+      this.options = []; let read = 0; for (const org of orgs.keys()) { let j: unknown; try { j = await this.tool('list_channels', {organizationId: org}); } catch (e) { if (orgs.size > 1 && e instanceof ToolError) continue; throw e; } raw = j; if ([...walk(j)].some((o) => Object.values(o).some(Array.isArray)) || Array.isArray(j) && !j.some((x) => x && typeof x === 'object' && 'text' in x)) read++;
+        for (const c of walk(j)) { const cid = idOf(c), kind = [c.service, c.serviceName, c.network, c.platform, c.descriptor, c.type].filter((x) => typeof x === 'string').join(' ').toLowerCase(); if (!cid || !kind || all.has(cid)) continue; all.set(cid, c); if (kind.includes('instagram')) this.options.push({id: cid, org, name: String(c.name ?? c.username ?? c.displayName ?? 'Instagram').replace(/^@/, ''), problem: c.isDisconnected === true ? 'Buffer has lost its connection to this account. Reconnect it in Buffer.' : c.isLocked === true ? 'This account is locked in Buffer.' : null}); } }
+      if (this.options.length !== 1) {
+        const names = [...orgs.values()].filter(Boolean).join(', '), others = [...all.values()].map((c) => `${String(c.service ?? c.descriptor ?? c.type)} (${String(c.name ?? c.displayName ?? 'no name')})`).join(', ');
+        this.problem = this.options.length ? null : !orgs.size || (!read && !all.size) ? `Buffer answered in a form I could not read. Your Instagram may be fine. Send this line to Claude: ${shape(raw).slice(0, 400)}` : `You are logged in to Buffer${names ? ` as "${names}"` : ''}, but it lists ${others ? `only ${others}` : 'no accounts'} there, and no Instagram. If your Instagram is under another Buffer login, press Use another Buffer login.`; if (this.problem) console.log(redact(this.problem)); return;
+      } id = this.options[0].id;
     }
     const c = this.options.find((x) => x.id === id); if (!c) throw new IgError('That account is not in your Buffer.'); if (c.problem) { this.problem = c.problem; return; } this.problem = null; this.save({channel: c});
   }
@@ -101,7 +115,7 @@ export class BufferPoster implements Poster {
   private async tool(name: string, args: Json): Promise<unknown> {
     const r = await this.rpc('tools/call', {name, arguments: args}), said = ((r.content ?? []) as {type?: string; text?: string}[]).filter((c) => c.type === 'text').map((c) => c.text ?? '');
     if (r.isError) throw new ToolError(`Buffer said: ${said.join(' ').slice(0, 400) || 'error'}`); if (r.structuredContent) return r.structuredContent;
-    return said.map((t) => { try { return JSON.parse(t) as unknown; } catch { return {text: t}; } });
+    return said.map(parsed);
   }
 
   /* ---- posting ---- */

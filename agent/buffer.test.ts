@@ -9,7 +9,7 @@ import {config, redact} from './config.ts';
 import {openDb} from './db.ts';
 
 const BACK = 'http://localhost:4600/buffer/callback';
-type O = {create?: 'ok' | 'lost' | 'dead' | 'refused' | 'error' | 'slow'; channels?: object[]; sse?: boolean; renew?: 'ok' | 'ended' | 'down'; busy?: boolean};
+type O = {create?: 'ok' | 'lost' | 'dead' | 'refused' | 'error' | 'slow'; channels?: object[]; prefix?: string; account?: object; list?: object; sse?: boolean; renew?: 'ok' | 'ended' | 'down'; busy?: boolean};
 /** A stand-in for Buffer that behaves as its guide describes. */
 const fake = (o: O = {}) => {
   const n: Record<string, number> = {}, posts: {id: string; text: string; status: string; externalLink?: string; error?: object; metrics?: object[]}[] = [], seen: {create?: Record<string, never>; put?: number; auth: string[]} = {auth: []}; let access = 0;
@@ -21,9 +21,9 @@ const fake = (o: O = {}) => {
     assert.equal(u, 'https://mcp.buffer.com/mcp'); const b = JSON.parse(String(init.body)) as {id?: number; method: string; params: {name: string; arguments: Record<string, never>}}; seen.auth.push(h.authorization);
     if (h.authorization !== `Bearer secret-access-${access}` && h.authorization !== 'Bearer mykey123') return J({}, 401);
     const ok = (result: object) => (o.sse ? new Response(`: hi\n\nevent: message\ndata: ${JSON.stringify({jsonrpc: '2.0', id: b.id, result})}\n\n`, {headers: {'content-type': 'text/event-stream'}}) : J({jsonrpc: '2.0', id: b.id, result}, 200, {'mcp-session-id': 's1'}));
-    const out = (x: object) => ok({content: [{type: 'text', text: JSON.stringify(x)}]}), a = b.params?.arguments as Record<string, unknown>;
+    const out = (x: object) => ok({content: [{type: 'text', text: (o.prefix ?? '') + JSON.stringify(x)}]}), a = b.params?.arguments as Record<string, unknown>;
     if (b.method === 'initialize') return ok({protocolVersion: '2025-06-18'}); if (b.method.startsWith('notifications')) return new Response('', {status: 202}); hit(b.params.name); if (o.busy) return J({}, 429, {'retry-after': '7200'});
-    if (b.params.name === 'get_account') return out({account: {id: 'me', organizations: [{id: 'org1', name: 'Mine'}]}}); if (b.params.name === 'list_channels') return out({channels: o.channels ?? [{id: 'c1', service: 'instagram', name: 'shop'}, {id: 'c2', service: 'twitter', name: 'x'}]});
+    if (b.params.name === 'get_account') return out(o.account ?? {account: {id: 'me', organizations: [{id: 'org1', name: 'Mine'}]}}); if (b.params.name === 'list_channels') return out(o.list ?? {channels: o.channels ?? [{id: 'c1', service: 'instagram', name: 'shop'}, {id: 'c2', service: 'twitter', name: 'x'}]});
     if (b.params.name === 'upload_asset') return out({asset: {id: 'asset1'}, upload: {url: 'https://uploads.buffer.com/put/abc?sig=1', evil: 'https://evil.example/put'}});
     if (b.params.name === 'create_post') { seen.create = a as never; if (o.create === 'dead') throw new Error('socket closed'); if (o.create === 'refused') return ok({isError: true, content: [{type: 'text', text: 'Daily limit reached'}]}); const later = a.mode === 'customScheduled'; if (later) assert.ok(Date.parse(String(a.dueAt))); posts.push({id: `p${posts.length + 1}`, text: String(a.text), status: later ? 'scheduled' : 'sending'}); if (o.create === 'lost') { if (!later) posts[0].status = 'sent'; throw new Error('socket closed'); } return out({post: posts.at(-1)}); }
     if (b.params.name === 'delete_post') { const i = posts.findIndex((p) => p.id === a.postId); if (i < 0 || posts[i].status !== 'scheduled') return ok({isError: true, content: [{type: 'text', text: 'Cannot delete'}]}); posts.splice(i, 1); return out({deleted: true}); }
@@ -50,7 +50,7 @@ test('refuses a login that was not started here, or was not allowed', async () =
 });
 test('asks which account when there are several, and says so when there are none', async () => {
   const many = await login({channels: [{id: 'a', service: 'instagram', name: 'one'}, {id: 'b', service: 'instagram', name: 'two'}]}); assert.ok(!many.b.ready()); assert.equal(many.b.view().options.length, 2); await many.b.pick('b'); assert.equal(many.b.view().name, 'two'); await assert.rejects(many.b.pick('zzz'));
-  const none = await login({channels: []}); assert.ok(!none.b.ready()); assert.match(none.b.problem!, /no Instagram/); const off = await login({channels: [{id: 'a', service: 'instagram', name: 'one', isDisconnected: true}]}); assert.ok(!off.b.ready());
+  const none = await login({channels: []}); assert.ok(!none.b.ready()); assert.match(none.b.problem!, /no Instagram/i); const off = await login({channels: [{id: 'a', service: 'instagram', name: 'one', isDisconnected: true}]}); assert.ok(!off.b.ready());
 });
 test('posts once through Buffer after a yes, as a reel with the AI label, and saves the link', async () => {
   for (const sse of [false, true]) { const s = await reel({sse}); await s.agent.publishDue(); assert.equal(s.n.create_post, undefined); await s.press(); await s.press(); await Promise.all([s.agent.publishDue(), s.agent.publishDue()]); await s.agent.publishDue();
@@ -92,3 +92,13 @@ test('pause and Ask me first take scheduled reels back from Buffer', async () =>
 });
 test('after a long pause, overdue reels get new times instead of going out together', async () => { const s = await hands(); s.t.at = new Date('2026-12-23T20:00:00'); await s.agent.publishDue(); assert.equal(s.n.create_post, undefined); const at = [1, 2, 3].map((i) => s.db.get(i)!.post_at!); assert.equal(new Set(at).size, 3); assert.ok(at.every((x) => x > s.t.at.getTime())); });
 test('stops by itself after 3 failures in a row, and tells you', async () => { const s = await hands({create: 'refused'}); for (let i = 0; i < 6; i++) await s.agent.publishDue(); assert.equal(s.n.create_post, 3); assert.equal(s.agent.auto('orbit'), false); assert.ok(s.db.by('waiting').length); assert.ok(s.said.some((x) => /3 times in a row/.test(x))); });
+test('an Instagram added to Buffer after the login is found by itself', async () => {
+  const s = await login({channels: []}); assert.match(s.b.problem!, /"Mine".*no accounts/); assert.equal(await s.b.look(), false); s.o.channels = [{id: 'c1', service: 'instagram', name: 'shop'}]; assert.equal(await s.b.look(Date.now() + 5000), false); assert.equal(await s.b.look(Date.now() + 40_000), true); assert.equal(s.b.view().name, 'shop'); const n = s.n.list_channels; await s.b.look(Date.now() + 90_000); assert.equal(s.n.list_channels, n);
+});
+test('says what Buffer lists instead, and never blames Instagram for an answer it cannot read', async () => {
+  const x = await login({channels: [{id: 'c2', service: 'facebook', name: 'My page'}]}); assert.match(x.b.problem!, /only facebook \(My page\)/);
+  const odd = await login({account: {hello: 'secret-name'}}); assert.match(odd.b.problem!, /could not read/); assert.ok(!odd.b.problem!.includes('secret-name'));
+});
+test('reads other forms of the answer', async () => {
+  for (const o of [{prefix: 'Here are your channels:\n'}, {account: {organizations: {items: [{id: 'org1', name: 'Mine'}]}}}, {account: {currentOrganization: {id: 'org1'}}}, {account: {organizationId: 'org1'}}, {list: {items: [{channelId: 'c1', serviceName: 'Instagram', username: '@shop'}]}}, {list: [{id: 'c1', type: 'business', descriptor: 'Instagram Business', name: 'shop'}]}] as O[]) { const s = await login(o); assert.ok(s.b.ready(), JSON.stringify([o, s.b.problem])); assert.equal(s.b.view().name, 'shop'); }
+});
