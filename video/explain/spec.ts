@@ -3,12 +3,12 @@ import type {Project} from '../daily/spec.ts';
 export type Beat = {say: string; /** Words that get a box when spoken. */ keys: string[]};
 /** Something on a panel. It arrives on the phrase "on" and may change on the phrase "then". */
 export type Block = {on?: string; ring?: boolean} & (
-  {k: 'say'; who: string; text: string; mine?: boolean} | {k: 'row'; icon?: string; a: string; b?: string; look?: Look; then?: string; to?: {a: string; b?: string; look: Look; icon?: string}} | {k: 'hero'; text: string; chips?: string[]} | {k: 'photos'; icons: string[]}
+  {k: 'say'; who: string; text: string; mine?: boolean} | {k: 'row'; icon?: string; a: string; b?: string; look?: Look; then?: string; to?: {a: string; b?: string; look: Look; icon?: string}} | {k: 'hero'; text: string; chips?: string[]} | {k: 'photos'; icons: string[]; /** One moving strip, like a feed. */ roll?: boolean}
   | {k: 'map'; text: string} | {k: 'button'; icon: string; text: string; tap?: string} | {k: 'toast'; icon: string; title: string; text: string} | {k: 'sum'; title: string; rows: [string, string][]} | {k: 'load'; then: string} | {k: 'big'; icon: string; text: string; look?: Look; then?: string; to?: {icon: string; text: string; look: Look}} | {k: 'zoom'; text: string; then: string});
 export type Look = 'plain' | 'good' | 'bad' | 'tint';
 export type Panel = {skin: 'site' | 'orbit' | 'phone' | 'page' | 'note' | 'search'; title: string; blocks: Block[]};
 export type Stage = {k: 'two'; l: Panel; r: Panel} | {k: 'one'; p: Panel} | {k: 'pile'; icon: string; label: string; items: {icon: string; text: string; on: string}[]} | {k: 'cards'} | {k: 'orbit'; name: string; team: string; soon: string};
-export type Story = {turn: number; hook: Stage; promise: Stage; problem: Stage; /** One panel for each part, and the phrase on which its big card moves aside. */ parts: {dock: string; p: Panel}[]; /** Orbit only: beat eight. */ offer?: Stage; reply?: string};
+export type Story = {turn: number; hook: Stage; promise: Stage; problem: Stage; /** One panel for each part, and the phrase on which its big card moves aside. */ parts: {dock: string; p: Panel}[]; /** Orbit only: beat eight. */ offer?: Stage; reply?: string; /** Website only: a card beside the panel until our name is said. */ aside?: {icon: string; text: string}};
 export type Film = {
   /** Set for every film after the first two: its pictures, as data. */
   story?: Story;
