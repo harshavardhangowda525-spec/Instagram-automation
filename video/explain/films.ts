@@ -236,3 +236,4 @@ export const trustAria: Film = {
     offer: {k: 'one', p: {skin: 'orbit', title: ARIA, blocks: [{k: 'row', icon: 'chat', a: 'Aria is replying', look: 'tint', then: 'take over', to: {a: 'You are replying', look: 'good', icon: 'person'}}, {k: 'button', icon: 'person', text: 'Take over', done: 'You took over', on: 'One button', tap: 'you take'}, {k: 'say', who: 'You', mine: true, text: 'Hi, this is Nisha.', on: 'over'}]}}},
 };
 export * from './days/2026-12-24.ts';
+export * from './days/2026-12-25.ts';

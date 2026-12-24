@@ -5,21 +5,26 @@ Same explainer format. Five for each account, each with its own topic. Nothing h
 ## Infinity Web and Apps
 | Service | Topic |
 |---|---|
-| AI automation | One order, typed four times: where the same details get copied again |
-| Mobile app | What should the first screen of your app show? |
-| Website | Read your own website like a stranger: a check you can do in one minute |
-| AI automation | What to write down before you automate a job |
-| Mobile app | An app for your own staff: jobs, stock and timings in one place |
+| Website | Three pages a small business website needs, and the ones it can skip |
+| AI automation | A customer cancels: what should happen next, without you |
+| Mobile app | Five taps to order, or two: where customers give up |
+| AI automation | The end-of-day report nobody has to type |
+| Website | Your photos are doing the selling: which ones to put first |
 
-## Orbit, second set
+## Orbit, first set again
+Check each one in the Orbit repo before writing. Show only what works there.
+
 | Agent | Topic |
 |---|---|
-| Spark | Festival offers, planned for you (coming soon) |
-| Aria | One customer question, start to finish |
-| Orbit | Your morning summary, line by line |
-| Khata and Ledger | Money in, money out: who does what |
-| Nudge and Aria | A new enquiry that would have gone cold |
+| Orbit | What Orbit asks you before it acts, and what it does by itself |
+| Khata | A cash sale at the counter, into the books |
+| Nudge | A customer who has not visited for a while |
+| Ledger | From a finished visit to an invoice |
+| Vox | What Vox will do with a call after closing time (coming by the end of January) |
 
-Then the first set of agents (Orbit, Khata, Nudge, Ledger, Vox) comes round again, with new topics. The two sets alternate.
+Then the second set (Spark, Aria, Orbit, Khata and Ledger, Nudge and Aria) comes round again, with new topics. The two sets alternate.
 
-Used on 24 December 2026: see `video/explain/days/2026-12-24.ts`.
+## Openings
+Infinity reels lose most people in the first three seconds. The first picture must be full from the first second, show the problem, and move.
+
+Used on 25 December 2026: see `video/explain/days/2026-12-25.ts`.

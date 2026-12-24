@@ -34,7 +34,10 @@ def liveliness(a, sr):
     return float(np.std(p)) if p else 0.0
 
 # A beat whose words have not changed keeps the recording it has.
-old = json.load(open(f"{out}/voice.json")) if os.path.exists(f"{out}/voice.json") else []
+# It is saved after every beat, so a run that is cut off carries on from there.
+done, part = f"{out}/voice.json", f"{out}/voice.part.json"
+if os.path.exists(done): os.replace(done, part)
+old = json.load(open(part)) if os.path.exists(part) else []
 voice = []
 for n, b in enumerate(beats):
     if n < len(old) and old[n].get("speak") == b["speak"] and os.path.exists(f"{out}/{n}.wav"): voice.append(old[n]); continue
@@ -56,4 +59,5 @@ for n, b in enumerate(beats):
     for w in say: words.append(round(at[min(j, len(at) - 1)], 3)); j += b.get("spans", {}).get(w, 1)
     assert j == len(want), f"beat {n}: {j} written words for {len(want)} spoken"
     sf.write(f"{out}/{n}.wav", a / (np.abs(a).max() or 1) * .9, sr); voice.append({"seconds": round(total, 3), "words": words, "speak": b["speak"]}); print(f"{n} {total:.1f}s heard {share:.0%}: {text}", flush=True)
-json.dump(voice, open(f"{out}/voice.json", "w"))
+    json.dump(voice + old[n + 1:], open(part, "w"))
+json.dump(voice, open(part, "w")); os.replace(part, done)
