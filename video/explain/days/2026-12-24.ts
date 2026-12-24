@@ -169,7 +169,7 @@ export const billToReport: Film = {
     {say: 'And when tax time comes, your accountant gets clean records, not a bag of paper.', keys: ['your accountant', 'clean records']},
     by('Khata'),
   ],
-  story: {turn: 3, hook: {k: 'one', p: {skin: 'note', title: 'Pocket (example)', blocks: [{k: 'big', icon: 'note', text: 'Bill: milk, ₹1,850', then: 'still have', to: {icon: 'cross', text: 'Bill lost', look: 'bad'}}, {k: 'row', icon: 'calendar', a: 'Bought today', then: 'end of the', to: {a: '30th of the month', look: 'bad', icon: 'calendar'}}]}},
+  story: {turn: 3, hook: {k: 'one', p: {skin: 'note', title: 'Pocket (example)', blocks: [{k: 'big', icon: 'note', text: 'Bill: milk, ₹1,850', then: 'still have', to: {icon: 'cross', text: 'Bill lost', look: 'bad'}}, {k: 'row', icon: 'calendar', a: 'Bought today', then: 'still have', to: {a: '30th of the month', look: 'bad', icon: 'calendar'}}]}},
     promise: ORBIT,
     problem: {k: 'one', p: {skin: 'note', title: 'Accounts (example)', blocks: [{k: 'row', icon: 'note', a: 'Gas bill', b: 'Faded', look: 'bad', on: 'bills fade'}, {k: 'row', icon: 'cross', a: 'Vegetable slip', b: 'Lost', look: 'bad', on: 'get lost'}, {k: 'row', icon: 'rupee', a: 'Spent: ₹30,000?', b: 'Just a guess', look: 'bad', on: 'a guess'}]}},
     parts: [

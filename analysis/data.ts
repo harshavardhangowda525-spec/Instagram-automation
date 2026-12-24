@@ -9,7 +9,7 @@ for (const f of files) {
   for (const {node: n} of d.edges) {
     if (n.status !== 'sent') continue; const m = Object.fromEntries((n.metrics ?? []).map((x: {type: string; value: number}) => [x.type, x.value])), made = plan.made?.[n.id];
     const r = reels.get(n.id) ?? {id: n.id, project: n.channelId === ORBIT ? 'orbit' : 'website', at: Date.parse(n.sentAt), hook: made?.hook ?? n.text.split('\n')[0].slice(0, 90), angle: made?.angle ?? null, readings: []};
-    if (n.metricsUpdatedAt) { const at = Date.parse(n.metricsUpdatedAt); if (!r.readings.some((x) => x.at === at)) r.readings.push({at, views: m.views ?? null, reach: m.reach ?? null, likes: 'reactions' in m ? m.reactions + (m.comments ?? 0) : null, watched: m.averageTimeWatched ?? null}); r.readings.sort((a, b) => a.at - b.at); } reels.set(n.id, r);
+    if (n.metricsUpdatedAt && Date.parse(n.metricsUpdatedAt) > Date.parse(n.sentAt)) { const at = Date.parse(n.metricsUpdatedAt); if (!r.readings.some((x) => x.at === at)) r.readings.push({at, views: m.views ?? null, reach: m.reach ?? null, likes: 'reactions' in m ? m.reactions + (m.comments ?? 0) : null, watched: m.averageTimeWatched ?? null}); r.readings.sort((a, b) => a.at - b.at); } reels.set(n.id, r);
   }
 }
 writeFileSync(out, JSON.stringify({now: Date.now(), target: 10_000_000, today: plan.today, notes: plan.notes, reels: [...reels.values()].sort((a, b) => a.at - b.at)}, null, 1)); console.log(reels.size, 'reels');
