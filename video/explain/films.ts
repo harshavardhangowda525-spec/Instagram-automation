@@ -237,3 +237,4 @@ export const trustAria: Film = {
 };
 export * from './days/2026-12-24.ts';
 export * from './days/2026-12-25.ts';
+export * from './days/2026-12-26.ts';

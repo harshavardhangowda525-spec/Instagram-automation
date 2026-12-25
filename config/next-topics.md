@@ -6,7 +6,7 @@ Same explainer format. Five for each account, each with its own topic. Nothing h
 | Service | Topic |
 |---|---|
 | Website | Three pages a small business website needs, and the ones it can skip |
-| AI automation | A customer cancels: what should happen next, without you |
+| AI automation, short | A customer cancels: the empty hour (written: `cancelled`, 26 December) |
 | Mobile app | Five taps to order, or two: where customers give up |
 | AI automation | The end-of-day report nobody has to type |
 | Website | Your photos are doing the selling: which ones to put first |
@@ -24,7 +24,7 @@ Check each one in the Orbit repo before writing. Show only what works there.
 
 Then the second set (Spark, Aria, Orbit, Khata and Ledger, Nudge and Aria) comes round again, with new topics. The two sets alternate.
 
-## Openings
-Infinity reels lose most people in the first three seconds. The first picture must be full from the first second, show the problem, and move.
+## Openings and length
+Follow `config/lessons.md`.
 
 Used on 25 December 2026: see `video/explain/days/2026-12-25.ts`.

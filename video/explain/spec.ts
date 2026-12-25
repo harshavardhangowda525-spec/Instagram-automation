@@ -15,7 +15,7 @@ export type Film = {
   project: Project; shop: {name: string; kind: string};
   /** The four parts. "title" stays on the side, "ask" is the big card. */
   parts: {title: string; ask: string; icon: string}[];
-  /** Always nine: hook, promise, problem, part one to four, offer (Orbit: you take over), closing. */
+  /** Nine: hook, promise, problem, part one to four, offer (Orbit: you take over), closing. Or four, for a short reel of one idea: hook, what happens instead, who we are, closing. A short reel has no parts. */
   beats: Beat[];
   /** Real length of each spoken beat and when each of its words starts. Measured from the voice. */
   voice?: {seconds: number; words: number[]}[];
@@ -23,24 +23,25 @@ export type Film = {
 export type Span = {at: number; end: number; words: {w: string; at: number; key: boolean}[]};
 export const plain = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const find = (all: string[], phrase: string) => { const q = phrase.split(/\s+/).map(plain); return all.findIndex((_, j) => q.every((x, n) => plain(all[j + n] ?? '') === x)); };
-const LEAD = 0.12, GAP = [0.12, 0.2, 0.28, 0.24, 0.24, 0.24, 0.75, 0.7, 1.5];
+const LEAD = 0.12, GAP = [0.12, 0.2, 0.28, 0.24, 0.24, 0.24, 0.75, 0.7, 1.5], SHORT = [0.15, 0.9, 0.3, 0.8];
+export const isShort = (f: Film) => f.beats.length === 4;
 export const spans = (f: Film): Span[] => {
   let at = LEAD;
   return f.beats.map((b, i) => {
     const w = b.say.split(/\s+/), on = new Set<number>(); for (const k of b.keys) { const j = find(w, k); if (j < 0) throw new Error(`"${k}" is not said in "${b.say}"`); k.split(/\s+/).forEach((_, n) => on.add(j + n)); }
     const sec = f.voice?.[i].seconds ?? b.say.length / 15.5, all = w.reduce((a, x) => a + x.length + 1, 0); let c = 0;
-    const words = w.map((x, j) => { const t = f.voice?.[i].words[j] ?? (c / all) * sec; c += x.length + 1; return {w: x, at: at + t, key: on.has(j)}; }), o = {at, end: at + sec, words}; at = o.end + GAP[i]; return o;
+    const words = w.map((x, j) => { const t = f.voice?.[i].words[j] ?? (c / all) * sec; c += x.length + 1; return {w: x, at: at + t, key: on.has(j)}; }), o = {at, end: at + sec, words}; at = o.end + (isShort(f) ? SHORT : GAP)[i]; return o;
   });
 };
-export const seconds = (f: Film) => { const s = spans(f); return s[s.length - 1].end + GAP[8]; };
+export const seconds = (f: Film) => { const s = spans(f); return s[s.length - 1].end + (isShort(f) ? SHORT[3] : GAP[8]); };
 /** When a phrase is spoken. Throws if it is not in the script, so a picture can never wait for a word that never comes. */
 export const said = (f: Film) => { const s = spans(f); return (beat: number, phrase: string) => { const j = find(s[beat].words.map((x) => x.w), phrase); if (j < 0) throw new Error(`"${phrase}" is not in beat ${beat}`); return s[beat].words[j].at; }; };
 /** Every moment something happens. Picture and sound both read this. */
 export const moments = (f: Film) => {
-  const s = spans(f), at = said(f), web = f.project === 'website', start = [3, 4, 5, 6].map((i) => s[i].at - 0.1);
+  const s = spans(f), at = said(f), web = f.project === 'website', close = s[s.length - 1].at - 0.1, start = isShort(f) ? [] : [3, 4, 5, 6].map((i) => s[i].at - 0.1);
   /** The big card leaves for the side when its question has been asked. */
   const dock = (f.story ? f.story.parts.map((p, i) => at(i + 3, p.dock)) : web ? [at(3, 'Your website'), at(4, 'They see'), at(5, 'Your timings'), at(6, 'One tap')] : [at(3, 'A customer'), at(4, 'She finds'), at(5, 'Your customer'), at(6, 'Scan')]).map((x) => x - 0.22);
-  return {s, start, dock, offer: s[7].at - 0.1, close: s[8].at - 0.1, promise: s[1].at - 0.05, problem: s[2].at - 0.05,
+  return {s, start, dock, offer: isShort(f) ? close : s[7].at - 0.1, close, promise: s[1].at - 0.05, problem: s[2].at - 0.05,
     web: web && !f.story ? {link: at(1, 'answers'), look: at(2, 'look you up'), none: at(2, 'nothing'), next: at(2, 'next shop'), work: at(3, 'your work'), services: at(3, 'services'), photos: at(4, 'real photos'), person: at(4, 'the person'), hours: at(5, 'timings'), map: at(5, 'map'), tap: at(6, 'One tap'), ring: at(6, 'phone'), us: at(7, 'Infinity'), city: at(7, 'Bengaluru'), price: at(7, '₹10,000'), type: at(8, 'WEBSITE'), tell: at(8, 'tell us')} : null,
     orbit: web || f.story ? null : {night: at(0, 'never'), name: at(1, 'Orbit'), team: at(1, 'AI team'), soon: at(1, 'coming soon'), you: at(2, 'is you'), jobs: [at(2, 'You reply'), at(2, 'you write'), at(2, 'you remind'), at(2, 'you do')], ask: at(3, 'are you free'), aria: at(3, 'Aria'), answer: at(3, 'Aria') + 0.45, slot: at(4, 'free slot'), book: at(4, 'books it'), two: at(4, 'two people'), remind: at(5, 'gets one'), chase: at(5, 'have to chase'), scan: at(6, 'Scan'), noted: at(6, 'noted'), sum: at(6, 'one summary'), over: at(7, 'simply'), follow: at(8, 'Follow us')}};
 };
