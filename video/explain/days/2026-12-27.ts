@@ -25,7 +25,7 @@ export const notWelcome: Film = {
       {dock: 'Birthday cakes', p: {skin: 'site', title: 'Sweet Corner', blocks: [{k: 'hero', text: 'Birthday cakes,\nbaked fresh', on: 'Birthday cakes'}, {k: 'photos', icons: ['cake', 'cookie', 'cake'], on: 'baked fresh'}]}},
       {dock: 'In Jayanagar', p: {skin: 'site', title: 'Sweet Corner', blocks: [{k: 'hero', text: 'Birthday cakes,\nbaked fresh'}, {k: 'map', text: 'Jayanagar, Bengaluru', on: 'In Jayanagar'}]}},
       {dock: 'For home', p: {skin: 'site', title: 'Sweet Corner', blocks: [{k: 'row', icon: 'gift', a: 'Home parties', look: 'tint', on: 'For home'}, {k: 'row', icon: 'bag', a: 'Offices', look: 'tint', on: 'and for'}, {k: 'photos', icons: ['cake', 'heart', 'star'], on: 'offices'}]}},
-      {dock: 'One clear', p: {skin: 'site', title: 'Sweet Corner', blocks: [{k: 'hero', text: 'Birthday cakes,\nbaked fresh', chips: ['Jayanagar', 'Homes', 'Offices']}, {k: 'button', icon: 'bag', text: 'Order a cake', on: 'One clear', tap: 'a cake', done: 'Which cake?'}]}},
+      {dock: 'One clear', p: {skin: 'site', title: 'Sweet Corner', blocks: [{k: 'hero', text: 'Birthday cakes,\nbaked fresh', chips: ['Jayanagar', 'Homes', 'Offices']}, {k: 'button', icon: 'bag', text: 'Order a cake', on: 'One clear', tap: 'a cake', done: 'Order a cake'}]}},
     ]},
 };
 export const openOnFirst: Film = {
@@ -36,7 +36,7 @@ export const openOnFirst: Film = {
     {say: 'We are Infinity Web and Apps. We build AI automations for businesses in Bengaluru.', keys: ['Infinity Web and Apps', 'AI automations']},
     {say: 'Send us a message that says AUTOMATION, and tell us what people ask you most.', keys: ['AUTOMATION']},
   ],
-  story: {turn: 0, reply: 'Are you open on Sunday?', service: AUTO, parts: [],
+  story: {turn: 0, reply: 'They ask if we are open.', service: AUTO, parts: [],
     hook: {k: 'draw', art: 'openq', on: 'all week'},
     promise: {k: 'one', p: {skin: 'phone', title: 'Example bakery', blocks: [{k: 'say', who: 'Customer', text: 'Are you open on the 1st?', on: 'everyone'}, {k: 'say', who: 'Sent automatically', mine: true, text: 'Yes, from 11 AM to 6 PM. See you!', on: 'the answer'}, {k: 'row', icon: 'person', a: 'You: with a customer', look: 'good', on: 'while you'}]}},
     problem: {k: 'one', p: {skin: 'note', title: 'Infinity Web & Apps', blocks: [{k: 'big', icon: 'bolt', text: 'AI automations', look: 'tint'}, {k: 'row', icon: 'chat', a: 'Same question?', b: 'Answered for you', look: 'good', on: 'We build'}, {k: 'map', text: 'Bengaluru', on: 'for businesses'}]}}},
@@ -118,14 +118,14 @@ export const askOrbit: Film = {
     {say: 'Orbit. The AI team for small businesses. Follow us, and see it first.', keys: ['Follow us']},
   ],
   story: {turn: 3, hook: {k: 'draw', art: 'owed', on: 'three places'}, promise: ORBIT,
-    problem: {k: 'one', p: {skin: 'note', title: 'Where is it? (example)', blocks: [{k: 'row', icon: 'phone', a: 'In a chat?', look: 'plain', on: 'you know'}, {k: 'row', icon: 'book', a: 'In the notebook?', look: 'plain', on: 'You just'}, {k: 'row', icon: 'cross', a: 'No time to look', look: 'bad', on: 'to dig'}]}},
+    problem: {k: 'one', p: {skin: 'note', title: 'Where is it? (example)', blocks: [{k: 'row', icon: 'phone', a: 'In a chat?', look: 'plain', on: 'you know'}, {k: 'row', icon: 'book', a: 'In the notebook?', look: 'plain', on: 'You just'}, {k: 'row', icon: 'bag', a: 'In the bag of bills?', look: 'plain', on: 'to dig'}]}},
     parts: [
       {dock: 'You see', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'say', who: 'You', mine: true, text: 'Who has not paid?'}, {k: 'row', icon: 'person', a: 'Asha: ₹1,200', b: 'Due 20 December', look: 'bad', on: 'the names'}, {k: 'row', icon: 'person', a: 'Rohan: ₹800', b: 'Due 30 December', look: 'tint', on: 'the amounts'}]}},
       {dock: 'You see', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'say', who: 'You', mine: true, text: 'What is on tomorrow?'}, {k: 'row', icon: 'clock', a: '10 AM: Riya', b: 'Haircut', look: 'tint', on: 'every booking'}, {k: 'row', icon: 'clock', a: '12 PM: Neha', b: 'Hair colour', look: 'tint', on: 'who is'}]}},
       {dock: 'You see', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'say', who: 'You', mine: true, text: 'How was this week?'}, {k: 'row', icon: 'calendar', a: '42 bookings', look: 'good', on: 'the bookings'}, {k: 'row', icon: 'person', a: '6 new customers', look: 'good', on: 'new customers'}]}},
       {dock: 'You see', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'say', who: 'You', mine: true, text: 'When did Meena last come?'}, {k: 'row', icon: 'scissors', a: '14 November', b: 'Haircut', look: 'good', on: 'the date'}]}},
     ],
-    offer: {k: 'one', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'say', who: 'You', mine: true, text: 'Open my unpaid invoices', on: 'the right'}, {k: 'big', icon: 'list', text: 'Money page: open', look: 'good', on: 'takes you'}]}}},
+    offer: {k: 'one', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'say', who: 'You', mine: true, text: 'Open my unpaid invoices', on: 'the right'}, {k: 'row', icon: 'rupee', a: 'Asha: ₹1,200', b: 'Unpaid', look: 'bad', on: 'You ask'}, {k: 'row', icon: 'rupee', a: 'Rohan: ₹800', b: 'Unpaid', look: 'bad', on: 'takes you'}]}}},
 };
 export const quietWeek: Film = {
   project: 'orbit', shop: {name: 'Example salon', kind: 'Salon'}, parts: [],
@@ -133,11 +133,11 @@ export const quietWeek: Film = {
     {say: 'The holidays end. The chairs go empty. Now what?', keys: ['go empty', 'Now what']},
     {say: 'Spark is an agent we are planning. It will suggest an offer, write it for you, and wait for your yes.', keys: ['Spark', 'we are planning', 'suggest an offer', 'your yes']},
     {say: 'It will join Orbit, an AI team for small businesses, coming soon.', keys: ['Orbit', 'AI team', 'coming soon']},
-    {say: 'The others come first, and Spark comes later. Follow us, and watch the team grow.', keys: ['Spark comes later', 'Follow us']},
+    {say: 'The rest of the team comes first, and Spark comes later. Follow us, and watch it grow.', keys: ['Spark comes later', 'Follow us']},
   ],
-  story: {turn: 2, icons: ['calendar', 'gift', 'pen', 'tick'], parts: [],
+  story: {turn: 2, icons: ['chat', 'calendar', 'rupee', 'book'], parts: [],
     hook: {k: 'draw', art: 'quiet', on: 'Now what'},
-    promise: {k: 'one', p: {skin: 'orbit', title: 'Spark: planned', blocks: [{k: 'row', icon: 'calendar', a: 'Next week: quiet', look: 'bad', on: 'we are'}, {k: 'row', icon: 'gift', a: 'Weekday offer', b: 'Haircut and massage', look: 'tint', on: 'an offer'}, {k: 'row', icon: 'pen', a: 'Written for you', look: 'tint', on: 'write it'}, {k: 'row', icon: 'clock', a: 'Waiting for your yes', look: 'good', on: 'wait for'}]}},
+    promise: {k: 'one', p: {skin: 'orbit', title: 'Spark: planned', blocks: [{k: 'row', icon: 'calendar', a: 'Next week: quiet', look: 'bad', on: 'we are'}, {k: 'row', icon: 'gift', a: 'Idea: a weekday offer', look: 'tint', on: 'an offer'}, {k: 'row', icon: 'pen', a: 'Haircut + head massage', b: 'Weekdays only', look: 'tint', on: 'write it'}, {k: 'row', icon: 'clock', a: 'Waiting for your yes', look: 'good', on: 'wait for'}]}},
     problem: ORBIT},
 };
 export const herLanguage: Film = {
