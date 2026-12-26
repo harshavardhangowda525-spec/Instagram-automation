@@ -92,7 +92,7 @@ export const lookYourselfUp: Film = {
     {say: `Found something wrong? Fix it today. ${PRICE}`, keys: ['Fix it today', '₹10,000']},
     {say: 'Send us a message that says WEBSITE, and tell us what you found.', keys: ['WEBSITE']},
   ],
-  story: {turn: 0, reply: 'My timings were wrong.', aside: {icon: 'search', text: 'Try it\nright now'}, last: {skin: 'search', title: 'your shop', blocks: [{k: 'row', icon: 'tick', a: 'Name: right', look: 'good'}, {k: 'row', icon: 'cross', a: 'Sunday: wrong', look: 'bad'}, {k: 'row', icon: 'cross', a: 'Photo: old', look: 'bad'}, {k: 'row', icon: 'cross', a: 'Website: none', look: 'bad'}]},
+  story: {turn: 0, reply: 'My timings were wrong.', aside: {icon: 'search', text: 'Try it\nright now'}, last: {skin: 'search', title: 'your shop', blocks: [{k: 'row', icon: 'tick', a: 'Name: right', look: 'good'}, {k: 'row', icon: 'cross', a: 'Sunday: wrong', look: 'bad'}, {k: 'row', icon: 'cross', a: 'Photo: old', look: 'bad'}, {k: 'row', icon: 'cross', a: 'No prices', look: 'bad'}]},
     hook: {k: 'draw', art: 'lookup', on: 'What comes'}, promise: {k: 'cards'},
     problem: {k: 'one', p: {skin: 'phone', title: "A customer's phone", blocks: [{k: 'row', icon: 'search', a: 'Looks you up', look: 'tint', on: 'look you'}, {k: 'row', icon: 'pin', a: 'Decides to visit', look: 'plain', on: 'before they'}, {k: 'big', icon: 'person', text: 'What did they see?', look: 'bad', on: 'what they'}]}},
     parts: [
