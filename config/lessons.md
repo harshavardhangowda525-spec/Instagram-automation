@@ -2,7 +2,7 @@
 
 Read this before writing a day's reels, and update it every day. Numbers come from Buffer; keep them in the cohort analysis, not here.
 
-A conclusion needs at least five reels on each side, on the same account, each counted at least a day after posting. Until then it is a guess, and is written as one.
+A conclusion needs at least five reels on each side, on the same account, each counted at least three days after posting (a reel gets only about a third of its views on day one, see Research). Earlier numbers are for spotting ideas, not for deciding. Until then it is a guess, and is written as one.
 
 ## Seen so far (updated 26 December 2026)
 | What we saw | How sure | What we do about it |
@@ -24,7 +24,7 @@ One question at a time. Everything else stays the same: look, voice, accounts, s
 
 Films: a short reel has four `beats` and no `parts`. See `cancelled` in `video/explain/days/2026-12-26.ts`.
 
-Decide after four days: keep the length that holds people for longer *and* reaches more of them. Then test the kind of opening line, then a reason to share.
+Four days of reels, 26 to 29 December, then decide on 1 January, when the last ones are three days old: keep the length that holds people for longer *and* reaches more of them. Then test the kind of opening line, then a reason to share.
 
 The drawn openings came in on 26 December in both lengths, so they do not favour either one. It does mean reels from before that date cannot be compared with these for length.
 
@@ -36,11 +36,13 @@ Short reels on 26 December: Infinity 13:20, 17:00, 21:00; Orbit 14:00, 18:00. Th
 - **Stop:** opening on a still picture or on a small panel of words.
 
 ## Research
-Read on 26 December 2026 through web search. The pages themselves could not be opened from here, so check the wording before quoting any of it, and put none of it in a reel.
+Opened and read in full on 26 December 2026. These companies sell tools for social media, and their samples are bigger accounts than ours, so each finding is an idea to test, not a rule.
 
-| Source | What it says | What we take from it |
+| Source | What it says | What we do with it |
 |---|---|---|
-| [Instagram for creators, recommendations](https://creators.instagram.com) | Full-screen 9:16, high resolution, no borders, and text that does not cover the majority of the screen | Fewer words, bigger pictures |
-| Instagram, how reels are ranked | A reel goes to a small group first, and wider if they respond. Watch time, shares and likes count. A hook in the first three seconds. | Judge the first three seconds before anything else |
-| [Metricool, 2026 study](https://metricool.com) | People watch longer on average than a year ago, and shares are rising | A reason to share is worth its own test |
-| [Socialinsider](https://www.socialinsider.io) and [Buffer](https://buffer.com) | They disagree about the best length | Only our own test can answer it |
+| [Socialinsider, 9.7 million brand reels, January to June 2026](https://www.socialinsider.io/blog/instagram-reels-statistics/) | Reels of 30 to 60 seconds reach the most people. In accounts of 1,000 to 5,000 followers, about 65 in 100 plays are skipped in the first three seconds. | Our long reels (about 40 seconds) are in the best range, so do not drop them early. Many skips are normal for a small account; the first three seconds are where to work. |
+| [Metricool trends, June 2026](https://metricool.com/instagram-trends/) | Days one to three bring 65% of a reel's views, day one about 30%. Shares count for more than likes. | Judge after three days. Give people a reason to pass it on. |
+| Same page | Accounts of 2,000 to 10,000 followers get the most interactions at 7 to 14 posts a week. The best accounts pick one narrow audience and topic. | We post 35 a week on each account, far more. Smaller accounts than that were not listed. Raise it with the owner once the length test ends; do not change the number without them. |
+| [Emplifi study in Social Media Today, March 2026](https://www.socialmediatoday.com/news/human-speech-and-presence-help-drive-reels-engagement/815381/) | 10,110 reels on Facebook, not Instagram: a voice in the first three seconds held people better than music, and so did a person on screen for at least one second. | The voice starts at once. From 27 December, open with a drawn person in the picture wherever it fits. |
+| [Instagram for creators, reels](https://creators.instagram.com/reels) | Aim for the viewer to think "that's literally me". Trial reels are shown to people who do not follow you first. | One exact moment from the owner's day. |
+| Instagram's advice that text should not cover most of the screen | Seen in search results only, the page itself is not read yet | Keep the drawn openings. Find the page. |
