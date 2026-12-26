@@ -61,7 +61,7 @@ export const stampCard: Film = {
     parts: [
       {dock: 'The card', p: {skin: 'phone', title: 'Example cafe app', blocks: [{k: 'big', icon: 'cup', text: 'Your coffee card', look: 'tint', on: 'The card'}, {k: 'row', icon: 'tick', a: '7 of 10 stamps', look: 'good', on: 'No paper'}]}},
       {dock: 'One tap', p: {skin: 'phone', title: 'At the counter', blocks: [{k: 'row', icon: 'person', a: 'Kavya', b: 'Paid for one coffee', look: 'plain'}, {k: 'button', icon: 'cup', text: 'Add a stamp', done: 'Stamp added', on: 'One tap', tap: 'when she'}, {k: 'row', icon: 'cup', a: '7 of 10', look: 'plain', on: 'at the', then: 'she pays', to: {a: '8 of 10', look: 'good', icon: 'tick'}}]}},
-      {dock: 'Eight coffees', p: {skin: 'phone', title: "Kavya's card", blocks: [{k: 'photos', icons: ['cup', 'cup', 'cup', 'cup', 'cup', 'cup'], on: 'Eight coffees'}, {k: 'row', icon: 'tick', a: '8 of 10 stamps', look: 'good', on: 'done'}, {k: 'row', icon: 'gift', a: '2 more to go', look: 'tint', on: 'two to'}]}},
+      {dock: 'it grow', p: {skin: 'phone', title: "Kavya's card", blocks: [{k: 'photos', icons: ['cup', 'cup', 'cup', 'cup'], on: 'it grow'}, {k: 'photos', icons: ['cup', 'cup', 'cup', 'cup'], on: 'Eight coffees'}, {k: 'row', icon: 'tick', a: '8 of 10 stamps', look: 'good', on: 'done'}, {k: 'row', icon: 'gift', a: '2 more to go', look: 'tint', on: 'two to'}]}},
       {dock: 'This coffee', p: {skin: 'phone', title: "Kavya's phone", blocks: [{k: 'toast', icon: 'gift', title: 'Example cafe', text: 'Your reward is ready', on: 'This coffee'}, {k: 'big', icon: 'cup', text: 'This one is free', look: 'good', on: 'is free'}]}},
     ]},
 };
@@ -69,13 +69,13 @@ export const fourPlaces: Film = {
   project: 'website', shop: {name: 'Example cafe', kind: 'Cafe'}, parts: [],
   beats: [
     {say: 'You changed one price. Four places still show the old one.', keys: ['one price', 'the old one']},
-    {say: 'What if you changed it once, and your menu, your website and your price list all followed?', keys: ['changed it once', 'all followed']},
+    {say: 'What if you changed it once, and the other four all followed?', keys: ['changed it once', 'all followed']},
     {say: 'At Infinity Web and Apps, we build AI automations for jobs like this, for businesses in Bengaluru.', keys: ['Infinity Web and Apps', 'AI automations']},
     {say: 'Send us a message that says AUTOMATION, and tell us where your prices are written.', keys: ['AUTOMATION']},
   ],
   story: {turn: 3, reply: 'On the menu and the website.', service: AUTO, parts: [],
     hook: {k: 'draw', art: 'places', on: 'Four places'},
-    promise: {k: 'one', p: {skin: 'note', title: 'Example cafe', blocks: [{k: 'row', icon: 'pen', a: 'You type: ₹280', look: 'tint', on: 'changed it'}, {k: 'row', icon: 'cup', a: 'Menu: ₹250', look: 'bad', then: 'all followed', to: {a: 'Menu: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'globe', a: 'Website: ₹250', look: 'bad', then: 'all followed', to: {a: 'Website: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'list', a: 'Price list: ₹250', look: 'bad', then: 'all followed', to: {a: 'Price list: ₹280', look: 'good', icon: 'tick'}}]}},
+    promise: {k: 'one', p: {skin: 'note', title: 'Menu: ₹280, typed once', blocks: [{k: 'row', icon: 'globe', a: 'Website: ₹250', look: 'bad', then: 'the other', to: {a: 'Website: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'list', a: 'Price list: ₹250', look: 'bad', then: 'four all', to: {a: 'Price list: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'pin', a: 'Poster: ₹250', look: 'bad', then: 'all followed', to: {a: 'Poster: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'book', a: 'Catalogue: ₹250', look: 'bad', then: 'followed', to: {a: 'Catalogue: ₹280', look: 'good', icon: 'tick'}}]}},
     problem: {k: 'one', p: {skin: 'note', title: 'Infinity Web & Apps', blocks: [{k: 'big', icon: 'bolt', text: 'AI automations', look: 'tint'}, {k: 'row', icon: 'pen', a: 'Change it once', look: 'good', on: 'jobs like'}, {k: 'map', text: 'Bengaluru', on: 'Bengaluru'}]}}},
 };
 export const lookYourselfUp: Film = {
@@ -144,12 +144,12 @@ export const herLanguage: Film = {
   project: 'orbit', shop: {name: 'Example salon', kind: 'Salon'},
   parts: [{title: 'Kannada', ask: 'She writes\nin Kannada', icon: 'chat'}, {title: 'Hindi', ask: 'He writes\nin Hindi', icon: 'chat'}, {title: 'Your price', ask: 'The price\nis yours', icon: 'rupee'}, {title: 'The booking', ask: 'It books\nthe visit', icon: 'calendar'}],
   beats: [
-    {say: 'She writes in Kannada. You are thinking in English. So she waits.', keys: ['in Kannada', 'she waits']},
+    {say: 'She writes in Kannada. You type in English. So she waits.', keys: ['in Kannada', 'she waits']},
     {say: 'Aria replies her way. Aria is the front desk in Orbit, an AI team for small businesses, coming soon.', keys: ['Aria', 'Orbit', 'AI team', 'coming soon']},
     {say: 'Because it is easier to ask in the language you speak at home.', keys: ['easier to ask', 'at home']},
     {say: 'A question comes in Kannada. The answer goes back in Kannada.', keys: ['comes in Kannada', 'back in Kannada']},
     {say: 'The next one is in Hindi. So the reply is in Hindi too.', keys: ['in Hindi', 'The next one']},
-    {say: 'In every language, the price is yours. Aria reads it from your list.', keys: ['the price is yours', 'your list']},
+    {say: 'And the price is always yours. Aria reads it from your list.', keys: ['always yours', 'your list']},
     {say: 'Then Aria checks your free times, and books the visit in the same chat.', keys: ['your free times', 'books the visit']},
     {say: 'And when someone asks for a person, Aria hands the chat to you.', keys: ['asks for a person', 'to you']},
     {say: 'Aria, by Orbit. The AI team for small businesses. Follow us, and see it first.', keys: ['Follow us']},
@@ -160,7 +160,7 @@ export const herLanguage: Film = {
       {dock: 'The answer', p: {skin: 'orbit', title: 'Aria, by Orbit', blocks: [{k: 'say', who: 'Customer, on your website', text: 'ನಾಳೆ ಸಮಯ ಇದೆಯಾ?'}, {k: 'say', who: 'Aria', mine: true, text: 'ಹೌದು, ನಾಳೆ 4 ಗಂಟೆಗೆ ಇದೆ.', on: 'goes back'}, {k: 'row', icon: 'tick', a: 'Tomorrow, 4 PM is free', look: 'good', on: 'in Kannada'}]}},
       {dock: 'So the', p: {skin: 'orbit', title: 'Aria, by Orbit', blocks: [{k: 'say', who: 'Customer, on your website', text: 'कल समय है?'}, {k: 'say', who: 'Aria', mine: true, text: 'हाँ, कल 5 बजे समय है।', on: 'the reply'}, {k: 'row', icon: 'tick', a: 'Tomorrow, 5 PM is free', look: 'good', on: 'Hindi too'}]}},
       {dock: 'Aria reads', p: {skin: 'orbit', title: 'Your price list', blocks: [{k: 'row', icon: 'scissors', a: 'Haircut', b: '₹400', look: 'tint', on: 'Aria reads'}, {k: 'row', icon: 'star', a: 'Hair spa', b: '₹900', look: 'tint', on: 'from your'}, {k: 'row', icon: 'pen', a: 'You set these', look: 'good', on: 'list'}]}},
-      {dock: 'and books', p: {skin: 'orbit', title: 'Aria, by Orbit', blocks: [{k: 'row', icon: 'calendar', a: 'Tomorrow, 4 PM', b: 'Free', look: 'plain', then: 'books the', to: {a: 'Tomorrow, 4 PM', b: 'Lakshmi, booked', look: 'good', icon: 'tick'}}, {k: 'say', who: 'Aria', mine: true, text: 'ಬುಕ್ ಆಗಿದೆ!', on: 'the same'}]}},
+      {dock: 'and books', p: {skin: 'orbit', title: 'Aria, by Orbit', blocks: [{k: 'say', who: 'Lakshmi', text: 'ಸರಿ, 4 ಗಂಟೆಗೆ ಬರ್ತೀನಿ.'}, {k: 'row', icon: 'calendar', a: 'Tomorrow, 4 PM', b: 'Free', look: 'plain', then: 'books the', to: {a: 'Tomorrow, 4 PM', b: 'Lakshmi, booked', look: 'good', icon: 'tick'}}, {k: 'say', who: 'Aria', mine: true, text: 'ಬುಕ್ ಆಗಿದೆ!', on: 'the same'}]}},
     ],
     offer: {k: 'one', p: {skin: 'orbit', title: 'Your inbox', blocks: [{k: 'say', who: 'Customer', text: 'Can I talk to someone?', on: 'asks for'}, {k: 'toast', icon: 'person', title: 'This chat is yours now', text: 'A customer wants to talk to you', on: 'hands the'}]}}},
 };
