@@ -2,6 +2,7 @@
 import React from 'react';
 import {clamp, ease, lerp, seg, spring} from '../system/time';
 import {INK, Planet, Sheet, TONE} from './Explain';
+import {PEOPLE, type PeopleArt} from './People';
 
 const BAD = '#d8392b', WOOD = '#b98556', SKIN = '#cc8d62', HAIR = '#2c2023';
 type A = {t: number; /** 0 before the phrase, 1 after it. */ s: number; on: number};
@@ -73,8 +74,8 @@ const Hair: React.FC<A> = ({t, s, on}) => { const g = ease.inOut(seg(t, 0.2, Mat
   <clipPath id="mir"><rect x={190} y={50} width={520} height={670} rx={260} /></clipPath><g clipPath="url(#mir)"><path d="M230 760c0-150 90-200 220-200s220 50 220 200z" fill={TONE[2][0]} /><path d={`M300 330c-30-240 330-240 300 0l${10 + messy} ${60 + L}c-30 ${18 + messy} -60 ${-8} -80 ${10}h${-160 - messy}c-20-18-60 8-90-10z`} fill={HAIR} /><rect x={410} y={500} width={80} height={100} fill="#b87850" /><ellipse cx={450} cy={390} rx={112} ry={140} fill={SKIN} /><path d={`M334 370c0-150 232-150 232 0-14 ${g * 60} -30 ${g * 44} -44 ${g * 20 - 30}-20 ${g * 66} -44 ${g * 60} -64 ${g * 20}-24 ${g * 70} -50 ${g * 50} -66 ${g * 10}-20 ${g * 50} -44 ${g * 50} -58 0z`} fill={HAIR} /><g opacity={1 - g * 0.5}><circle cx={408} cy={400} r={10} fill={HAIR} /><circle cx={492} cy={400} r={10} fill={HAIR} /></g><path d={`M412 ${lerp(462, 474, g)}q38 ${lerp(34, -20, g)} 76 0`} stroke="#7d4227" strokeWidth={9} fill="none" strokeLinecap="round" /></g>
   <g transform={`translate(740 170) scale(${1 + 0.16 * Math.sin((g * 4.99 % 1) * Math.PI)}) rotate(5)`}><rect x={-110} y={-100} width={220} height={200} rx={26} fill="#fff" stroke={INK} strokeWidth={8} /><path d="M-110-44v-30a26 26 0 0126-26H84a26 26 0 0126 26v30z" fill={TONE[1][0]} /><T x={0} y={-56} size={36} fill="#fff">Week</T><T x={0} y={66} size={112}>{w}</T></g>{s > 0 ? <g transform={`translate(160 600) scale(${s}) rotate(-8)`}><circle r={88} fill={BAD} /><T x={0} y={42} size={124} fill="#fff">?</T></g> : null}</>; };
 
-export type Art = 'chair' | 'year' | 'taps' | 'shopOwner' | 'shopPhone' | 'pages' | 'photos' | 'letters' | 'door' | 'hair';
+export type Art = 'chair' | 'year' | 'taps' | 'shopOwner' | 'shopPhone' | 'pages' | 'photos' | 'letters' | 'door' | 'hair' | PeopleArt;
 export const Draw: React.FC<{art: Art; t: number; from: number; on: number}> = ({art, t: now, from, on: when}) => {
-  const t = now - from, on = when - from, s = clamp(spring(t - on, 1.9, 0.7)), a = {t, s, on}; return <Sheet p={{x: 60, y: 580, w: 960, h: 853}} r={44} lift={0.8}><svg width={954} height={847} viewBox="0 0 900 800" preserveAspectRatio="xMidYMid slice">
-    {art === 'chair' ? <Chair {...a} /> : art === 'year' ? <Year {...a} /> : art === 'taps' ? <Taps {...a} /> : art === 'shopOwner' ? <Shop {...a} inside="owner" /> : art === 'shopPhone' ? <Shop {...a} inside="phone" /> : art === 'pages' ? <Pages {...a} /> : art === 'photos' ? <Photos {...a} /> : art === 'letters' ? <Letters {...a} /> : art === 'door' ? <Door {...a} /> : <Hair {...a} />}</svg></Sheet>;
+  const t = now - from, on = when - from, s = clamp(spring(t - on, 1.9, 0.7)), a = {t, s, on}, Scene = (PEOPLE as Record<string, React.FC<A>>)[art]; return <Sheet p={{x: 60, y: 580, w: 960, h: 853}} r={44} lift={0.8}><svg width={954} height={847} viewBox="0 0 900 800" preserveAspectRatio="xMidYMid slice">
+    {Scene ? <Scene {...a} /> : art === 'chair' ? <Chair {...a} /> : art === 'year' ? <Year {...a} /> : art === 'taps' ? <Taps {...a} /> : art === 'shopOwner' ? <Shop {...a} inside="owner" /> : art === 'shopPhone' ? <Shop {...a} inside="phone" /> : art === 'pages' ? <Pages {...a} /> : art === 'photos' ? <Photos {...a} /> : art === 'letters' ? <Letters {...a} /> : art === 'door' ? <Door {...a} /> : <Hair {...a} />}</svg></Sheet>;
 };
