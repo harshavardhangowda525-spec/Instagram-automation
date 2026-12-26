@@ -5,26 +5,26 @@ Same explainer format. Five for each account, each with its own topic. Nothing h
 ## Infinity Web and Apps
 | Service | Topic |
 |---|---|
-| Website | Three pages a small business website needs, and the ones it can skip |
-| AI automation, short | A customer cancels: the empty hour (written: `cancelled`, 26 December) |
-| Mobile app | Five taps to order, or two: where customers give up |
-| AI automation | The end-of-day report nobody has to type |
-| Website | Your photos are doing the selling: which ones to put first |
+| Website | A customer lands on your page at night: what it answers while you sleep |
+| AI automation | The same photo and price, posted once instead of in five places |
+| Mobile app | A stamp card that never gets lost |
+| AI automation | A new enquiry sits unread while you serve someone |
+| Website | The first line on your website: say what you do, not "Welcome" |
 
-## Orbit, first set again
+## Orbit, second set again
 Check each one in the Orbit repo before writing. Show only what works there.
 
 | Agent | Topic |
 |---|---|
-| Orbit | What Orbit asks you before it acts, and what it does by itself |
-| Khata | A cash sale at the counter, into the books |
-| Nudge | A customer who has not visited for a while |
-| Ledger | From a finished visit to an invoice |
-| Vox | What Vox will do with a call after closing time (coming by the end of January) |
+| Spark | A quiet week ahead: one offer, written and ready for your yes |
+| Aria | A customer writes in Kannada, you reply in English |
+| Orbit | Ask it one question about your own business |
+| Khata and Ledger | Money owed and money spent, on one page |
+| Nudge and Aria | A reminder goes out, the customer replies, who answers? |
 
-Then the second set (Spark, Aria, Orbit, Khata and Ledger, Nudge and Aria) comes round again, with new topics. The two sets alternate.
+Then the first set (Orbit, Khata, Nudge, Ledger, Vox) comes round again, with new topics. The two sets alternate.
+
+Not built in Orbit when checked on 26 December: messages to customers who have stopped visiting. Do not show it.
 
 ## Openings and length
-Follow `config/lessons.md`.
-
-Used on 25 December 2026: see `video/explain/days/2026-12-25.ts`.
+Follow `config/lessons.md`. Used on 26 December 2026: see `video/explain/days/2026-12-26.ts`.

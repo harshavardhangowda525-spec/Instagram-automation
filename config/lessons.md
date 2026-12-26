@@ -4,13 +4,14 @@ Read this before writing a day's reels, and update it every day. Numbers come fr
 
 A conclusion needs at least five reels on each side, on the same account, each counted at least a day after posting. Until then it is a guess, and is written as one.
 
-## Seen so far (25 December 2026)
+## Seen so far (updated 26 December 2026)
 | What we saw | How sure | What we do about it |
 |---|---|---|
 | Infinity viewers leave after one to three seconds of a reel of about 47 seconds. Nobody has shared or saved one. | Sure: true of every explainer counted | Open stronger. Try reels of under 20 seconds. |
 | The opening words were pale grey on grey in every explainer until 25 December. | Sure: seen in the videos. That it drives people away is a guess. | Fixed in the code. The first line is now large and dark from the first frame. |
-| Reels that were left soonest open on a picture that stays still for two seconds or more. The one watched longest changes all the time. | Guess: few reels | The first picture changes at least twice in three seconds. |
-| The two best explainers name a thing the owner does or has now ("typing the same answers", "you already have an Instagram page"). Lists and advice ("four things...") did worse. | Guess: few reels | Open on one moment in the owner's day. Fewer lists. |
+| Openings that hold people longest fill the screen with colour and movement: big coloured cards landing one after another. One small, still phone panel was left soonest. | Guess: few reels, but seen on two days running | The first picture is large, coloured and already moving in the first frame. |
+| Our reels are mostly words on cards. Instagram's advice for recommended reels is that text should not cover most of the screen. | Sure of the advice, see Research. That it holds us back is a guess. | From 26 December every reel opens on a drawn scene with almost no words on it (`video/explain/Draw.tsx`). |
+| The two best explainers name a thing the owner does or has now ("typing the same answers", "you already have an Instagram page"). Lists did worse on 24 and 25 December, except one: "do not start until these four things are ready" was watched longest that day. | Weaker guess than before | Open on one moment in the owner's day. A list is fine if its opening moves. |
 | Orbit's explainers are watched for longer but reach one to four people each. | Too few people to mean anything | Give people a reason to pass it on. Judge Orbit by reach first. |
 | Orbit's most seen post was about the new year, not a feature. | One post | Try a post tied to the day or the season. |
 
@@ -23,7 +24,21 @@ Films: a short reel has four `beats` and no `parts`. See `cancelled` in `video/e
 
 Decide after four days: keep the length that holds people for longer *and* reaches more of them. Then test the kind of opening line, then a reason to share.
 
+The drawn openings came in on 26 December in both lengths, so they do not favour either one. It does mean reels from before that date cannot be compared with these for length.
+
+Short reels on 26 December: Infinity 10:00, 15:20, 20:40; Orbit 14:00, 19:20. The other five are long.
+
 ## Continue, change, stop
-- **Continue:** the paper look, the voice, one owner's problem per reel.
-- **Change:** the length, the first three seconds, the kind of first line.
-- **Stop:** opening on a still picture; opening with "four things".
+- **Continue:** the paper look, the voice, one owner's problem per reel, the large dark first line.
+- **Change:** drawn scenes in place of word cards at the opening; the length (being tested). Next: drawn scenes in the middle of long reels too.
+- **Stop:** opening on a still picture or on a small panel of words.
+
+## Research
+Read on 26 December 2026 through web search. The pages themselves could not be opened from here, so check the wording before quoting any of it, and put none of it in a reel.
+
+| Source | What it says | What we take from it |
+|---|---|---|
+| [Instagram for creators, recommendations](https://creators.instagram.com) | Full-screen 9:16, high resolution, no borders, and text that does not cover the majority of the screen | Fewer words, bigger pictures |
+| Instagram, how reels are ranked | A reel goes to a small group first, and wider if they respond. Watch time, shares and likes count. A hook in the first three seconds. | Judge the first three seconds before anything else |
+| [Metricool, 2026 study](https://metricool.com) | People watch longer on average than a year ago, and shares are rising | A reason to share is worth its own test |
+| [Socialinsider](https://www.socialinsider.io) and [Buffer](https://buffer.com) | They disagree about the best length | Only our own test can answer it |
