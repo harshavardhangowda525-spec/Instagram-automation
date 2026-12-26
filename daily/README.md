@@ -10,7 +10,7 @@ Ten new reels a day, made in the cloud: five for Infinity Web and Apps, five for
 5. Use only `config/facts.md`. Write the day's films in `video/explain/days/<date>.ts`, exported from `films.ts`, in the explainer format, with its own pictures and a strong first line.
 6. `bash daily/make.sh <film>`, two at a time. Then `bash daily/check.sh <film>...`.
 7. Read the verdict and the transcript. Fix faults, at most two remakes. Drop a reel that is still wrong or misleading, and say why. Never fill its place with an old one.
-8. Schedule each reel as it passes, on the matching account, `automatic`, labelled as AI-generated. Slots (India time): 10:00, 11:20, 12:40, 14:00, 15:20, 16:40, 18:00, 19:20, 20:40, 22:00. Infinity first, then alternate. If a slot has passed, use the next free time today; never two at once.
+8. Upload every reel as it passes, but schedule all of them together once the last one is uploaded: scheduling can wait for the owner's Allow, and everything here stops while it waits. If an earlier slot is close, schedule that one first. Schedule each on the matching account, `automatic`, labelled as AI-generated. Slots (India time): 10:00, 11:20, 12:40, 14:00, 15:20, 16:40, 18:00, 19:20, 20:40, 22:00. Infinity first, then alternate. If a slot has passed, use the next free time today; never two at once.
 9. Send the owner each preview as it is finished.
 10. Read the schedule back from Buffer. Refresh the cohort analysis data with new numbers and today's schedule.
 11. Move used topics out of `config/next-topics.md`, run `npm test` and `npm run typecheck`, commit and push.

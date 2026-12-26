@@ -12,6 +12,8 @@ A conclusion needs at least five reels on each side, on the same account, each c
 | Openings that hold people longest fill the screen with colour and movement: big coloured cards landing one after another. One small, still phone panel was left soonest. | Guess: few reels, but seen on two days running | The first picture is large, coloured and already moving in the first frame. |
 | Our reels are mostly words on cards. Instagram's advice for recommended reels is that text should not cover most of the screen. | Sure of the advice, see Research. That it holds us back is a guess. | From 26 December every reel opens on a drawn scene with almost no words on it (`video/explain/Draw.tsx`). |
 | The two best explainers name a thing the owner does or has now ("typing the same answers", "you already have an Instagram page"). Lists did worse on 24 and 25 December, except one: "do not start until these four things are ready" was watched longest that day. | Weaker guess than before | Open on one moment in the owner's day. A list is fine if its opening moves. |
+| First lines that warn ("Do not automate that job. Not yet.", "Do not start until these four things are ready") were watched longest on Infinity on 24 and 25 December. A third one ("Do not pay for an app...") was not. | Guess: three reels | Write one or two warning openings on 27 December, with a drawn scene. |
+| The Infinity reel shown to most people on 25 December gave the viewer something to try: show your website to a stranger for ten seconds. | One reel | One reel a day that the viewer can try on their own business. |
 | Orbit's explainers are watched for longer but reach one to four people each. | Too few people to mean anything | Give people a reason to pass it on. Judge Orbit by reach first. |
 | Orbit's most seen post was about the new year, not a feature. | One post | Try a post tied to the day or the season. |
 
@@ -26,7 +28,7 @@ Decide after four days: keep the length that holds people for longer *and* reach
 
 The drawn openings came in on 26 December in both lengths, so they do not favour either one. It does mean reels from before that date cannot be compared with these for length.
 
-Short reels on 26 December: Infinity 10:00, 15:20, 20:40; Orbit 14:00, 19:20. The other five are long.
+Short reels on 26 December: Infinity 13:20, 17:00, 21:00; Orbit 14:00, 18:00. The other five are long. That day ran late, so all ten went out on the hour from 13:20 to 22:00.
 
 ## Continue, change, stop
 - **Continue:** the paper look, the voice, one owner's problem per reel, the large dark first line.

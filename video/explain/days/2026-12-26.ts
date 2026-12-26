@@ -65,7 +65,7 @@ export const fiveTaps: Film = {
       {dock: 'Show the', p: {skin: 'phone', title: 'The menu', blocks: [{k: 'photos', icons: ['cup', 'cookie', 'cake'], on: 'Show the'}, {k: 'row', icon: 'cup', a: 'Filter coffee', b: '₹60', look: 'tint', on: 'menu'}, {k: 'row', icon: 'cup', a: 'Masala tea', b: '₹40', look: 'tint', on: 'first'}, {k: 'row', icon: 'person', a: 'Your name?', b: 'Asked at the end', look: 'good', on: 'only when'}]}},
       {dock: 'Their last', p: {skin: 'phone', title: 'Good morning', blocks: [{k: 'big', icon: 'heart', text: 'Your usual', look: 'tint', on: 'Their last'}, {k: 'row', icon: 'tick', a: 'Filter coffee', b: 'Ordered last time', look: 'good', on: 'is waiting'}]}},
       {dock: 'The name', p: {skin: 'phone', title: 'Your details', blocks: [{k: 'row', icon: 'person', a: 'Kavya', b: 'Typed once', look: 'plain', on: 'The name', then: 'are saved', to: {a: 'Kavya', b: 'Saved', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'pin', a: '4th Cross, Jayanagar', b: 'Typed once', look: 'plain', on: 'address', then: 'are saved', to: {a: '4th Cross, Jayanagar', b: 'Saved', look: 'good', icon: 'tick'}}, {k: 'big', icon: 'clock', text: 'Ready for next time', look: 'tint', on: 'next time'}]}},
-      {dock: 'They tap', p: {skin: 'phone', title: 'Your order', blocks: [{k: 'row', icon: 'cup', a: 'Filter coffee', b: '₹60', look: 'tint'}, {k: 'button', icon: 'bag', text: 'Order now', done: 'Sending…', tap: 'tap it'}, {k: 'big', icon: 'tick', text: 'Your order is in', look: 'good', on: 'the order'}]}},
+      {dock: 'They tap', p: {skin: 'phone', title: 'Your order', blocks: [{k: 'row', icon: 'cup', a: 'Filter coffee', b: '₹60', look: 'tint'}, {k: 'button', icon: 'bag', text: 'Order now', done: 'Ordered', tap: 'tap it'}, {k: 'big', icon: 'tick', text: 'Your order is in', look: 'good', on: 'the order'}]}},
     ]},
 };
 export const threePages: Film = {
@@ -82,14 +82,14 @@ export const threePages: Film = {
     {say: 'Keep it small and clear. At Infinity Web and Apps, we build websites for small businesses in Bengaluru, for ₹10,000.', keys: ['small and clear', '₹10,000']},
     {say: 'Send us a message that says WEBSITE, and tell us what goes on your first page.', keys: ['WEBSITE']},
   ],
-  story: {turn: 0, reply: 'My yoga class timings.', aside: {icon: 'tick', text: 'Small\nand clear'}, last: {skin: 'site', title: 'Calm Yoga', blocks: [{k: 'hero', text: 'Yoga classes\nin Jayanagar', chips: ['Home', 'Classes', 'Visit us']}, {k: 'photos', icons: ['heart', 'star', 'camera']}, {k: 'button', icon: 'calendar', text: 'Book a class'}]},
+  story: {turn: 0, reply: 'I teach yoga in Jayanagar.', aside: {icon: 'tick', text: 'Small\nand clear'}, last: {skin: 'site', title: 'Calm Yoga', blocks: [{k: 'hero', text: 'Yoga classes\nin Jayanagar', chips: ['Home', 'Classes', 'Visit us']}, {k: 'photos', icons: ['heart', 'star', 'camera']}, {k: 'button', icon: 'calendar', text: 'Book a class'}]},
     hook: {k: 'draw', art: 'pages', on: 'Start with'},
     promise: {k: 'cards'},
     problem: {k: 'one', p: {skin: 'site', title: 'A crowded site', blocks: [{k: 'hero', text: 'Welcome', chips: ['About', 'Blog', 'Team', 'News']}, {k: 'big', icon: 'search', text: 'Lost', look: 'bad', on: 'get lost'}]}},
     parts: [
       {dock: 'What you do', p: {skin: 'site', title: 'Calm Yoga', blocks: [{k: 'hero', text: 'Yoga classes\nfor beginners', on: 'What you do'}, {k: 'map', text: 'Jayanagar', on: 'where you are'}, {k: 'button', icon: 'calendar', text: 'Book a class', on: 'one clear'}]}},
       {dock: 'Each thing', p: {skin: 'site', title: 'Calm Yoga', blocks: [{k: 'photos', icons: ['heart', 'star', 'sun'], on: 'its photo'}, {k: 'row', icon: 'clock', a: 'Morning class', b: '₹1,500 a month', look: 'tint', on: 'its price'}, {k: 'row', icon: 'moon', a: 'Evening class', b: '₹1,800 a month', look: 'tint', on: 'price'}]}},
-      {dock: 'Your timings', p: {skin: 'site', title: 'Calm Yoga', blocks: [{k: 'row', icon: 'clock', a: 'Open 6 AM to 8 PM', look: 'good', on: 'Your timings'}, {k: 'map', text: 'Jayanagar', on: 'your map'}, {k: 'button', icon: 'call', text: 'Call the studio', done: 'Calling…', on: 'a number', tap: 'to tap'}]}},
+      {dock: 'Your timings', p: {skin: 'site', title: 'Calm Yoga', blocks: [{k: 'row', icon: 'clock', a: 'Open 6 AM to 8 PM', look: 'good', on: 'Your timings'}, {k: 'map', text: 'Jayanagar', on: 'your map'}, {k: 'button', icon: 'call', text: '080 0000 0000', done: 'Calling…', on: 'a number', tap: 'to tap'}]}},
       {dock: 'The blog', p: {skin: 'note', title: 'For later', blocks: [{k: 'row', icon: 'pen', a: 'Blog', look: 'plain', on: 'The blog'}, {k: 'row', icon: 'star', a: 'Awards', look: 'plain', on: 'the awards'}, {k: 'row', icon: 'note', a: 'The long story', look: 'plain', on: 'the long'}, {k: 'row', icon: 'tick', a: 'When you need them', look: 'good', on: 'when you'}]}},
     ]},
 };
@@ -116,7 +116,7 @@ export const asksFirst: Film = {
       {dock: 'Nothing goes', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'row', icon: 'clock', a: 'Waiting for you', look: 'plain', on: 'Nothing goes', then: 'say yes', to: {a: 'You said yes', look: 'good', icon: 'tick'}}, {k: 'button', icon: 'tick', text: 'Yes, send it', done: 'Approved', on: 'until', tap: 'yes'}]}},
       {dock: 'You still', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'big', icon: 'clock', text: 'Goes in 2 minutes', look: 'tint', on: 'two minutes', then: 'undo', to: {icon: 'tick', text: 'Stopped. Nothing sent.', look: 'good'}}, {k: 'button', icon: 'repeat', text: 'Undo', done: 'Undone', on: 'to press', tap: 'undo'}]}},
     ],
-    offer: {k: 'one', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'row', icon: 'bell', a: 'Reminder sent to Asha', look: 'good', on: 'does something'}, {k: 'say', who: 'You', mine: true, text: 'Why?', on: 'ask why'}, {k: 'say', who: 'Orbit', text: 'Her visit is tomorrow at 4 PM.', on: 'it tells'}]}}},
+    offer: {k: 'one', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'row', icon: 'calendar', a: 'Asha: booked at 4 PM', look: 'good', on: 'does something'}, {k: 'say', who: 'You', mine: true, text: 'Why?', on: 'ask why'}, {k: 'say', who: 'Orbit', text: 'She asked for 4 PM, and it was free.', on: 'it tells'}]}}},
 };
 export const yearEnd: Film = {
   project: 'orbit', shop: {name: 'Example shop', kind: 'Shop'}, parts: [],
