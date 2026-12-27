@@ -17,6 +17,14 @@ A conclusion needs at least five reels on each side, on the same account, each c
 | Orbit's explainers are watched for longer but reach one to four people each. | Too few people to mean anything | Give people a reason to pass it on. Judge Orbit by reach first. |
 | Orbit's most seen post was about the new year, not a feature. | One post | Try a post tied to the day or the season. |
 
+### Added on 27 December, from the reels of 26 December
+| What we saw | How sure | What we do |
+|---|---|---|
+| The first five Infinity reels with drawn, moving openings were seen far more than any earlier day's five. | One day, not yet three days old | Keep drawn openings on every reel. |
+| The most seen of them asked people to choose: "Same cake. Two photos. Which one would you order?" | One reel | On 28 December, one reel on each account that asks the viewer to choose between two pictures. |
+| On Infinity the short reels were seen more, on average, than the long ones. | Three against two | Keep the test going. Decide on 1 January. |
+| Orbit did not move, with the same kind of openings. | Five reels | The opening is not Orbit's main problem. Lead with the owner's own problem and less with Orbit's name, and try choices and things to do. |
+
 ## The test running now
 One question at a time. Everything else stays the same: look, voice, accounts, slots.
 
