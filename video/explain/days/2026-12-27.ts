@@ -75,7 +75,7 @@ export const fourPlaces: Film = {
   ],
   story: {turn: 3, reply: 'On the menu and the website.', service: AUTO, parts: [],
     hook: {k: 'draw', art: 'places', on: 'Four places'},
-    promise: {k: 'one', p: {skin: 'note', title: 'Menu: ₹280, typed once', blocks: [{k: 'row', icon: 'globe', a: 'Website: ₹250', look: 'bad', then: 'the other', to: {a: 'Website: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'list', a: 'Price list: ₹250', look: 'bad', then: 'four all', to: {a: 'Price list: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'pin', a: 'Poster: ₹250', look: 'bad', then: 'all followed', to: {a: 'Poster: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'book', a: 'Catalogue: ₹250', look: 'bad', then: 'followed', to: {a: 'Catalogue: ₹280', look: 'good', icon: 'tick'}}]}},
+    promise: {k: 'one', p: {skin: 'note', title: 'Example: menu ₹280', blocks: [{k: 'row', icon: 'globe', a: 'Website: ₹250', look: 'bad', then: 'the other', to: {a: 'Website: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'list', a: 'Price list: ₹250', look: 'bad', then: 'four all', to: {a: 'Price list: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'note', a: 'Order form: ₹250', look: 'bad', then: 'all followed', to: {a: 'Order form: ₹280', look: 'good', icon: 'tick'}}, {k: 'row', icon: 'book', a: 'Catalogue: ₹250', look: 'bad', then: 'followed', to: {a: 'Catalogue: ₹280', look: 'good', icon: 'tick'}}]}},
     problem: {k: 'one', p: {skin: 'note', title: 'Infinity Web & Apps', blocks: [{k: 'big', icon: 'bolt', text: 'AI automations', look: 'tint'}, {k: 'row', icon: 'pen', a: 'Change it once', look: 'good', on: 'jobs like'}, {k: 'map', text: 'Bengaluru', on: 'Bengaluru'}]}}},
 };
 export const lookYourselfUp: Film = {
