@@ -240,3 +240,4 @@ export * from './days/2026-12-25.ts';
 export * from './days/2026-12-26.ts';
 export * from './days/2026-12-27.ts';
 export * from './days/2026-12-28.ts';
+export * from './days/2026-12-29.ts';

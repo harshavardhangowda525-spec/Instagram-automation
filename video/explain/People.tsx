@@ -4,6 +4,7 @@ import {clamp, ease, lerp, seg, spring} from '../system/time';
 import {INK, TONE} from './Explain';
 import {BAD, Bill, GOOD, HAIR, Mark, pop, Say, shake, T, Who, WOOD, type A} from './kit';
 import {PEOPLE28} from './People28';
+import {PEOPLE29} from './People29';
 export type {A} from './kit';
 
 /** A board that only says Welcome. She reads it, shrugs, and walks on. */
@@ -70,5 +71,5 @@ const Late: React.FC<A> = ({t, s, on}) => { const b = Math.abs(Math.sin(t * 9)),
   <g transform={`translate(${lerp(640, 450, near)} ${lerp(230, 130, near)}) scale(${lerp(1.5, 1, near)}) rotate(${Math.sin(t * 30) * 2})`}><circle r={100} fill="#fff" stroke={INK} strokeWidth={13} /><path d={`M0 0L0-84A84 84 0 0 1 ${84 * Math.sin((Math.PI * 2) / 3)} ${-84 * Math.cos((Math.PI * 2) / 3)}z`} fill="#f7b5ab" opacity={clamp(seg(t, 0.2, 1))} /><path d="M0 0V-70" stroke={BAD} strokeWidth={14} strokeLinecap="round" transform={`rotate(${120 * ease.inOut(seg(t, 0, 1.3))})`} /><path d="M0 0V-44" stroke={INK} strokeWidth={14} strokeLinecap="round" transform="rotate(125)" /><circle r={11} fill={INK} /></g>
   {s > 0 ? <g transform={`translate(${lerp(420, 0, near)} 0)`}><Who x={700} y={420} k={1.02} shirt={TONE[2][0]} mood={0.1} look={-0.8} tilt={Math.sin(t * 2) * 3} arms={[[-60, 120], [130, 240]]} /><rect x={612} y={520} width={56} height={34} rx={10} fill={INK} transform="rotate(-12 640 536)" /><Say x={700} y={170} s={pop(t, on + 0.25)} w={250} tail={1} size={58}>5 PM</Say></g> : null}</>; };
 
-export const PEOPLE = {sign: Sign, owed: Owed, openq: OpenQ, quiet: Quiet, stamp: Stamp, scripts: Scripts, places: Places, shoebox: Shoebox, lookup: Lookup, late: Late, ...PEOPLE28};
+export const PEOPLE = {sign: Sign, owed: Owed, openq: OpenQ, quiet: Quiet, stamp: Stamp, scripts: Scripts, places: Places, shoebox: Shoebox, lookup: Lookup, late: Late, ...PEOPLE28, ...PEOPLE29};
 export type PeopleArt = keyof typeof PEOPLE;
