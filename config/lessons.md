@@ -45,7 +45,7 @@ Four days of reels, 26 to 29 December, then decide on 1 January, when the last o
 
 The drawn openings came in on 26 December in both lengths, so they do not favour either one. It does mean reels from before that date cannot be compared with these for length.
 
-Short reels on 28 December: Infinity 12:40, 17:00, 21:00; Orbit 13:50, 18:00.
+Short reels on 28 December: Infinity 13:20, 17:00, 21:00; Orbit 14:10, 18:00.
 
 Short reels on 27 December: Infinity 12:40, 18:00; Orbit 14:00, 19:20, 22:00.
 

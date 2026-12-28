@@ -65,14 +65,14 @@ export const oneLink: Film = {
     {say: 'Now you send one link, and you are done. At Infinity Web and Apps, we build websites for small businesses in Bengaluru, for ₹10,000.', keys: ['one link', '₹10,000']},
     {say: 'Send us a message that says WEBSITE, and tell us what photos people ask you for.', keys: ['WEBSITE']},
   ],
-  story: {turn: 0, reply: 'Birthday decorations!', aside: {icon: 'link', text: 'One link,\nall your work'}, last: {skin: 'site', title: 'Party Studio', blocks: [{k: 'hero', text: 'Our best work', chips: ['Birthdays', 'Weddings']}, {k: 'photos', icons: ['gift', 'cake', 'heart']}, {k: 'button', icon: 'chat', text: 'Ask about this one'}]},
+  story: {turn: 0, reply: 'Birthday decorations!', aside: {icon: 'link', text: 'One link,\nyour best six'}, last: {skin: 'site', title: 'Party Studio', blocks: [{k: 'row', icon: 'cake', a: 'Birthdays', b: 'From ₹3,500', look: 'tint'}, {k: 'photos', icons: ['gift', 'cake', 'star']}, {k: 'button', icon: 'chat', text: 'Ask about this one'}, {k: 'row', icon: 'heart', a: 'Weddings', b: 'From ₹9,000', look: 'tint'}]},
     hook: {k: 'draw', art: 'scroll', on: 'And scroll'}, promise: {k: 'cards'},
-    problem: {k: 'one', p: {skin: 'phone', title: 'Your photos (example)', blocks: [{k: 'row', icon: 'star', a: 'Your best work', look: 'good', on: 'your best'}, {k: 'photos', icons: ['cup', 'cookie', 'cake'], on: 'lunch photos'}, {k: 'row', icon: 'phone', a: '300 screenshots', look: 'bad', on: 'screenshots'}]}},
+    problem: {k: 'one', p: {skin: 'phone', title: 'Your photos (example)', blocks: [{k: 'row', icon: 'search', a: 'Your best work?', look: 'plain', on: 'your best'}, {k: 'photos', icons: ['cup', 'cookie', 'cup'], on: 'lunch photos'}, {k: 'row', icon: 'phone', a: '300 screenshots', look: 'bad', on: 'screenshots'}]}},
     parts: [
       {dock: 'Not all', p: {skin: 'site', title: 'Party Studio', blocks: [{k: 'photos', icons: ['gift', 'cake', 'heart']}, {k: 'photos', icons: ['star', 'gift', 'cake']}, {k: 'row', icon: 'tick', a: 'Six photos, no more', look: 'good', on: 'Not all'}]}},
-      {dock: 'say what', p: {skin: 'site', title: 'Party Studio', blocks: [{k: 'big', icon: 'gift', text: 'Balloon arch', look: 'tint', on: 'what it is'}, {k: 'row', icon: 'rupee', a: 'From ₹3,500', b: 'Example price', look: 'good', on: 'what it costs'}]}},
+      {dock: 'say what', p: {skin: 'site', title: 'Party Studio', blocks: [{k: 'big', icon: 'cake', text: 'Cake table', look: 'tint', on: 'what it is'}, {k: 'row', icon: 'rupee', a: 'From ₹3,500', b: 'Example price', look: 'good', on: 'what it costs'}]}},
       {dock: 'Birthdays here', p: {skin: 'site', title: 'Party Studio', blocks: [{k: 'row', icon: 'cake', a: 'Birthdays', b: '3 photos', look: 'tint', on: 'Birthdays'}, {k: 'row', icon: 'heart', a: 'Weddings', b: '3 photos', look: 'tint', on: 'weddings'}]}},
-      {dock: 'right under', p: {skin: 'site', title: 'Party Studio', blocks: [{k: 'photos', icons: ['gift', 'cake', 'heart']}, {k: 'button', icon: 'chat', text: 'Ask about this one', on: 'right under', tap: 'about this', done: 'Message opened'}]}},
+      {dock: 'right under', p: {skin: 'site', title: 'Party Studio', blocks: [{k: 'big', icon: 'cake', text: 'From ₹3,500', look: 'tint'}, {k: 'button', icon: 'chat', text: 'Ask about this one', on: 'right under', tap: 'about this', done: 'Message opened'}]}},
     ]},
 };
 export const orderReady: Film = {
@@ -104,7 +104,7 @@ export const gstBill: Film = {
   project: 'orbit', shop: {name: 'Example studio', kind: 'Studio'},
   parts: [{title: 'Her details', ask: 'Her company\nand GST no.', icon: 'person'}, {title: 'The tax', ask: 'The tax,\nworked out', icon: 'rupee'}, {title: 'The number', ask: 'The next\nbill number', icon: 'list'}, {title: 'Your check', ask: 'You check,\nthen send', icon: 'tick'}],
   beats: [
-    {say: 'The bill is ready. But she wants her GST number on it.', keys: ['The bill', 'GST number']},
+    {say: 'She wants a GST bill. You are looking for a calculator.', keys: ['GST bill', 'a calculator']},
     {say: 'Ledger can make it. Ledger does the invoices in Orbit, an AI team for small businesses, coming soon.', keys: ['Ledger', 'Orbit', 'AI team', 'coming soon']},
     {say: 'Because by hand, you hunt for the last bill number, then work out the tax, and hope.', keys: ['last bill number', 'the tax']},
     {say: 'First, the details. Her company name and her GST number go on the invoice.', keys: ['the details', 'GST number']},
@@ -114,7 +114,7 @@ export const gstBill: Film = {
     {say: 'After that, you see which bills are paid, and which are waiting.', keys: ['are paid', 'are waiting']},
     {say: 'Ledger, by Orbit. The AI team for small businesses. Follow us, and see it first.', keys: ['Follow us']},
   ],
-  story: {turn: 0, hook: {k: 'draw', art: 'gst', on: 'But she'}, promise: ORBIT,
+  story: {turn: 0, hook: {k: 'draw', art: 'gst', on: 'You are'}, promise: ORBIT,
     problem: {k: 'one', p: {skin: 'note', title: 'By hand (example)', blocks: [{k: 'row', icon: 'search', a: 'Last bill: 41? 42?', look: 'bad', on: 'the last'}, {k: 'row', icon: 'rupee', a: 'Tax: ?', look: 'bad', on: 'the tax'}, {k: 'row', icon: 'heart', a: 'Hope it is right', look: 'plain', on: 'and hope'}]}},
     parts: [
       {dock: 'Her company', p: {skin: 'orbit', title: 'Invoice (example)', blocks: [{k: 'row', icon: 'person', a: 'Asha Designs', b: 'Company name', look: 'tint', on: 'Her company'}, {k: 'row', icon: 'note', a: '29ABCDE1234F1Z5', b: 'GST number', look: 'tint', on: 'her GST'}]}},
@@ -153,10 +153,10 @@ export const inKannada: Film = {
   story: {turn: 1, soon: 'Coming by the end of January', hook: {k: 'draw', art: 'rings', on: 'Your helper'}, promise: {k: 'orbit', name: 'Orbit', team: 'AI team', soon: 'Coming by'},
     problem: {k: 'one', p: {skin: 'note', title: 'On the call (example)', blocks: [{k: 'say', who: 'Caller', text: 'ಇವತ್ತು ಸಮಯ ಇದೆಯಾ?', on: 'nobody can'}, {k: 'say', who: 'Your helper', mine: true, text: 'Sorry? One minute…', on: 'look up'}]}},
     parts: [
-      {dock: 'Vox will', p: {skin: 'orbit', title: 'Vox, by Orbit', blocks: [{k: 'row', icon: 'call', a: 'Call from Lakshmi', look: 'tint', on: 'Vox will'}, {k: 'say', who: 'Vox', mine: true, text: 'ನಮಸ್ಕಾರ, ಕೇರ್ ಕ್ಲಿನಿಕ್.', on: 'in Kannada'}]}},
+      {dock: 'Vox will', p: {skin: 'orbit', title: 'Vox, by Orbit', blocks: [{k: 'row', icon: 'call', a: 'Call from Lakshmi', look: 'tint', on: 'Vox will'}, {k: 'say', who: 'Vox', mine: true, text: 'ನಮಸ್ಕಾರ, ಕೇರ್ ಕ್ಲಿನಿಕ್.', on: 'in Kannada'}, {k: 'row', icon: 'chat', a: 'Hello, Care Clinic', b: 'In Kannada', look: 'good', on: 'your shop'}]}},
       {dock: 'Vox will', p: {skin: 'orbit', title: 'Vox, by Orbit', blocks: [{k: 'say', who: 'Lakshmi', text: 'ಚೆಕಪ್ ಎಷ್ಟು?', on: 'Vox will'}, {k: 'say', who: 'Vox', mine: true, text: 'ಚೆಕಪ್ ₹500.', on: 'tell her'}, {k: 'row', icon: 'list', a: 'Check-up: ₹500', b: 'From your list', look: 'good', on: 'your own'}]}},
-      {dock: 'It will', p: {skin: 'orbit', title: 'Vox, by Orbit', blocks: [{k: 'row', icon: 'calendar', a: 'Today, 5 PM', b: 'Free', look: 'plain', on: 'your free', then: 'book her', to: {a: 'Today, 5 PM', b: 'Lakshmi, booked', look: 'good', icon: 'tick'}}, {k: 'say', who: 'Vox', mine: true, text: '5 ಗಂಟೆಗೆ ಬುಕ್ ಆಗಿದೆ.', on: 'her in'}]}},
-      {dock: 'Or English', p: {skin: 'orbit', title: 'Vox, by Orbit', blocks: [{k: 'say', who: 'Vox, in Hindi', mine: true, text: 'नमस्ते, केयर क्लिनिक।', on: 'Or English'}, {k: 'say', who: 'Vox, in English', mine: true, text: 'Hello, Care Clinic.', on: 'Vox will'}]}},
+      {dock: 'It will', p: {skin: 'orbit', title: 'Vox, by Orbit', blocks: [{k: 'say', who: 'Vox: 5 PM is free', mine: true, text: '5 ಗಂಟೆಗೆ ಸಮಯ ಇದೆ.', on: 'It will'}, {k: 'say', who: 'Lakshmi: yes, 5 PM', text: 'ಸರಿ, 5 ಗಂಟೆಗೆ ಬರ್ತೀನಿ.', on: 'free times'}, {k: 'row', icon: 'tick', a: 'Today, 5 PM', b: 'Lakshmi, booked', look: 'good', on: 'book her'}]}},
+      {dock: 'Or English', p: {skin: 'orbit', title: 'Vox, by Orbit', blocks: [{k: 'say', who: 'Caller: open today?', text: 'आज खुला है?', on: 'Or English'}, {k: 'say', who: 'Vox: yes, until 7', mine: true, text: 'हाँ, 7 बजे तक।', on: 'Vox will'}, {k: 'row', icon: 'chat', a: 'English too', look: 'good', on: 'those too'}]}},
     ],
     offer: {k: 'one', p: {skin: 'orbit', title: 'Vox, by Orbit', blocks: [{k: 'say', who: 'Caller', text: 'Can I speak to someone?', on: 'asks for'}, {k: 'row', icon: 'call', a: 'Connecting to your team', look: 'good', on: 'connect the'}]}}},
 };
@@ -179,7 +179,7 @@ export const priceBoard: Film = {
     parts: [
       {dock: 'Orbit lists', p: {skin: 'orbit', title: 'From your photo', blocks: [{k: 'row', icon: 'scissors', a: 'Haircut', b: '₹400', look: 'tint', on: 'Orbit lists'}, {k: 'row', icon: 'scissors', a: 'Beard trim', b: '₹150', look: 'tint', on: 'each service'}, {k: 'row', icon: 'star', a: 'Hair spa', b: '₹900', look: 'tint', on: 'its price'}]}},
       {dock: 'It marks', p: {skin: 'orbit', title: 'From your photo', blocks: [{k: 'row', icon: 'tick', a: 'Hair spa', b: '₹900', look: 'good'}, {k: 'row', icon: 'search', a: 'Massage: ₹300?', b: 'Please check', look: 'bad', on: 'please check'}]}},
-      {dock: 'Nothing is', p: {skin: 'orbit', title: 'From your photo', blocks: [{k: 'row', icon: 'list', a: '4 services', b: 'Waiting for you', look: 'plain', on: 'Nothing is', then: 'you tap', to: {a: '4 services', b: 'Added', look: 'good', icon: 'tick'}}, {k: 'button', icon: 'tick', text: 'Add', on: 'is added', tap: 'you tap', done: 'Added'}]}},
+      {dock: 'Nothing is', p: {skin: 'orbit', title: 'From your photo', blocks: [{k: 'row', icon: 'pen', a: 'Massage: ₹300', b: 'You checked it', look: 'good', on: 'your yes'}, {k: 'row', icon: 'list', a: '4 services', b: 'Not added yet', look: 'plain', on: 'Nothing is', then: 'you tap', to: {a: '4 services', b: 'Added', look: 'good', icon: 'tick'}}, {k: 'button', icon: 'tick', text: 'Add', on: 'is added', tap: 'you tap', done: 'Added'}]}},
       {dock: 'Just tell', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'say', who: 'You', mine: true, text: 'Haircut is now 450', on: 'Haircut is'}, {k: 'row', icon: 'pen', a: 'Haircut: ₹400', b: 'Old price', look: 'plain', on: 'Just tell'}]}},
     ],
     offer: {k: 'one', p: {skin: 'orbit', title: 'Is this right?', blocks: [{k: 'row', icon: 'scissors', a: 'Haircut', b: '₹400 becomes ₹450', look: 'tint', on: 'the change', then: 'it is', to: {a: 'Haircut', b: '₹450', look: 'good', icon: 'tick'}}, {k: 'button', icon: 'tick', text: 'Yes', on: 'You say', tap: 'say yes', done: 'Done'}]}}},
