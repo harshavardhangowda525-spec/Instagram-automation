@@ -7,12 +7,12 @@ export const priceOrAsk: Film = {
   project: 'website', shop: {name: 'Example bakery', kind: 'Bakery'}, parts: [],
   beats: [
     {say: 'One bakery shows the price. One says, ask us. Which one would you pick?', keys: ['shows the price', 'Which one']},
-    {say: 'Asking is one more step. And late at night, nobody answers. So put the price on your website.', keys: ['one more step', 'the price', 'your website']},
+    {say: 'Late at night, nobody answers. So put the price on your website.', keys: ['nobody answers', 'the price', 'your website']},
     {say: `${WE} We build websites for small businesses in Bengaluru, for ₹10,000.`, keys: ['Infinity Web and Apps', '₹10,000']},
     {say: 'Send us a message that says WEBSITE, and tell us which one you picked.', keys: ['WEBSITE']},
   ],
   story: {turn: 2, reply: 'I picked the price.', parts: [], hook: {k: 'draw', art: 'pick', on: 'Which one'},
-    promise: {k: 'one', p: {skin: 'site', title: 'Sweet Corner', blocks: [{k: 'big', icon: 'cake', text: 'Ask us for the price', look: 'bad', then: 'the price', to: {icon: 'cake', text: 'Chocolate cake: ₹650', look: 'good'}}, {k: 'row', icon: 'moon', a: '11 PM: no reply', look: 'bad', on: 'nobody answers', then: 'the price', to: {a: '11 PM: price is there', look: 'good', icon: 'tick'}}, {k: 'button', icon: 'bag', text: 'Order this cake', on: 'your website'}]}},
+    promise: {k: 'one', p: {skin: 'site', title: 'Sweet Corner', blocks: [{k: 'big', icon: 'cake', text: 'Ask us for the price', look: 'bad', then: 'the price', to: {icon: 'cake', text: 'Birthday cake: ₹650', look: 'good'}}, {k: 'row', icon: 'moon', a: '11 PM: no reply', look: 'bad', on: 'nobody answers', then: 'the price', to: {a: '11 PM: price is there', look: 'good', icon: 'tick'}}, {k: 'button', icon: 'bag', text: 'Order this cake', on: 'your website'}]}},
     problem: {k: 'one', p: {skin: 'note', title: 'Infinity Web & Apps', blocks: [{k: 'big', icon: 'globe', text: 'Websites', look: 'tint'}, {k: 'map', text: 'Bengaluru', on: 'Bengaluru'}, {k: 'row', icon: 'rupee', a: '₹10,000', look: 'good', on: '₹10,000'}]}}},
 };
 export const notTonight: Film = {
@@ -47,7 +47,7 @@ export const eggless: Film = {
     {say: `${WE} We build AI automations for businesses in Bengaluru.`, keys: ['Infinity Web and Apps', 'AI automations']},
     {say: 'Send us a message that says AUTOMATION, and tell us what goes wrong with your orders.', keys: ['AUTOMATION']},
   ],
-  story: {turn: 1, reply: 'The size, every time.', service: AUTO, parts: [], hook: {k: 'draw', art: 'egg', on: 'with egg'},
+  story: {turn: 1, reply: 'The flavour, last week.', service: AUTO, parts: [], hook: {k: 'draw', art: 'egg', on: 'with egg'},
     promise: {k: 'one', p: {skin: 'phone', title: 'Example bakery', blocks: [{k: 'say', who: 'Sent automatically', mine: true, text: 'Is this right?', on: 'every order'}, {k: 'sum', title: 'Your cake', rows: [['Type', 'Eggless'], ['Size', '1 kg'], ['Day', 'Saturday']], on: 'Eggless'}, {k: 'say', who: 'Customer', text: 'Yes, all correct!', on: 'she says'}]}},
     problem: {k: 'one', p: {skin: 'note', title: 'Infinity Web & Apps', blocks: [{k: 'big', icon: 'bolt', text: 'AI automations', look: 'tint'}, {k: 'row', icon: 'tick', a: 'Every order read back', look: 'good', on: 'We build'}, {k: 'map', text: 'Bengaluru', on: 'Bengaluru'}]}}},
 };
@@ -91,38 +91,38 @@ export const orderReady: Film = {
 export const whichMessage: Film = {
   project: 'orbit', shop: {name: 'Example salon', kind: 'Salon'}, parts: [],
   beats: [
-    {say: 'Two messages about the same visit. Which one would you answer?', keys: ['Two messages', 'Which one']},
-    {say: 'Nudge writes the friendly kind. Her name, her time, and an easy way to say yes, or to move it.', keys: ['Nudge', 'friendly', 'say yes', 'move it']},
+    {say: 'Two reminders for the same visit. Which one would you answer?', keys: ['Two reminders', 'Which one']},
+    {say: 'Nudge writes like B. Her name, her time, and an easy way to say yes, or to move it.', keys: ['Nudge', 'like B', 'say yes', 'move it']},
     {say: 'Nudge sends the reminders in Orbit, an AI team for small businesses, coming soon.', keys: ['Orbit', 'AI team', 'coming soon']},
-    {say: 'A or B? Tell us in the comments. And follow us, to see it first.', keys: ['A or B', 'follow us']},
+    {say: 'Did you pick A or B? Tell us in the comments, and follow us.', keys: ['A or B', 'follow us']},
   ],
   story: {turn: 3, icons: ['bell', 'person', 'clock', 'tick'], parts: [], hook: {k: 'draw', art: 'two', on: 'Which one'},
-    promise: {k: 'one', p: {skin: 'orbit', title: 'Nudge, by Orbit', blocks: [{k: 'say', who: 'Reminder', mine: true, text: 'Hi Riya, your haircut is tomorrow at 4 PM.', on: 'Her name'}, {k: 'row', icon: 'tick', a: '1: Yes, I am coming', look: 'good', on: 'say yes'}, {k: 'row', icon: 'calendar', a: '2: Move my visit', look: 'tint', on: 'move it'}]}},
+    promise: {k: 'one', p: {skin: 'orbit', title: 'Nudge, by Orbit', blocks: [{k: 'say', who: 'Reminder B', mine: true, text: 'Hi Riya, your haircut is tomorrow at 4 PM.', on: 'Her name'}, {k: 'row', icon: 'tick', a: '1: Yes, I am coming', look: 'good', on: 'say yes'}, {k: 'row', icon: 'calendar', a: '2: Move my visit', look: 'tint', on: 'move it'}]}},
     problem: ORBIT},
 };
 export const gstBill: Film = {
   project: 'orbit', shop: {name: 'Example studio', kind: 'Studio'},
-  parts: [{title: 'Her details', ask: 'Her company\nand GST no.', icon: 'person'}, {title: 'The tax', ask: 'The tax,\nworked out', icon: 'rupee'}, {title: 'The number', ask: 'The next\nbill number', icon: 'list'}, {title: 'Paid or not', ask: 'Paid,\nor waiting?', icon: 'clock'}],
+  parts: [{title: 'Her details', ask: 'Her company\nand GST no.', icon: 'person'}, {title: 'The tax', ask: 'The tax,\nworked out', icon: 'rupee'}, {title: 'The number', ask: 'The next\nbill number', icon: 'list'}, {title: 'Your check', ask: 'You check,\nthen send', icon: 'tick'}],
   beats: [
-    {say: 'She wants the bill in her company name. With the GST number. Now.', keys: ['company name', 'GST number']},
+    {say: 'The bill is ready. But she wants her GST number on it.', keys: ['The bill', 'GST number']},
     {say: 'Ledger can make it. Ledger does the invoices in Orbit, an AI team for small businesses, coming soon.', keys: ['Ledger', 'Orbit', 'AI team', 'coming soon']},
     {say: 'Because by hand, you hunt for the last bill number, then work out the tax, and hope.', keys: ['last bill number', 'the tax']},
     {say: 'First, the details. Her company name and her GST number go on the invoice.', keys: ['the details', 'GST number']},
     {say: 'Next, the tax. If your shop is registered, Ledger works out the GST from the rate you set.', keys: ['the tax', 'the rate you set']},
     {say: 'Then, the number. Each invoice gets the next one, so none is repeated.', keys: ['the number', 'the next one']},
-    {say: 'And after that, you see which bills are paid, and which are waiting.', keys: ['are paid', 'are waiting']},
-    {say: 'It starts as a draft. You look it over, and then you send it.', keys: ['a draft', 'you send it']},
+    {say: 'Last, your check. It starts as a draft. You look, and then you send it.', keys: ['your check', 'you send it']},
+    {say: 'After that, you see which bills are paid, and which are waiting.', keys: ['are paid', 'are waiting']},
     {say: 'Ledger, by Orbit. The AI team for small businesses. Follow us, and see it first.', keys: ['Follow us']},
   ],
-  story: {turn: 0, hook: {k: 'draw', art: 'gst', on: 'With the'}, promise: ORBIT,
+  story: {turn: 0, hook: {k: 'draw', art: 'gst', on: 'But she'}, promise: ORBIT,
     problem: {k: 'one', p: {skin: 'note', title: 'By hand (example)', blocks: [{k: 'row', icon: 'search', a: 'Last bill: 41? 42?', look: 'bad', on: 'the last'}, {k: 'row', icon: 'rupee', a: 'Tax: ?', look: 'bad', on: 'the tax'}, {k: 'row', icon: 'heart', a: 'Hope it is right', look: 'plain', on: 'and hope'}]}},
     parts: [
       {dock: 'Her company', p: {skin: 'orbit', title: 'Invoice (example)', blocks: [{k: 'row', icon: 'person', a: 'Asha Designs', b: 'Company name', look: 'tint', on: 'Her company'}, {k: 'row', icon: 'note', a: '29ABCDE1234F1Z5', b: 'GST number', look: 'tint', on: 'her GST'}]}},
       {dock: 'If your', p: {skin: 'orbit', title: 'Invoice (example)', blocks: [{k: 'sum', title: 'Photo shoot: ₹2,000', rows: [['CGST 9%', '₹180'], ['SGST 9%', '₹180'], ['Total', '₹2,360']], on: 'works out'}, {k: 'row', icon: 'pen', a: 'Rate: 18%', b: 'You set it', look: 'good', on: 'the rate'}]}},
       {dock: 'Each invoice', p: {skin: 'orbit', title: 'Your invoices', blocks: [{k: 'row', icon: 'tick', a: 'Bill 41', look: 'plain'}, {k: 'row', icon: 'tick', a: 'Bill 42', look: 'plain', on: 'Each invoice'}, {k: 'row', icon: 'list', a: 'Bill 43: Asha Designs', look: 'good', on: 'the next'}]}},
-      {dock: 'you see', p: {skin: 'orbit', title: 'Your invoices', blocks: [{k: 'row', icon: 'tick', a: 'Bill 42: ₹1,500', b: 'Paid', look: 'good', on: 'are paid'}, {k: 'row', icon: 'clock', a: 'Bill 43: ₹2,360', b: 'Waiting', look: 'tint', on: 'are waiting'}]}},
+      {dock: 'It starts', p: {skin: 'orbit', title: 'Bill 43 (example)', blocks: [{k: 'sum', title: 'Asha Designs', rows: [['GST no.', '29ABCDE1234F1Z5'], ['Photo shoot', '₹2,000'], ['Total with GST', '₹2,360']], on: 'It starts'}, {k: 'row', icon: 'pen', a: 'Draft', b: 'Not sent yet', look: 'plain', on: 'a draft', then: 'you send', to: {a: 'Sent', b: 'You sent it', look: 'good', icon: 'tick'}}]}},
     ],
-    offer: {k: 'one', p: {skin: 'orbit', title: 'Bill 43 (example)', blocks: [{k: 'row', icon: 'pen', a: 'Draft', b: 'Asha Designs, ₹2,360', look: 'tint', on: 'a draft'}, {k: 'button', icon: 'tick', text: 'Send', on: 'look it', tap: 'you send', done: 'Sent'}]}}},
+    offer: {k: 'one', p: {skin: 'orbit', title: 'Your invoices', blocks: [{k: 'row', icon: 'tick', a: 'Bill 42: ₹1,500', b: 'Paid', look: 'good', on: 'are paid'}, {k: 'row', icon: 'clock', a: 'Bill 43: ₹2,360', b: 'Waiting', look: 'tint', on: 'are waiting'}]}}},
 };
 export const cashToday: Film = {
   project: 'orbit', shop: {name: 'Example shop', kind: 'Shop'}, parts: [],
