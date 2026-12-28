@@ -2,24 +2,9 @@
 import React from 'react';
 import {clamp, ease, lerp, seg, spring} from '../system/time';
 import {INK, TONE} from './Explain';
-
-const BAD = '#d8392b', GOOD = '#0f8a63', WOOD = '#b98556', SKIN = '#cc8d62', HAIR = '#2c2023';
-export type A = {t: number; /** 0 before the phrase, 1 after it. */ s: number; on: number};
-const T: React.FC<{x: number; y: number; size: number; fill?: string; children: React.ReactNode}> = ({x, y, size, fill = INK, children}) => <text x={x} y={y} textAnchor="middle" fontFamily="Jakarta, 'Noto Sans Kannada', 'Noto Sans Devanagari', sans-serif" fontWeight={800} fontSize={size} letterSpacing={-size * 0.02} fill={fill}>{children}</text>;
-const shake = (t: number, a: number, k = 4) => (t < a ? 0 : Math.sin((t - a) * 32) * k * Math.exp(-(t - a) * 3.4)), pop = (t: number, a: number) => spring(t - a, 2, 0.6);
-type P = {x: number; y: number; k?: number; shirt: string; hair?: 'short' | 'long' | 'bun'; /** 1 happy, -1 unhappy. */ mood?: number; /** Where the eyes and head turn, -1 to 1. */ look?: number; tilt?: number; /** Hands, measured from the neck: left, right. */ arms?: [number, number][]; skin?: string};
-/** Someone from the waist up. The origin is the neck. */
-const Who: React.FC<P> = ({x, y, k = 1, shirt, hair = 'short', mood = 0.6, look = 0, tilt = 0, arms = [], skin = SKIN}) => <g transform={`translate(${x} ${y}) scale(${k})`}>
-  {hair === 'long' ? <path d={`M-92-90c-10-150 194-150 184 0l14 150c-40 30-172 30-212 0z`} fill={HAIR} transform={`rotate(${tilt})`} /> : null}
-  <path d="M-122 330c0-230 26-306 122-306s122 76 122 306z" fill={shirt} />{k >= 1 && y >= 390 ? <path d="M-122 326h244v150h-244z" fill={shirt} /> : null}<path d="M-30-20h60v50c-10 26-50 26-60 0z" fill="#b87850" />
-  <g transform={`rotate(${tilt})`}>{hair === 'bun' ? <circle cx={-look * 16} cy={-182} r={36} fill={HAIR} /> : null}<ellipse cx={0} cy={-84} rx={74} ry={82} fill={skin} />
-    <path d={hair === 'short' ? 'M-78-88c-16-124 172-124 156 0-10-30-24-42-46-44-40 14-76 6-88-4-12 12-18 26-22 48z' : 'M-80-70c-14-140 174-140 160 0-14-44-40-60-66-66-30 36-70 40-94 66z'} fill={HAIR} />
-    <g transform={`translate(${look * 16} 0)`}>{[-28, 28].map((q) => <g key={q}><circle cx={q} cy={-78} r={9} fill={HAIR} /><path d={`M${q - 14} ${-102 - mood * 3 + (q < 0 ? 1 : -1) * mood * 2}h28`} stroke={HAIR} strokeWidth={7} strokeLinecap="round" transform={`rotate(${(q < 0 ? -1 : 1) * Math.min(0, mood) * -14} ${q} -102)`} /></g>)}<path d={`M-24 ${-42 - Math.min(0, mood) * -6}q24 ${mood * 28} 48 0`} fill="none" stroke="#7d4227" strokeWidth={8} strokeLinecap="round" /></g></g>
-  {arms.map(([a, b], i) => { const sx = i ? 96 : -96, ex = (sx + a) / 2 + (i ? 46 : -46), ey = Math.max(130, (90 + b) / 2 + 50); return <g key={i}><path d={`M${sx} 100Q${ex} ${ey} ${a} ${b}`} fill="none" stroke={shirt} strokeWidth={50} strokeLinecap="round" /><path d={`M${sx} 100Q${ex} ${ey} ${a} ${b}`} fill="none" stroke="#000" strokeOpacity={0.12} strokeWidth={50} strokeLinecap="round" /><circle cx={a} cy={b} r={29} fill={skin} /></g>; })}</g>;
-const Mark: React.FC<{x: number; y: number; s: number; r?: number; children: string; fill?: string}> = ({x, y, s, r = 84, children, fill = BAD}) => s <= 0 ? null : <g transform={`translate(${x} ${y}) scale(${s}) rotate(-8)`}><circle r={r} fill={fill} stroke="#fff" strokeWidth={9} /><T x={0} y={r * 0.48} size={r * 1.4} fill="#fff">{children}</T></g>;
-/** A speech bubble with its tail to the left (-1) or right (1). */
-const Say: React.FC<{x: number; y: number; s: number; w: number; tail: number; fill?: string; ink?: string; size?: number; children: string}> = ({x, y, s, w, tail, fill = '#fff', ink = INK, size = 50, children}) => s <= 0 ? null : <g transform={`translate(${x} ${y}) scale(${s})`}><path d={`M${tail * w * 0.24} 44l${tail * 44} 48 ${tail * 4}-58z`} fill={fill} stroke={INK} strokeWidth={7} strokeLinejoin="round" /><rect x={-w / 2} y={-56} width={w} height={110} rx={38} fill={fill} stroke={INK} strokeWidth={7} /><path d={`M${tail * (w * 0.24 + 3)} 40l${tail * 40} 0 0 11 ${tail * -36} 0z`} fill={fill} /><T x={0} y={size * 0.34} size={size} fill={ink}>{children}</T></g>;
-const Bill: React.FC<{c: string}> = ({c}) => <><path d="M-52-74H52V70l-17-13-17 13-18-13-17 13-18-13-17 13z" fill="#fff" stroke="#cbbfa6" strokeWidth={4} /><path d="M-32-46h64M-32-22h44M-32 2h54" stroke="#b9b2a3" strokeWidth={7} strokeLinecap="round" /><path d="M-32 30h64" stroke={c} strokeWidth={10} strokeLinecap="round" /></>;
+import {BAD, Bill, GOOD, HAIR, Mark, pop, Say, shake, T, Who, WOOD, type A} from './kit';
+import {PEOPLE28} from './People28';
+export type {A} from './kit';
 
 /** A board that only says Welcome. She reads it, shrugs, and walks on. */
 const Sign: React.FC<A> = ({t, s, on}) => { const go = ease.in(seg(t, on + 0.5, on + 1.5)), up = clamp(pop(t, 0.7)); return <><rect width={900} height={800} fill="#dff0fb" /><rect y={690} width={900} height={110} fill="#b9c9a9" />
@@ -85,5 +70,5 @@ const Late: React.FC<A> = ({t, s, on}) => { const b = Math.abs(Math.sin(t * 9)),
   <g transform={`translate(${lerp(640, 450, near)} ${lerp(230, 130, near)}) scale(${lerp(1.5, 1, near)}) rotate(${Math.sin(t * 30) * 2})`}><circle r={100} fill="#fff" stroke={INK} strokeWidth={13} /><path d={`M0 0L0-84A84 84 0 0 1 ${84 * Math.sin((Math.PI * 2) / 3)} ${-84 * Math.cos((Math.PI * 2) / 3)}z`} fill="#f7b5ab" opacity={clamp(seg(t, 0.2, 1))} /><path d="M0 0V-70" stroke={BAD} strokeWidth={14} strokeLinecap="round" transform={`rotate(${120 * ease.inOut(seg(t, 0, 1.3))})`} /><path d="M0 0V-44" stroke={INK} strokeWidth={14} strokeLinecap="round" transform="rotate(125)" /><circle r={11} fill={INK} /></g>
   {s > 0 ? <g transform={`translate(${lerp(420, 0, near)} 0)`}><Who x={700} y={420} k={1.02} shirt={TONE[2][0]} mood={0.1} look={-0.8} tilt={Math.sin(t * 2) * 3} arms={[[-60, 120], [130, 240]]} /><rect x={612} y={520} width={56} height={34} rx={10} fill={INK} transform="rotate(-12 640 536)" /><Say x={700} y={170} s={pop(t, on + 0.25)} w={250} tail={1} size={58}>5 PM</Say></g> : null}</>; };
 
-export const PEOPLE = {sign: Sign, owed: Owed, openq: OpenQ, quiet: Quiet, stamp: Stamp, scripts: Scripts, places: Places, shoebox: Shoebox, lookup: Lookup, late: Late};
+export const PEOPLE = {sign: Sign, owed: Owed, openq: OpenQ, quiet: Quiet, stamp: Stamp, scripts: Scripts, places: Places, shoebox: Shoebox, lookup: Lookup, late: Late, ...PEOPLE28};
 export type PeopleArt = keyof typeof PEOPLE;

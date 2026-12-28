@@ -25,6 +25,15 @@ A conclusion needs at least five reels on each side, on the same account, each c
 | On Infinity the short reels were seen more, on average, than the long ones. | Three against two | Keep the test going. Decide on 1 January. |
 | Orbit did not move, with the same kind of openings. | Five reels | The opening is not Orbit's main problem. Lead with the owner's own problem and less with Orbit's name, and try choices and things to do. |
 
+### Added on 28 December, from the reels of 27 December
+| What we saw | How sure | What we do |
+|---|---|---|
+| Infinity was seen less than on 26 December, though every reel opened on a drawn person. | One day against one day | A person in the picture is not enough by itself. The question in the first line matters more. |
+| The most seen on Infinity was a short reel about one exact problem: one price changed, four places not. | Three days running a plain daily problem or a choice comes out on top | Open on one moment. Fewer general tips. |
+| The reel "do not write Welcome" was left early. Warnings are now mixed. | Guess | One warning a day at most, about something the owner does tonight, not about design. |
+| On Orbit the reel in Kannada was seen by far more people than the other four. | One reel, still small | One local-language reel a day on Orbit until we have five to compare. |
+| The choice reel of 26 December is still climbing. | One reel | Two today. |
+
 ## The test running now
 One question at a time. Everything else stays the same: look, voice, accounts, slots.
 
@@ -35,6 +44,8 @@ Films: a short reel has four `beats` and no `parts`. See `cancelled` in `video/e
 Four days of reels, 26 to 29 December, then decide on 1 January, when the last ones are three days old: keep the length that holds people for longer *and* reaches more of them. Then test the kind of opening line, then a reason to share.
 
 The drawn openings came in on 26 December in both lengths, so they do not favour either one. It does mean reels from before that date cannot be compared with these for length.
+
+Short reels on 28 December: Infinity 12:40, 17:00, 21:00; Orbit 13:50, 18:00.
 
 Short reels on 27 December: Infinity 12:40, 18:00; Orbit 14:00, 19:20, 22:00.
 
@@ -58,3 +69,5 @@ Opened and read in full on 26 December 2026. These companies sell tools for soci
 | [Instagram on recommendations](https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators), read 27 December | Full screen, no borders, text that does not cover the majority of the screen, first three seconds pull people in | Keep the drawn openings. |
 | [Buffer on ranking](https://buffer.com/resources/instagram-algorithms/), read 27 December | A small account's post is tried on a few strangers, then sent further if they respond. Watch time, likes and sends count; sends count most for reaching strangers. Fresh, timely posts are favoured. | Two or three reels a day tied to this very week. Topics an owner would send to another owner. |
 | [Buffer on length](https://buffer.com/resources/instagram-reels-length/), 2.7 million reels, read 27 December | Under 90 seconds, length hardly matters | Disagrees with Socialinsider. Our test decides. If it shows no difference, stop thinking about length. |
+| [Metricool, Instagram study 2026](https://metricool.com/press-release-instagram-study-2026/), 24 million posts, read 28 December | A question brings about 37% more comments; asking for a comment brings about three times as many. Posts with hashtags were seen about a third less, which may only show who uses them. | Ask for a one-letter answer on the choice reels. Fewer hashtags: two on each post today, so later days can be compared. |
+| [Metricool, engagement posts](https://metricool.com/engagement-posts/), read 28 December | A clear choice, answered in five seconds, beats a vague question. | The two choice reels. |
