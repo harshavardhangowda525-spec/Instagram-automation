@@ -11,3 +11,5 @@ public/audio/daily-*
 # Copied from node_modules/three/build for the preview
 designs/cohorts/three.*.js
 public/audio/explain-*.wav
+public/audio/promo-*.wav
+public/audio/night.wav

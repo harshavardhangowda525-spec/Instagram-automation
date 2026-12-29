@@ -4,6 +4,12 @@ import {events, type Film, moments, said, seconds} from '../video/explain/spec.t
 import {bell, clack, hat, key, kick, Mix, pad, pop, whoosh} from './audio.ts';
 const SR = 48000;
 const wav = (path: string) => { const b = readFileSync(path); let p = 12, rate = 0, at = 0, size = 0; while (p < b.length - 8) { const id = b.toString('ascii', p, p + 4), n = b.readUInt32LE(p + 4); if (id === 'fmt ') rate = b.readUInt32LE(p + 12); if (id === 'data') { at = p + 8; size = n; break; } p += 8 + n + (n % 2); } const s = new Float32Array(size >> 1); for (let i = 0; i < s.length; i++) s[i] = b.readInt16LE(at + i * 2) / 32768; return {s, rate}; };
+/** Lays the recorded lines over the music, which ducks under them. */
+export const speak = (m: Mix, at: {at: number}[], dir: string, rest = 0.8) => {
+  const talk = new Uint8Array(m.n), clips = at.map((b, i) => ({at: Math.round(b.at * SR), ...wav(`${dir}/${i}.wav`)})); for (const c of clips) talk.fill(1, Math.max(0, c.at - 3000), Math.min(m.n, c.at + Math.round((c.s.length / c.rate) * SR) + 4000));
+  let g = 0.6; for (let i = 0; i < m.n; i++) { const to = talk[i] ? 0.42 : rest; g += (to - g) / ((to < g ? 0.06 : 0.3) * SR); m.l[i] *= g; m.r[i] *= g; }
+  for (const c of clips) for (let i = 0, n = Math.floor((c.s.length / c.rate) * SR) - 1; i < n && c.at + i < m.n; i++) { const x = (i * c.rate) / SR, k = Math.floor(x), v = (c.s[k] + ((c.s[k + 1] ?? 0) - c.s[k]) * (x - k)) * 0.98; m.l[c.at + i] += v; m.r[c.at + i] += v; }
+};
 export const explainSound = (film: Film, dir: string, path: string) => {
   const m = new Mix(seconds(film)), M = moments(film), total = m.dur, orbit = film.project === 'orbit', root = orbit ? 50 : 53, beat = 0.54;
   const chords = orbit ? [[0, 7, 16, 19], [-3, 4, 12, 16], [-7, 5, 9, 12], [-5, 7, 11, 14]] : [[0, 7, 12, 16], [-5, 7, 11, 14], [-3, 4, 12, 16], [-7, 5, 9, 12]];
@@ -16,8 +22,6 @@ export const explainSound = (film: Film, dir: string, path: string) => {
   events(film).forEach((e, i) => { if (e.s === 'land') land(e.t, i); else if (e.s === 'ding') ding(e.t, 74 + (i % 4) * 3); else if (e.s === 'bad') clack(m, e.t, 0.5, 170, 0); else clack(m, e.t, 0.5, 900, 0); });
   if (film.story) { const at = said(film), closing = film.beats.length - 1; land(M.close, 0); if (orbit) { clack(m, at(closing, 'Follow us') + 1.25, 0.5, 900, 0); ding(at(closing, 'Follow us') + 1.35, 86); } else { const word = film.story.service?.word ?? 'WEBSITE'; if (M.start.length) { const tag = at(7, film.story.service?.on ?? '₹10,000'); land(at(7, 'Infinity'), 1); land(at(7, 'Bengaluru'), 0); land(tag, 1); ding(tag + 0.25, 84); } for (let k = 0; k < word.length; k++) key(m, at(closing, word) + k * 0.075, 0.24); ding(at(closing, 'tell us'), 86); } }
   m.reverb(1, 0.78);
-  const talk = new Uint8Array(m.n), clips = M.s.map((b, i) => ({at: Math.round(b.at * SR), ...wav(`${dir}/${i}.wav`)})); for (const c of clips) talk.fill(1, Math.max(0, c.at - 3000), Math.min(m.n, c.at + Math.round((c.s.length / c.rate) * SR) + 4000));
-  let g = 0.6; for (let i = 0; i < m.n; i++) { const to = talk[i] ? 0.42 : 0.8; g += (to - g) / ((to < g ? 0.06 : 0.3) * SR); m.l[i] *= g; m.r[i] *= g; }
-  for (const c of clips) for (let i = 0, n = Math.floor((c.s.length / c.rate) * SR) - 1; i < n && c.at + i < m.n; i++) { const x = (i * c.rate) / SR, k = Math.floor(x), v = (c.s[k] + ((c.s[k + 1] ?? 0) - c.s[k]) * (x - k)) * 0.98; m.l[c.at + i] += v; m.r[c.at + i] += v; }
+  speak(m, M.s, dir);
   m.save(path, 1.1);
 };

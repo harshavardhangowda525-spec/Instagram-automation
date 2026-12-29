@@ -51,7 +51,13 @@ A conclusion needs at least five reels on each side, on the same account, each c
 | The Kannada call reel on Orbit was seen by nobody. The one before it did well for Orbit. | Two reels, opposite results | The language is not the reason by itself. Hindi today is the third try. |
 | Orbit's five were seen by almost nobody, whatever the topic or opening. | Three days running | The account is too new or too small for the topic to show. Tell the owner: ask people they know to follow it, and reply to comments by hand. |
 
+### New format from 30 December
+The owner sent a reference reel and asked for that style in our own context. **The first try, in `video/promo/`, was turned down the same evening ("normal stuff") and is not to be posted. The new sample is `video/night/`; its rules are in `daily/README.md`.** What the first try had: big words, our own 3D object on every cut, three product screens, a tap and a result, an ending with one word to send. The aim is messages first, comments second, followers third. The plan to 31 January is in `config/growth-plan.md`.
+
 ## The test running now
+**From 30 December: is the new story format (`video/night/`) seen by more people, and does it bring messages, compared with the paper explainers?** Judge it on 2 January, when the first ones are three days old. The length test below ended on 29 December, because every new reel is about the same length. Decide it on 1 January from the reels already posted.
+
+### The length test (ended)
 One question at a time. Everything else stays the same: look, voice, accounts, slots.
 
 **Does a short reel do better than a long one?** From 26 December, on each account, about half the reels are short (four lines, one idea, under 20 seconds) and half are long (nine lines). Swap which slots get the short ones each day, so the time of day does not decide it. Every reel has the new opening.
