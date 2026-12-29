@@ -34,6 +34,13 @@ A conclusion needs at least five reels on each side, on the same account, each c
 | On Orbit the reel in Kannada was seen by far more people than the other four. | One reel, still small | One local-language reel a day on Orbit until we have five to compare. |
 | The choice reel of 26 December is still climbing. | One reel | Two today. |
 
+### Added on 29 December, before the 28 December numbers came in
+| What we saw | How sure | What we do |
+|---|---|---|
+| The loyalty card reel, which opened on a warning, kept climbing to second place of 27 December. The other warning that day did badly. | Two reels, opposite results | What the warning is about matters more than the warning. Something the owner does every day works; a point about design does not. |
+| Best two of 27 December: one price changed in one place, and a card that gets lost. Both are small things the owner has done with their own hands. | Fits 25 and 26 December too | All ten openings today are one moment like that. |
+| Nobody has shared a reel yet, on either account. | Certain | Sharing is how strangers are reached. Write for two people: a partner, another teacher, another baker. |
+
 ## The test running now
 One question at a time. Everything else stays the same: look, voice, accounts, slots.
 
@@ -44,6 +51,8 @@ Films: a short reel has four `beats` and no `parts`. See `cancelled` in `video/e
 Four days of reels, 26 to 29 December, then decide on 1 January, when the last ones are three days old: keep the length that holds people for longer *and* reaches more of them. Then test the kind of opening line, then a reason to share.
 
 The drawn openings came in on 26 December in both lengths, so they do not favour either one. It does mean reels from before that date cannot be compared with these for length.
+
+Short reels on 29 December: Infinity 12:40, 18:00; Orbit 14:00, 19:20, 22:00.
 
 Short reels on 28 December: Infinity 13:20, 17:00, 21:00; Orbit 14:10, 18:00.
 
@@ -71,3 +80,10 @@ Opened and read in full on 26 December 2026. These companies sell tools for soci
 | [Buffer on length](https://buffer.com/resources/instagram-reels-length/), 2.7 million reels, read 27 December | Under 90 seconds, length hardly matters | Disagrees with Socialinsider. Our test decides. If it shows no difference, stop thinking about length. |
 | [Metricool, Instagram study 2026](https://metricool.com/press-release-instagram-study-2026/), 24 million posts, read 28 December | A question brings about 37% more comments; asking for a comment brings about three times as many. Posts with hashtags were seen about a third less, which may only show who uses them. | Ask for a one-letter answer on the choice reels. Fewer hashtags: two on each post today, so later days can be compared. |
 | [Metricool, engagement posts](https://metricool.com/engagement-posts/), read 28 December | A clear choice, answered in five seconds, beats a vague question. | The two choice reels. |
+| [Mosseri, in Social Media Today](https://www.socialmediatoday.com/news/instagram-chief-says-adding-link-in-bio-wont-impact-reach/886394/), read 29 December | Words like "link in bio" or "sale" do not cut reach. Posts that are mostly an advert might. Sends matter most for reaching strangers. | Our offer stays one line. The rest is about the owner's day. |
+| [Metricool, opening lines](https://metricool.com/viral-video-hooks/), read 29 December | Show the payoff early, speak to one specific problem. Reels lead in shares at every account size. | One moment in the first line, and a reason to send it. |
+| [Buffer on how often to post](https://buffer.com/resources/how-often-to-post-on-instagram/), 2.1 million posts, read 29 December | Three to five a week is the best return for the work. Posting more still helps a little, and does not lower the reach of each post. | Softens the worry about 35 a week. Keep five a day. |
+| [Buffer on comments](https://buffer.com/resources/instagram-comments-engagement/), 700,000 posts, read 29 December | Accounts that reply to comments get about 21% more engagement. It may only show who replies. | We never automate comments. Ask the owner to reply by hand. |
+| [Socialinsider on strangers](https://www.socialinsider.io/blog/how-to-reach-non-followers-on-instagram/), read 29 December | Hashtags give context, not reach. | Stay at two. |
+| [Socialinsider on when views come](https://www.socialinsider.io/blog/how-long-does-it-take-for-reels-to-get-views/), read 29 December | Most views come in the first five days. | Keep judging after three days, and look again at five. |
+| [Instagram on original work](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram), read 29 December | Accounts that mostly repost other people's work are not recommended. | All ours is made from scratch. Keep it so. |

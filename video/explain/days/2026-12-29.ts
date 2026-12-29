@@ -9,7 +9,7 @@ export const classMoved: Film = {
   beats: [
     {say: 'The class moved to six. You told only half of them.', keys: ['moved to six', 'only half']},
     {say: 'Here are four jobs one app could do for your classes.', keys: ['four jobs', 'one app']},
-    {say: 'Because you called ten people. Two never picked up. And they came at five.', keys: ['ten people', 'Two never', 'at five']},
+    {say: 'Because you called ten people. Five never picked up. And they came at five.', keys: ['ten people', 'Five never', 'at five']},
     {say: 'One. A change. You write it once, and it goes to everyone in that batch.', keys: ['write it once', 'everyone']},
     {say: 'Two. The seats. They see how many are left, before they ask you.', keys: ['The seats', 'how many are left']},
     {say: 'Three. The waiting list. Someone cancels, and the next person is asked.', keys: ['waiting list', 'the next person']},
@@ -17,9 +17,9 @@ export const classMoved: Film = {
     {say: 'You teach. The app passes it on. At Infinity Web and Apps, we build mobile apps for businesses in Bengaluru.', keys: ['You teach', 'mobile apps']},
     {say: 'Send us a message that says APP, and tell us what classes you run.', keys: ['APP']},
   ],
-  story: {turn: 0, reply: 'Dance, three batches.', service: APP, aside: {icon: 'person', text: 'You teach. The\napp passes it on.'}, last: {skin: 'phone', title: 'Your class app', blocks: [{k: 'row', icon: 'tick', a: 'Time change sent', look: 'good'}, {k: 'row', icon: 'chair', a: '2 seats left', look: 'tint'}, {k: 'row', icon: 'list', a: 'Waiting: Kiran', look: 'tint'}, {k: 'row', icon: 'person', a: '8 are coming', look: 'good'}]},
+  story: {turn: 0, reply: 'Dance, three batches.', service: APP, aside: {icon: 'person', text: 'One message,\nall ten know'}, last: {skin: 'phone', title: 'Your class app', blocks: [{k: 'row', icon: 'tick', a: 'Time change sent', look: 'good'}, {k: 'row', icon: 'chair', a: 'Evening: 2 seats', look: 'tint'}, {k: 'row', icon: 'person', a: '8 are coming', look: 'good'}]},
     hook: {k: 'draw', art: 'moved', on: 'only half'}, promise: {k: 'cards'},
-    problem: {k: 'one', p: {skin: 'note', title: 'By phone (example)', blocks: [{k: 'row', icon: 'call', a: '8 told', look: 'good', on: 'ten people'}, {k: 'row', icon: 'cross', a: '2 did not pick up', look: 'bad', on: 'Two never'}, {k: 'row', icon: 'clock', a: 'They came at 5', look: 'bad', on: 'they came'}]}},
+    problem: {k: 'one', p: {skin: 'note', title: 'By phone (example)', blocks: [{k: 'row', icon: 'call', a: '5 told', look: 'good', on: 'ten people'}, {k: 'row', icon: 'cross', a: '5 did not pick up', look: 'bad', on: 'Five never'}, {k: 'row', icon: 'clock', a: 'They came at 5', look: 'bad', on: 'they came'}]}},
     parts: [
       {dock: 'You write', p: {skin: 'phone', title: 'Your class app', blocks: [{k: 'say', who: 'You', mine: true, text: 'Today’s class is at 6', on: 'You write'}, {k: 'toast', icon: 'bell', title: 'Evening batch', text: 'Class is at 6 today', on: 'it goes'}, {k: 'row', icon: 'tick', a: 'Sent to all ten', look: 'good', on: 'everyone'}]}},
       {dock: 'They see', p: {skin: 'phone', title: 'Your class app', blocks: [{k: 'row', icon: 'moon', a: 'Evening, 6 PM', b: '2 seats left', look: 'good', on: 'They see'}, {k: 'row', icon: 'sun', a: 'Morning, 7 AM', b: 'Full', look: 'bad', on: 'are left'}]}},
@@ -31,12 +31,12 @@ export const twoContacts: Film = {
   project: 'website', shop: {name: 'Example shop', kind: 'Shop'}, parts: [],
   beats: [
     {say: 'Two shops. Two contact pages. Which one would you message?', keys: ['Two contact pages', 'Which one']},
-    {say: 'A wants seven answers first. B has one button. Which one is yours?', keys: ['seven answers', 'one button']},
+    {say: 'Shop A wants seven answers first. Shop B has one button. Which one is yours?', keys: ['seven answers', 'one button']},
     {say: `${WE} We build websites for small businesses in Bengaluru, for ₹10,000.`, keys: ['Infinity Web and Apps', '₹10,000']},
     {say: 'Send us a message that says WEBSITE, and tell us, A or B.', keys: ['WEBSITE', 'A or B']},
   ],
   story: {turn: 1, reply: 'B. One button.', parts: [], hook: {k: 'draw', art: 'contact', on: 'Which one'},
-    promise: {k: 'two', l: {skin: 'site', title: 'Shop A', blocks: [{k: 'row', icon: 'person', a: 'Your name *', look: 'bad'}, {k: 'row', icon: 'rupee', a: 'Your budget *', look: 'bad', on: 'seven answers'}, {k: 'row', icon: 'pin', a: 'Your address *', look: 'bad', on: 'answers first'}, {k: 'row', icon: 'list', a: '4 more to fill', look: 'bad', on: 'first'}]}, r: {skin: 'site', title: 'Shop B', blocks: [{k: 'big', icon: 'chat', text: 'Ask us anything', look: 'good'}, {k: 'button', icon: 'chat', text: 'Message us', on: 'B has', tap: 'one button', done: 'Message opened'}, {k: 'row', icon: 'tick', a: 'Nothing to fill', look: 'good', on: 'button'}]}},
+    promise: {k: 'two', l: {skin: 'site', title: 'Shop A', blocks: [{k: 'row', icon: 'person', a: 'Your name *', look: 'bad'}, {k: 'row', icon: 'rupee', a: 'Your budget *', look: 'bad', on: 'seven answers'}, {k: 'row', icon: 'pin', a: 'Your city *', look: 'bad', on: 'answers first'}, {k: 'row', icon: 'list', a: '4 more to fill', look: 'bad', on: 'first'}]}, r: {skin: 'site', title: 'Shop B', blocks: [{k: 'big', icon: 'chat', text: 'Ask us anything', look: 'good'}, {k: 'button', icon: 'chat', text: 'Message us', on: 'Shop B', tap: 'one button', done: 'Message opened'}, {k: 'row', icon: 'tick', a: 'Nothing to fill', look: 'good', on: 'button'}]}},
     problem: {k: 'one', p: {skin: 'note', title: 'Infinity Web & Apps', blocks: [{k: 'big', icon: 'globe', text: 'Websites', look: 'tint'}, {k: 'map', text: 'Bengaluru', on: 'Bengaluru'}, {k: 'row', icon: 'rupee', a: '₹10,000', look: 'good', on: '₹10,000'}]}}},
 };
 export const noFlour: Film = {
@@ -53,7 +53,7 @@ export const noFlour: Film = {
     {say: 'You still decide. You just stop remembering. At Infinity Web and Apps, we build AI automations for businesses in Bengaluru.', keys: ['You still decide', 'AI automations']},
     {say: 'Send us a message that says AUTOMATION, and tell us what you always run out of.', keys: ['AUTOMATION']},
   ],
-  story: {turn: 2, reply: 'Milk. Every Sunday.', service: AUTO, aside: {icon: 'tick', text: 'You decide. The list\nremembers.'}, last: {skin: 'note', title: 'Tonight (example)', blocks: [{k: 'row', icon: 'bag', a: 'Flour: 4 kg left', look: 'bad'}, {k: 'row', icon: 'note', a: 'Order written', look: 'tint'}, {k: 'row', icon: 'tick', a: 'You said yes', look: 'good'}, {k: 'row', icon: 'chat', a: 'Sent to supplier', look: 'good'}]},
+  story: {turn: 2, reply: 'Milk. Every Sunday.', service: AUTO, aside: {icon: 'tick', text: 'You decide.\nIt remembers.'}, last: {skin: 'note', title: 'Tonight (example)', blocks: [{k: 'row', icon: 'bag', a: 'Flour: 4 kg left', look: 'bad'}, {k: 'row', icon: 'note', a: 'Order written', look: 'tint'}, {k: 'row', icon: 'tick', a: 'You said yes', look: 'good'}, {k: 'row', icon: 'chat', a: 'Sent to supplier', look: 'good'}]},
     hook: {k: 'draw', art: 'flour', on: 'Nobody sent'},
     promise: {k: 'cards'},
     problem: {k: 'one', p: {skin: 'phone', title: 'Midnight (example)', blocks: [{k: 'say', who: 'You, 12:10 AM', mine: true, text: '20 kg flour, please?', on: 'you remember'}, {k: 'row', icon: 'moon', a: 'No reply', b: 'Supplier is asleep', look: 'bad', on: 'your supplier'}]}},
@@ -67,18 +67,18 @@ export const noFlour: Film = {
 export const birthdayLate: Film = {
   project: 'website', shop: {name: 'Example shop', kind: 'Shop'}, parts: [],
   beats: [
-    {say: 'Her birthday was yesterday. You remembered today.', keys: ['was yesterday', 'remembered today']},
+    {say: 'Your best customer had a birthday yesterday. You remembered today.', keys: ['best customer', 'remembered today']},
     {say: 'What if a small list told you the day before? The name, the date, and a wish, ready for you to send.', keys: ['the day before', 'a wish', 'you to send']},
     {say: `${WE} We build AI automations for businesses in Bengaluru.`, keys: ['Infinity Web and Apps', 'AI automations']},
     {say: 'Send us a message that says AUTOMATION, and tell us which dates you forget.', keys: ['AUTOMATION']},
   ],
   story: {turn: 3, reply: 'Birthdays. All of them.', service: AUTO, parts: [], hook: {k: 'draw', art: 'bday', on: 'You remembered'},
-    promise: {k: 'one', p: {skin: 'phone', title: 'The day before', blocks: [{k: 'toast', icon: 'bell', title: 'Tomorrow', text: 'Riya’s birthday', on: 'told you'}, {k: 'say', who: 'Written for you', mine: true, text: 'Happy birthday, Riya!', on: 'a wish'}, {k: 'button', icon: 'chat', text: 'Send it', on: 'ready', tap: 'to send', done: 'Sent'}]}},
-    problem: {k: 'one', p: {skin: 'note', title: 'Infinity Web & Apps', blocks: [{k: 'big', icon: 'bolt', text: 'AI automations', look: 'tint'}, {k: 'row', icon: 'calendar', a: 'No date forgotten', look: 'good', on: 'We build'}, {k: 'map', text: 'Bengaluru', on: 'Bengaluru'}]}}},
+    promise: {k: 'one', p: {skin: 'phone', title: 'The day before', blocks: [{k: 'toast', icon: 'bell', title: 'Tomorrow, 28 December', text: 'Riya’s birthday', on: 'told you'}, {k: 'say', who: 'Written for you', mine: true, text: 'Happy birthday, Riya!', on: 'a wish'}, {k: 'button', icon: 'chat', text: 'Send it', on: 'ready', tap: 'to send', done: 'Sent'}]}},
+    problem: {k: 'one', p: {skin: 'note', title: 'Infinity Web & Apps', blocks: [{k: 'big', icon: 'bolt', text: 'AI automations', look: 'tint'}, {k: 'row', icon: 'calendar', a: 'Told the day before', look: 'good', on: 'We build'}, {k: 'map', text: 'Bengaluru', on: 'Bengaluru'}]}}},
 };
 export const whileAsleep: Film = {
   project: 'website', shop: {name: 'Example salon', kind: 'Salon'},
-  parts: [{title: 'What you do', ask: 'What do\nyou do?', icon: 'search'}, {title: 'What it costs', ask: 'What does\nit cost?', icon: 'rupee'}, {title: 'When you open', ask: 'Open\ntomorrow?', icon: 'clock'}, {title: 'How to ask', ask: 'How do\nI ask?', icon: 'chat'}],
+  parts: [{title: 'What you do', ask: 'What do\nyou do?', icon: 'search'}, {title: 'What it costs', ask: 'What does\nit cost?', icon: 'rupee'}, {title: 'Your timings', ask: 'Open\ntomorrow?', icon: 'clock'}, {title: 'How to ask', ask: 'How do\nI ask?', icon: 'chat'}],
   beats: [
     {say: 'Eleven at night. Someone opens your website. You are asleep.', keys: ['Eleven at night', 'You are asleep']},
     {say: 'Can the page answer them without you? Ask it these four questions.', keys: ['without you', 'four questions']},
@@ -103,15 +103,15 @@ export const whileAsleep: Film = {
 
 export const closedFriday: Film = {
   project: 'orbit', shop: {name: 'Example salon', kind: 'Salon'},
-  parts: [{title: 'Say it once', ask: 'Say it\nonce', icon: 'chat'}, {title: 'Who is booked', ask: 'Who is\nbooked?', icon: 'calendar'}, {title: 'Tell them', ask: 'Message\nor keep?', icon: 'bell'}, {title: 'Your yes', ask: 'You save.\nIt is done', icon: 'tick'}],
+  parts: [{title: 'Say it once', ask: 'Say it\nonce', icon: 'chat'}, {title: 'Who is booked', ask: 'Who is\nbooked?', icon: 'calendar'}, {title: 'Tell them', ask: 'Tell them,\nin one tap', icon: 'bell'}, {title: 'Your yes', ask: 'You save.\nIt is done', icon: 'tick'}],
   beats: [
     {say: 'You are closed this Friday. But three people are booked.', keys: ['closed this Friday', 'three people']},
     {say: 'Just tell Orbit. Orbit is an AI team for small businesses, coming soon.', keys: ['Just tell Orbit', 'AI team', 'coming soon']},
     {say: 'Because you put a note on the door. And the diary still says, come in.', keys: ['on the door', 'the diary']},
     {say: 'First, you say it once. We are closed on Friday.', keys: ['say it once', 'closed on Friday']},
     {say: 'Then Orbit shows you who is booked that day. By name, and by time.', keys: ['who is booked', 'By name', 'by time']},
-    {say: 'For each one, you choose. Keep the visit, or message them.', keys: ['you choose', 'message them']},
-    {say: 'You tap save. And Friday is closed for new bookings too.', keys: ['tap save', 'new bookings']},
+    {say: 'Next, you pick who gets a message. The words are ready for you.', keys: ['a message', 'are ready']},
+    {say: 'You tap save. The messages go out, and Friday takes no new bookings.', keys: ['tap save', 'no new bookings']},
     {say: 'Someone asks about Friday? Aria tells them you are closed.', keys: ['about Friday', 'Aria', 'you are closed']},
     {say: 'Orbit. The AI team for small businesses. Follow us, and see it first.', keys: ['Follow us']},
   ],
@@ -120,8 +120,8 @@ export const closedFriday: Film = {
     parts: [
       {dock: 'We are', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'say', who: 'You', mine: true, text: 'We are closed on Friday', on: 'We are'}, {k: 'row', icon: 'calendar', a: 'Friday: closed', b: 'Not saved yet', look: 'tint', on: 'on Friday'}]}},
       {dock: 'who is', p: {skin: 'orbit', title: 'Booked on Friday', blocks: [{k: 'row', icon: 'person', a: 'Riya, 11 AM', look: 'tint', on: 'who is'}, {k: 'row', icon: 'person', a: 'Kiran, 2 PM', look: 'tint', on: 'that day'}, {k: 'row', icon: 'person', a: 'Asha, 4 PM', look: 'tint', on: 'By name'}]}},
-      {dock: 'Keep the', p: {skin: 'orbit', title: 'Booked on Friday', blocks: [{k: 'row', icon: 'tick', a: 'Riya: keep', look: 'plain', on: 'Keep the'}, {k: 'row', icon: 'chat', a: 'Kiran: message', look: 'tint', on: 'or message'}, {k: 'row', icon: 'chat', a: 'Asha: message', look: 'tint', on: 'them'}]}},
-      {dock: 'You tap', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'button', icon: 'tick', text: 'Save', on: 'You tap', tap: 'save', done: 'Saved'}, {k: 'row', icon: 'calendar', a: 'Friday', b: 'Open', look: 'plain', on: 'You tap', then: 'is closed', to: {a: 'Friday', b: 'No new bookings', look: 'good', icon: 'tick'}}]}},
+      {dock: 'you pick', p: {skin: 'orbit', title: 'Booked on Friday', blocks: [{k: 'button', icon: 'chat', text: 'Message all', on: 'you pick', tap: 'a message', done: 'All 3 picked'}, {k: 'say', who: 'To Kiran, written for you', mine: true, text: 'Sorry! We are closed on Friday. Which day suits you?', on: 'The words'}]}},
+      {dock: 'You tap', p: {skin: 'orbit', title: 'Orbit', blocks: [{k: 'button', icon: 'tick', text: 'Save', on: 'You tap', tap: 'save', done: 'Saved'}, {k: 'row', icon: 'chat', a: '3 messages sent', look: 'good', on: 'The messages'}, {k: 'row', icon: 'calendar', a: 'Friday: closed', b: 'No new bookings', look: 'good', on: 'Friday takes'}]}},
     ],
     offer: {k: 'one', p: {skin: 'orbit', title: 'Aria, by Orbit', blocks: [{k: 'say', who: 'Customer', text: 'Are you open on Friday?', on: 'Someone asks'}, {k: 'say', who: 'Aria', mine: true, text: 'We are closed on Friday. Is Saturday okay?', on: 'Aria tells'}]}}},
 };
@@ -170,7 +170,7 @@ export const freeSaturday: Film = {
     {say: 'What would you offer at three? Tell us in the comments, and follow us.', keys: ['you offer', 'follow us']},
   ],
   story: {turn: 0, icons: ['calendar', 'gift', 'pen', 'tick'], parts: [], hook: {k: 'draw', art: 'gap', on: 'nobody is'},
-    promise: {k: 'one', p: {skin: 'orbit', title: 'Spark, planned', blocks: [{k: 'row', icon: 'clock', a: 'Saturday, 3 PM', b: 'Free', look: 'bad'}, {k: 'toast', icon: 'gift', title: 'An idea for you', text: 'Hair spa with a haircut, at 3 PM', on: 'an offer'}, {k: 'row', icon: 'pen', a: 'Post, written', look: 'tint', on: 'write it'}, {k: 'button', icon: 'tick', text: 'Yes, use it', on: 'and wait'}]}},
+    promise: {k: 'one', p: {skin: 'orbit', title: 'Spark, planned', blocks: [{k: 'row', icon: 'clock', a: 'Saturday, 3 PM', b: 'Free', look: 'bad'}, {k: 'toast', icon: 'gift', title: 'An idea for you', text: 'Haircut and hair spa', on: 'an offer'}, {k: 'row', icon: 'pen', a: 'Post, written', look: 'tint', on: 'write it'}, {k: 'button', icon: 'tick', text: 'Yes, use it', on: 'and wait'}]}},
     problem: ORBIT},
 };
 export const hindiAtNight: Film = {
