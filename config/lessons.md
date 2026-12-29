@@ -41,6 +41,16 @@ A conclusion needs at least five reels on each side, on the same account, each c
 | Best two of 27 December: one price changed in one place, and a card that gets lost. Both are small things the owner has done with their own hands. | Fits 25 and 26 December too | All ten openings today are one moment like that. |
 | Nobody has shared a reel yet, on either account. | Certain | Sharing is how strangers are reached. Write for two people: a partner, another teacher, another baker. |
 
+### Added later on 29 December, from the reels of 28 December
+| What we saw | How sure | What we do |
+|---|---|---|
+| The most seen Infinity reel so far is "She said eggless. You baked it with egg." The cake photos, the loyalty card and the coffee app are the next three. All four are about food shops. Reels about other owners, or any owner, are seen far less on average. | Five food reels against ten others in three days. The newest are only a day old. | Three of Infinity's five reels on 30 December are about cafes, bakeries and restaurants. Keep the services mixed. |
+| The loyalty card reel more than doubled on its second day. | Certain, one reel | Never call a reel a failure after one night. |
+| Reels about sending photos and about copying orders at night were left within two seconds. | Two reels | Both open on phone work. Open on a thing people can want or hold, not on a screen. |
+| Short reels on Infinity are ahead of long ones on average. | Eight against seven, not all three days old | Still decide on 1 January. |
+| The Kannada call reel on Orbit was seen by nobody. The one before it did well for Orbit. | Two reels, opposite results | The language is not the reason by itself. Hindi today is the third try. |
+| Orbit's five were seen by almost nobody, whatever the topic or opening. | Three days running | The account is too new or too small for the topic to show. Tell the owner: ask people they know to follow it, and reply to comments by hand. |
+
 ## The test running now
 One question at a time. Everything else stays the same: look, voice, accounts, slots.
 
@@ -52,7 +62,7 @@ Four days of reels, 26 to 29 December, then decide on 1 January, when the last o
 
 The drawn openings came in on 26 December in both lengths, so they do not favour either one. It does mean reels from before that date cannot be compared with these for length.
 
-Short reels on 29 December: Infinity 12:40, 18:00; Orbit 14:00, 19:20, 22:00.
+Short reels on 29 December: Infinity 15:00, 19:00; Orbit 14:00, 20:00, 22:00. That day started late, so all ten went out on the hour from 13:00 to 22:00.
 
 Short reels on 28 December: Infinity 13:20, 17:00, 21:00; Orbit 14:10, 18:00.
 

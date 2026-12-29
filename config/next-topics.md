@@ -3,26 +3,28 @@
 Same explainer format. Five for each account, each with its own topic. Nothing here is scheduled.
 
 ## Infinity Web and Apps
+Three about food shops, because those are seen most (see `config/lessons.md`). Two about other owners, so the comparison stays fair.
+
 | Service | Topic |
 |---|---|
-| Website | Two contact pages: which shop would you message? |
-| Website | A customer lands on your page at night: what it answers while you sleep |
-| AI automation | You remember the birthday a day late: a list that reminds you |
-| AI automation | The supplier forgot, because nobody sent the order |
-| Mobile app | The class is full, and you told only half of them |
+| Website | Two menus: one is a blurred photo, one you can read. Which cafe would you pick? |
+| AI automation | One order, sent twice, on the phone and in a message. You cooked it twice |
+| AI automation | How many cakes for tomorrow? The orders are in five chats |
+| Mobile app | The table is free. She got tired of standing and left |
+| Website | The delivery boy calls again: where is your shop? |
 
-## Orbit, second set, with new topics
+## Orbit, first set, with new topics
 Check each one in the Orbit repo before writing. Show only what works there.
 
 | Agent | Topic |
 |---|---|
-| Spark | A free Saturday slot: the offer it will suggest (planned only) |
-| Aria | Two answers to "how much?": which one would make you book? |
-| Orbit | A holiday on Friday: tell Orbit once, and every booking that day is shown |
-| Khata | The rent is due in three days: the reminder before it |
-| Aria | A question in Hindi, late at night |
+| Orbit | You open an hour late on the 1st: say it once |
+| Khata | The same bill, paid twice |
+| Nudge | She says she cannot come. What happens to her slot? |
+| Ledger | She paid half in advance. How much is left? |
+| Vox | Your hands are full and she wants to move her visit. "Coming by the end of January" |
 
-Then the first set (Orbit, Khata, Nudge, Ledger, Vox) comes round again, with new topics. The two sets alternate.
+Then the second set (Spark, Aria, Orbit, Khata, Aria) comes round again, with new topics. The two sets alternate.
 
 Not built in Orbit when checked on 26 December: messages to customers who have stopped visiting. Do not show it.
 
