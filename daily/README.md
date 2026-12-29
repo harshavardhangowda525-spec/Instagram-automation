@@ -4,12 +4,13 @@ Ten new reels a day, made in the cloud: five for Infinity Web and Apps, five for
 
 On 26 December they said not to wait for them: "It should go out even when I'm not available." So the run never asks a question and never uses a step that needs an approval. `.claude/settings.json` allows the steps it uses. If a step is refused, leave it out, finish the rest, and say so in the summary. The reviews, `config/facts.md` and the check against double posting still apply every day.
 
-**Format from 30 December 2026: `video/night/`, "Your shop sleeps".** On 29 December the owner turned down the first promo style (`video/promo/`): small words, a floating object, flat screens, "normal stuff". Do not use it and do not post its ten films. The sample in `video/night/` is the standard to meet:
+**Format from 30 December 2026: `video/night/`, "Your shop sleeps".** On 29 December the owner turned down the first promo style (`video/promo/`): small words, a floating object, flat screens, "normal stuff". Do not use it and do not post its ten films. The sample in `video/night/` was approved the same evening ("This is what I was expecting") and is the standard to meet:
 - One small story per reel, about one owner, from problem to result. Not a list of features.
 - Each word fills the width of the screen. A word acts out its meaning ("sleeps" sags, "open" is a neon sign).
 - The object causes everything: it stamps words out, breaks the background, knocks one screen into the next.
 - Large, detailed screens with something to tap, and numbers that roll.
 - Real motion blur (`daily/night.sh`), and every sound on the moment it is seen (`times.ts`).
+- **The ending always offers the thing just shown** (the owner asked for this on 29 December): name, then "Want something like this for your business? We build it. Just message us the word ...", with "Want this for your business?" filling the screen above the button. Use one word per reel that fits its story. Orbit is not launched, so there say "Want this for your business? It is coming soon. Message us the word ... and hear first."
 - The last frame runs into the first.
 Reuse the parts (`Word`, `Hero`, `Sheet`, `Ring`, `Roll`), but give each reel its own story, background and object moves. For a quick look: `npx remotion render video/index.ts night <out> --every-nth-frame=6 --scale=0.35 --muted`. Read `config/growth-plan.md` first: messages matter more than followers.
 
