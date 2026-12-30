@@ -36,3 +36,6 @@ Reuse the parts (`Word`, `Hero`, `Sheet`, `Ring`, `Roll`), but give each reel it
 10. Read the schedule back from Buffer. Refresh the cohort analysis data with new numbers and today's schedule.
 11. Move used topics out of `config/next-topics.md`, run `npm test` and `npm run typecheck`, commit and push.
 12. Tell the owner, in short plain English: what is scheduled and when, what was dropped, how yesterday did, what that taught us, what changed today because of it, and the reason behind each reel in a few words.
+
+## Nothing may touch the edges
+The user saw the first reel of 30 December zoomed in on a phone, with the words cut. Instagram fills tall phones by cutting off the sides, and lays its own buttons and caption over the top, the bottom and the right. So `video/system/safe.tsx` keeps every word and drawing in the middle 80% of the frame, and only backgrounds (`Bleed`) run to the edges. Every new kit must use `Safe` and `Bleed`. After each render, run `daily/phone.sh <film>` and look: it shows the film as a tall phone does, with Instagram's own parts in red. A film with a cut or covered word is not scheduled.

@@ -113,3 +113,7 @@ Opened and read in full on 26 December 2026. These companies sell tools for soci
 | [Instagram on original work](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram), read 29 December | Accounts that mostly repost other people's work are not recommended. | All ours is made from scratch. Keep it so. |
 | [Metricool on getting enquiries](https://metricool.com/instagram-lead-generation/), read 30 December | Use one word per post and put the request in the first lines of the caption. Name one specific problem in the first seconds, and end on which word to send. Answer fast. Posts that only sell did worst. | Each reel has its own word, in the first lines and on the last screen. The story stays about the owner's day. |
 | [Socialinsider statistics 2026](https://www.socialinsider.io/blog/social-media-statistics-2026/), read 30 December | Reels lead in shares and do best for accounts under 5,000 followers. Shares are rising while comments fall. More posts did not bring more engagement. | Make things an owner would send to a friend. |
+
+## 30 December, seen by the user
+- The first reel looked zoomed in and its words were cut on their phone. Words ran to 28 pixels from the edge, and tall phones cut about 100 off each side. Everything now stays in the middle 80%. See "Nothing may touch the edges" in daily/README.md.
+- The reviewer gave the approved sample higher marks than the new reels. The weak part was the opening: words on a blank page. Every reel now shows the owner's problem from the first frame.
