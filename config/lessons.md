@@ -117,3 +117,11 @@ Opened and read in full on 26 December 2026. These companies sell tools for soci
 ## 30 December, seen by the user
 - The first reel looked zoomed in and its words were cut on their phone. Words ran to 28 pixels from the edge, and tall phones cut about 100 off each side. Everything now stays in the middle 80%. See "Nothing may touch the edges" in daily/README.md.
 - The reviewer gave the approved sample higher marks than the new reels. The weak part was the opening: words on a blank page. Every reel now shows the owner's problem from the first frame.
+
+## 30 December, for tomorrow's ten
+The reviewer said the same things about almost every reel. Fix them in the style itself, before writing the new ones:
+- The end card stays still for four seconds or more. Bring the button sooner and end by about 18 seconds.
+- The lower part of the phone and browser screens is empty. Fill it, or make the screen shorter.
+- The 3D object mostly sits on a corner. Let it cause something in every scene.
+- The full first line can be read only at 1.5 seconds. Get there by 1 second.
+- "We build websites, mobile apps and AI automations" is too small on a phone.
