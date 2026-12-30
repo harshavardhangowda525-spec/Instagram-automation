@@ -1,0 +1,38 @@
+/** The tales for 30 December. Taps are in screen pixels, counted from the moment the second title line is said. */
+import type {Tale} from '../spec.ts';
+export const sameSix: Tale = {id: 'sameSix', project: 'orbit', word: 'ARIA', who: 'Aria is the front desk in Orbit', hook: {say: 'Two people. One six o’clock.', lines: ['Two people.', 'One', 'six o’clock.'], act: 'shake'}, wall: {say: 'Who do you send home?', lines: ['Who do', 'you send', 'home?'], drops: 6, hit: 'above'},
+  turn: {say: 'Aria keeps one diary.', lines: ['Aria keeps', 'one diary.'], look: 'slab'},
+  sheets: [{say: 'The first gets six.', title: ['The first', 'gets six'], name: 'kiransalon.example', phone: true, hold: 1.2}, {say: 'The next gets seven.', title: ['The next', 'gets seven'], name: 'kiransalon.example', phone: true, hold: 1.4}, {say: 'Both in one diary.', title: ['Both in', 'one diary'], name: 'Orbit'}],
+  pay: {say: 'And you keep them both.', lines: ['And you', 'keep them both.'], pops: 3}, root: 42};
+export const billTwice: Tale = {id: 'billTwice', project: 'orbit', word: 'KHATA', who: 'Khata does the accounts in Orbit', hook: {say: 'Did I add this bill?', lines: ['Did I add', 'this bill?'], act: 'crumble'}, wall: {say: 'Or did I add it twice?', lines: ['Or did I', 'add it', 'twice?'], drops: 7, hit: 'wipe'},
+  turn: {say: 'You forget. Khata doesn’t.', lines: ['You forget.', 'Khata', 'doesn’t.'], look: 'neon'},
+  sheets: [{say: 'Take a photo.', title: ['Take', 'a photo'], name: 'Khata', phone: true, taps: [[0.45, 540, 1570]], hold: 1.3}, {say: 'It reads the bill.', title: ['It reads', 'the bill'], name: 'Khata'}, {say: 'It checks the old ones.', title: ['It checks', 'the old ones'], name: 'Khata', hold: 1.1}],
+  pay: {say: 'And warns you in time.', lines: ['And warns', 'you in time.'], pops: 1, tap: [0.75, 700, 1650]}};
+export const newPrices: Tale = {id: 'newPrices', project: 'orbit', word: 'ORBIT', who: 'Orbit is the manager of your AI team', hook: {say: 'New prices. Old answers.', lines: ['New', 'prices.', 'Old', 'answers.'], act: 'blur'}, wall: {say: 'And everyone keeps asking.', lines: ['Everyone', 'keeps', 'asking.'], drops: 7, hit: 'front'},
+  turn: {say: 'So say it once.', lines: ['So say it', 'once.'], look: 'slab'},
+  sheets: [{say: 'Tell Orbit the new price.', title: ['Tell Orbit', 'the new price'], name: 'Orbit', taps: [[0.65, 640, 1525]]}, {say: 'Your website chat knows it.', title: ['Your website', 'chat knows it'], name: 'kiransalon.example', phone: true, hold: 1.4}],
+  pay: {say: 'Same answer, every time.', lines: ['Same answer,', 'every time.'], pops: 3}, root: 45};
+export const whoOwes: Tale = {id: 'whoOwes', project: 'orbit', word: 'LEDGER', who: 'Ledger looks after invoices in Orbit', hook: {say: 'You did the work. Who paid?', lines: ['You did', 'the work.', 'Who paid?'], act: 'sink'}, wall: {say: 'It’s all in your head.', lines: ['It’s all', 'in your', 'head.'], drops: 8, hit: 'left'},
+  turn: {say: 'Give it to Ledger.', lines: ['Give it to', 'Ledger.'], look: 'line'},
+  sheets: [{say: 'It makes the invoice.', title: ['It makes', 'the invoice'], name: 'Ledger'}, {say: 'It shows who has not paid.', title: ['It shows who', 'has not paid'], name: 'Ledger'}, {say: 'It writes the reminder.', title: ['It writes', 'the reminder'], name: 'Ledger', phone: true, taps: [[0.65, 560, 1345]]}],
+  pay: {say: 'And you stop chasing.', lines: ['And you', 'stop chasing.'], pops: 3}, root: 41};
+export const wetHands: Tale = {id: 'wetHands', project: 'orbit', word: 'VOX', who: 'Vox will answer the phone in Orbit', hook: {say: 'Hands full. Phone ringing.', lines: ['Hands full.', 'Phone', 'ringing.'], act: 'shake'}, wall: {say: 'One more missed call.', lines: ['One more', 'missed', 'call.'], drops: 8, hit: 'left'},
+  turn: {say: 'Soon, Vox picks up.', lines: ['Soon, Vox', 'picks up.'], look: 'neon'},
+  sheets: [{say: 'It talks to the caller.', title: ['It talks', 'to the caller'], name: 'Vox', phone: true, hold: 1.2}, {say: 'It finds a free time.', title: ['It finds', 'a free time'], name: 'Vox', taps: [[0.5, 850, 1430]]}, {say: 'It tells you what happened.', title: ['It tells you', 'what happened'], name: 'Vox'}],
+  pay: {say: 'And you keep working.', lines: ['And you', 'keep working.'], pops: 2}, soon: {say: 'Want this for your business? Coming by the end of January.', line: 'Vox. Coming by the end of January'}, root: 44};
+export const orderTwice: Tale = {id: 'orderTwice', project: 'website', word: 'ORDER', hook: {say: 'She ordered one. You made two.', lines: ['She ordered', 'one.', 'You made', 'two.'], act: 'double'}, wall: {say: 'Too many messages.', lines: ['Too many', 'messages.'], drops: 8, hit: 'front'},
+  turn: {say: 'So let AI sort them.', lines: ['So let AI', 'sort them.'], look: 'slab'},
+  sheets: [{say: 'It reads every message.', title: ['It reads', 'every message'], name: 'Meena’s Kitchen', phone: true, hold: 1.2}, {say: 'It spots the double.', title: ['It spots', 'the double'], name: 'Meena’s Kitchen', hold: 1.1}, {say: 'It keeps one list.', title: ['It keeps', 'one list'], name: 'Meena’s Kitchen'}],
+  pay: {say: 'So you cook it once.', lines: ['So you cook', 'it once.'], pops: 2}};
+export const twoMenus: Tale = {id: 'twoMenus', project: 'website', word: 'MENU', hook: {say: 'Can you read this menu?', lines: ['Can you', 'read this', 'menu?'], act: 'blur'}, wall: {say: 'They zoom. They squint. They leave.', lines: ['They zoom.', 'They squint.', 'They leave.'], drops: 3, hit: 'wipe'},
+  turn: {say: 'Show it like this.', lines: ['Show it', 'like this.'], look: 'neon'},
+  sheets: [{say: 'Your dishes, big and clear.', title: ['Your dishes,', 'big and clear'], name: 'annatiffins.example'}, {say: 'Your prices, on every phone.', title: ['Your prices,', 'on every phone'], name: 'annatiffins.example', phone: true, taps: [[0.6, 340, 1090]]}],
+  pay: {say: 'Now they know what they want.', lines: ['Now they know', 'what they want.'], pops: 1, tap: [0.7, 820, 1590]}, root: 45};
+export const whereShop: Tale = {id: 'whereShop', project: 'website', word: 'MAP', hook: {say: 'Hello? Where is your shop?', lines: ['Hello?', 'Where is', 'your shop?'], act: 'shake'}, wall: {say: 'Left? Right? Near what?', lines: ['Left?', 'Right?', 'Near what?'], drops: 7, hit: 'left'},
+  turn: {say: 'Just send one link.', lines: ['Just send', 'one link.'], look: 'line'},
+  sheets: [{say: 'It shows the way.', title: ['It shows', 'the way'], name: 'ranistores.example', hold: 1.2}, {say: 'It shows your timings.', title: ['It shows', 'your timings'], name: 'ranistores.example'}, {say: 'It shows your front door.', title: ['It shows your', 'front door'], name: 'ranistores.example', phone: true, taps: [[0.6, 560, 1575]]}],
+  pay: {say: 'And they walk straight in.', lines: ['And they walk', 'straight in.'], pops: 2}, root: 40};
+export const tableFree: Tale = {id: 'tableFree', project: 'website', word: 'TABLE', hook: {say: 'Your table was free. She left.', lines: ['Your table', 'was free.', 'She left.'], act: 'leave'}, wall: {say: 'Because nobody told her.', lines: ['Because', 'nobody', 'told her.'], drops: 6, hit: 'above'},
+  turn: {say: 'So give them an app.', lines: ['So give them', 'an app.'], look: 'slab'},
+  sheets: [{say: 'They join the line.', title: ['They join', 'the line'], name: 'Garden Cafe', phone: true, taps: [[0.55, 560, 1500]]}, {say: 'They watch their turn.', title: ['They watch', 'their turn'], name: 'Garden Cafe', phone: true, hold: 1.2}, {say: 'They get a ping.', title: ['They get', 'a ping'], name: 'Garden Cafe', phone: true}],
+  pay: {say: 'And your table is full.', lines: ['And your', 'table is full.'], pops: 3}, root: 43};

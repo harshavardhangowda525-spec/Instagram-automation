@@ -15,6 +15,9 @@ import {twoMenus} from './promo/films';
 import {promoSeconds} from './promo/spec';
 import {Night} from './night/Night';
 import {T as NIGHT} from './night/times';
+import {Tale, type TaleProps} from './tale/Tale';
+import {sameSix} from './tale/days/2026-12-30';
+import {cues} from './tale/spec';
 import {Catalogue} from './scenes/catalogue';
 
 export const Root: React.FC = () => (
@@ -26,6 +29,7 @@ export const Root: React.FC = () => (
     <Composition id="promo" component={PromoFilm} defaultProps={{film: twoMenus} as PromoProps} durationInFrames={540} fps={FPS} width={1080} height={1920} calculateMetadata={({props}) => ({durationInFrames: Math.round(promoSeconds(props.film) * FPS)})} />
     <Composition id="night" component={Night} defaultProps={{} as {sound?: string}} durationInFrames={Math.round(NIGHT.total * 30)} fps={30} width={1080} height={1920} />
     <Composition id="night-blur" component={Night} defaultProps={{} as {sound?: string}} durationInFrames={Math.round(NIGHT.total * 150)} fps={150} width={1080} height={1920} />
+    {[30, 150].map((f) => <Composition key={f} id={f === 30 ? 'tale' : 'tale-blur'} component={Tale} defaultProps={{film: sameSix, voice: []} as TaleProps} durationInFrames={600} fps={f} width={1080} height={1920} calculateMetadata={({props}) => ({durationInFrames: props.voice.length ? Math.round(cues(props.film, props.voice).total * f) : 600})} />)}
     <Catalogue />
   </>
 );

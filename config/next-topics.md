@@ -1,32 +1,29 @@
 # Topics for the next reels
 
-Same explainer format. Five for each account, each with its own topic. Nothing here is scheduled.
+The style is `video/tale/` (see `daily/README.md`). Five for each account, each with its own story and its own word. Nothing here is scheduled. Pick after reading the results.
 
 ## Infinity Web and Apps
-Three about food shops, because those are seen most (see `config/lessons.md`). Two about other owners, so the comparison stays fair.
+Three about food shops, two about other owners, so the comparison stays fair.
 
 | Service | Topic |
 |---|---|
-| Website | Two menus: one is a blurred photo, one you can read. Which cafe would you pick? |
-| AI automation | One order, sent twice, on the phone and in a message. You cooked it twice |
 | AI automation | How many cakes for tomorrow? The orders are in five chats |
-| Mobile app | The table is free. She got tired of standing and left |
-| Website | The delivery boy calls again: where is your shop? |
+| Website | The customer asks the price of the same thing twenty times |
+| Mobile app | Lunch rush: everybody shouts the order at once |
+| AI automation | The enquiry came on Sunday. You replied on Tuesday |
+| Mobile app | She came nine times. The paper card is lost |
 
-## Orbit, first set, with new topics
+## Orbit, second set
 Check each one in the Orbit repo before writing. Show only what works there.
 
 | Agent | Topic |
 |---|---|
-| Orbit | You open an hour late on the 1st: say it once |
-| Khata | The same bill, paid twice |
-| Nudge | She says she cannot come. What happens to her slot? |
-| Ledger | She paid half in advance. How much is left? |
-| Vox | Your hands are full and she wants to move her visit. "Coming by the end of January" |
+| Spark | An empty afternoon and no offer. Planned only: say it is not built yet |
+| Nudge | She can't come today. Tell it again so it is clear what Nudge does |
+| Orbit | What happened today? One message in the evening |
+| Khata | The month's report from a shoebox of bills |
+| Aria | A question at night, answered on your website |
 
-Then the second set (Spark, Aria, Orbit, Khata, Aria) comes round again, with new topics. The two sets alternate.
+Then the first set (Orbit, Khata, Nudge, Ledger, Vox) comes round again, with new topics.
 
-Not built in Orbit when checked on 26 December: messages to customers who have stopped visiting. Do not show it.
-
-## Openings and length
-Follow `config/lessons.md`. Used so far: see the files in `video/explain/days/`.
+Not built in Orbit when checked on 26 December: messages to customers who have stopped visiting. Do not show it. Checked on 29 December: invoices cannot take a part payment, and one day's opening time cannot be changed by itself.

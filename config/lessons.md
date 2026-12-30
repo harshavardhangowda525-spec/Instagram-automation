@@ -51,6 +51,14 @@ A conclusion needs at least five reels on each side, on the same account, each c
 | The Kannada call reel on Orbit was seen by nobody. The one before it did well for Orbit. | Two reels, opposite results | The language is not the reason by itself. Hindi today is the third try. |
 | Orbit's five were seen by almost nobody, whatever the topic or opening. | Three days running | The account is too new or too small for the topic to show. Tell the owner: ask people they know to follow it, and reply to comments by hand. |
 
+### Read on 30 December, about the reels of 29 December (half a day old)
+| What we saw | How sure | What we do |
+|---|---|---|
+| "No flour this morning" was the most seen, well ahead of the rest. It is a kitchen again. The forgotten birthday came second. | Two reels, one day | Three food stories on Infinity today. |
+| "Eleven at night, four questions" got our first save. It was a list to try on your own page. | One reel | Try one list to keep, once the new style has its own numbers. |
+| The A or B reel was barely seen, and nobody answered. | Two reels, two accounts | A choice does not lift a reel by itself. Ask one easy question in the caption instead. |
+| Orbit is still seen by almost nobody. The few who came did leave likes. | Five days | The account needs its first real followers. The topic is not the cause. |
+
 ### New format from 30 December
 The owner sent a reference reel and asked for that style in our own context. **The first try, in `video/promo/`, was turned down the same evening ("normal stuff") and is not to be posted. The new sample, `video/night/`, was approved; its rules are in `daily/README.md`.** What the first try had: big words, our own 3D object on every cut, three product screens, a tap and a result, an ending with one word to send. The aim is messages first, comments second, followers third. The plan to 31 January is in `config/growth-plan.md`.
 
@@ -103,3 +111,5 @@ Opened and read in full on 26 December 2026. These companies sell tools for soci
 | [Socialinsider on strangers](https://www.socialinsider.io/blog/how-to-reach-non-followers-on-instagram/), read 29 December | Hashtags give context, not reach. | Stay at two. |
 | [Socialinsider on when views come](https://www.socialinsider.io/blog/how-long-does-it-take-for-reels-to-get-views/), read 29 December | Most views come in the first five days. | Keep judging after three days, and look again at five. |
 | [Instagram on original work](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram), read 29 December | Accounts that mostly repost other people's work are not recommended. | All ours is made from scratch. Keep it so. |
+| [Metricool on getting enquiries](https://metricool.com/instagram-lead-generation/), read 30 December | Use one word per post and put the request in the first lines of the caption. Name one specific problem in the first seconds, and end on which word to send. Answer fast. Posts that only sell did worst. | Each reel has its own word, in the first lines and on the last screen. The story stays about the owner's day. |
+| [Socialinsider statistics 2026](https://www.socialinsider.io/blog/social-media-statistics-2026/), read 30 December | Reels lead in shares and do best for accounts under 5,000 followers. Shares are rising while comments fall. More posts did not bring more engagement. | Make things an owner would send to a friend. |
