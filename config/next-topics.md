@@ -3,6 +3,8 @@
 The style is `video/tale/` (see `daily/README.md`). Five for each account, each with its own story and its own word. Nothing here is scheduled. Pick after reading the results.
 
 ## Infinity Web and Apps
+Read `config/lessons.md` first: every word stays inside the part all phones show.
+
 Three about food shops, two about other owners, so the comparison stays fair.
 
 | Service | Topic |
