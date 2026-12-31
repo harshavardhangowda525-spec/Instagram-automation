@@ -11,7 +11,7 @@ import type {Cues} from './spec';
 export type SheetP = {t: number; /** Seconds since the screen came up. */ u: number; taps: number[]};
 export type Item = {x: number; y: number; w: number; r: number; from?: 'top' | 'left' | 'right' | 'bottom'; el: React.ReactNode};
 export type Scene = (p: {t: number; c: Cues}) => React.ReactNode;
-export type Look = {glow: string; grey: string; dark: [string, string, string]; paper: [string, string]; slab: string; slabInk: string; sun?: {x: number; y: number; w: number; from?: number}; wall: {bg: string; veil: string; ink: string; soft: string; items: Item[]; back?: Scene}; sheets: ((p: SheetP) => React.ReactNode)[]; pay: {bg: string; ink: string; back?: Scene; front: Scene}};
+export type Look = {clock?: string; glow: string; grey: string; dark: [string, string, string]; paper: [string, string]; slab: string; slabInk: string; sun?: {x: number; y: number; w: number; from?: number}; wall: {bg: string; veil: string; ink: string; soft: string; items: Item[]; back?: Scene}; sheets: ((p: SheetP) => React.ReactNode)[]; pay: {bg: string; ink: string; back?: Scene; front: Scene}};
 export const GOOD = '#12a06a', BAD = '#e2383f', SOFT = '#837c90', V = '#6a3dff';
 export const pop = (u: number, a: number) => spring(u - a, 2, 0.55), press = (t: number, at = 99) => clamp(1 - Math.abs(t - at) / 0.09);
 export const Page: React.FC<{bg?: string; children: React.ReactNode}> = ({bg = '#f6f3fb', children}) => <div style={{position: 'relative', width: 1000, height: 1500, background: bg, overflow: 'hidden'}}>{children}</div>;

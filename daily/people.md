@@ -8,3 +8,11 @@ The user asked for realistic people, never cartoon ones (31 December 2026).
 - Keep the "example" tag on any scene that gives them a name, and keep Instagram's AI label on.
 - New people are only needed when a story needs someone these eight cannot play. Then add a line to `WHO` in `daily/people/people.py` (at the end, so the others keep their faces) and follow the steps at its top. Cut each picture out with `node cut.cjs <in>:<out>` in a folder where `@imgly/background-removal-node` is installed, then run `daily/people/trim.py`. Do not render a film at the same time.
 - What did not work on 31 December: the Figma image maker turned every request into a drawing, and the Vercel one needs a card on the account.
+
+## Before a render, look for these
+
+- No drawn faces anywhere, also not in small places: `Art n="hair"` and `<Chair who>` still draw a cartoon face. Use `Face` or `Person` instead.
+- A person stands with a card, a counter or dark ground in front of the waist. On a bare background the waist fades out, which is fine only near the bottom of the frame.
+- The face matches the moment: `sad` until the problem is solved.
+- Speech bubbles and notes stay clear of the heads.
+- A screen that names a time sets the same `clock` in its look, so the phone's own clock agrees.
