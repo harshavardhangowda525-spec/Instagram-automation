@@ -7,7 +7,7 @@ const serif = (size: number, color: string): React.CSSProperties => ({fontFamily
 export const INK = '#15131c', BLUE = '#1f55ff', GOLD = '#ffab1f';
 export const Tag: React.FC<{dark?: boolean}> = ({dark}) => <span style={{...J(34, dark ? '#fff' : INK, 700), background: dark ? '#ffffff2e' : '#0000000f', borderRadius: 30, padding: '9px 18px', letterSpacing: 0}}>example</span>;
 export const Pointer: React.FC<{t: number; from: number; taps: [number, number, number][]}> = ({t, from, taps}) => {
-  if (t < from) return null; let x = taps[0][1] + 420, y = taps[0][2] + 620, a = from; for (const [at, tx, ty] of taps) { const p = ease.inOut(seg(t, Math.max(a, at - 0.42), at - 0.04)); x = lerp(x, tx, p); y = lerp(y, ty, p); a = at + 0.06; }
+  if (t < from) return null; let x = taps[0][1] + 170, y = taps[0][2] + 620, a = from; for (const [at, tx, ty] of taps) { const p = ease.inOut(seg(t, Math.max(a, at - 0.42), at - 0.04)); x = lerp(x, tx, p); y = lerp(y, ty, p); a = at + 0.06; }
   const d = Math.max(...taps.map(([at]) => clamp(1 - Math.abs(t - at) / 0.08))); return <svg width={132} height={132} viewBox="0 0 24 24" style={{position: 'absolute', left: x - 20, top: y - 10, transform: `scale(${1 - d * 0.26}) rotate(${-d * 8}deg)`, transformOrigin: '18% 10%', filter: 'drop-shadow(0 14px 12px rgba(0,0,0,.4))'}}><path d="M4 2l15 11.5-6.7 1 3.9 7-3 1.6-3.8-7.2L4 20.6z" fill="#15131c" stroke="#fff" strokeWidth={1.5} strokeLinejoin="round" /></svg>; };
 /** The bakery on its street. `day` moves it from night to morning. */
 export const Street: React.FC<{t: number}> = ({t}) => <svg width={1000} height={760} viewBox="0 0 1000 760" style={{display: 'block'}}>
