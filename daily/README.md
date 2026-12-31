@@ -14,6 +14,7 @@ On 26 December they said not to wait for them: "It should go out even when I'm n
 - The last frame runs into the first.
 **Use the kit in `video/tale/`, built on 30 December from the sample.** One file a day in `video/tale/days/<date>.ts` holds each story: the hook and how its last word acts, the wall of the problem and how the object clears it (`front`, `left`, `above`, `wipe`), the answer, three screens with taps, the result, the word to message. `Pictures.tsx` holds its colours, the things that pile up, the screens and the last scene. Every moment comes from the recorded voice.
 - `node scripts/tale-sound.ts <date> [names]` records the voice, mixes the sound and writes `data/work/<name>/props.json`. Run it again after any change to the day file.
+- One pictures file a day (`Pictures31.tsx`), joined up in `looks.ts`.
 - Quick look: `npx remotion render video/index.ts tale <out> --props=data/work/<name>/props.json --every-nth-frame=9 --scale=0.35 --muted`.
 - `daily/tale.sh <name>` renders with motion blur, about four minutes each.
 - Vary the hook act, the way the wall is cleared, the colours and the last scene, so two reels never look the same. Every screen and result carries an "example" tag.
@@ -36,6 +37,9 @@ Reuse the parts (`Word`, `Hero`, `Sheet`, `Ring`, `Roll`), but give each reel it
 10. Read the schedule back from Buffer. Refresh the cohort analysis data with new numbers and today's schedule.
 11. Move used topics out of `config/next-topics.md`, run `npm test` and `npm run typecheck`, commit and push.
 12. Tell the owner, in short plain English: what is scheduled and when, what was dropped, how yesterday did, what that taught us, what changed today because of it, and the reason behind each reel in a few words.
+
+## People look real
+The user asked for this on 31 December: people must look realistic and be easy to see, never cartoon ones. Use `Person` and `Face` from `video/tale/People.tsx`. Read `daily/people.md`.
 
 ## Nothing may touch the edges
 The user saw the first reel of 30 December zoomed in on a phone, with the words cut. Instagram fills tall phones by cutting off the sides, and lays its own buttons and caption over the top, the bottom and the right. So `video/system/safe.tsx` keeps every word and drawing in the middle 80% of the frame, and only backgrounds (`Bleed`) run to the edges. Every new kit must use `Safe` and `Bleed`. After each render, run `daily/phone.sh <film>` and look: it shows the film as a tall phone does, with Instagram's own parts in red. A film with a cut or covered word is not scheduled.

@@ -59,6 +59,17 @@ A conclusion needs at least five reels on each side, on the same account, each c
 | The A or B reel was barely seen, and nobody answered. | Two reels, two accounts | A choice does not lift a reel by itself. Ask one easy question in the caption instead. |
 | Orbit is still seen by almost nobody. The few who came did leave likes. | Five days | The account needs its first real followers. The topic is not the cause. |
 
+### Read on 31 December, about the reels of 30 December (less than a day old)
+| What we saw | How sure | What we do |
+|---|---|---|
+| "Can you read this menu?" is well ahead of the other nine, and close to our best after a few hours. A customer's question, a food shop, and something anyone can check on a phone. | One reel, half a day | Make another "check this on your own phone" reel. "Your website still says 2023" today is one. |
+| The first copy of "Your shop sleeps" came second, although its words were cut. The fixed copy went out late at night and has no numbers yet. | One reel | Compare the two on 2 January. |
+| The three about food shops did not stay together: menu high, order middle, free table low. | Three reels | Food helps, but a visible thing (a menu, a wrong order) beats an idea (a lost customer). |
+| Orbit is still seen by almost nobody, in the new style too. No comments or messages counted yet on either account. | Six days | The style does not fix this. Orbit needs its first real followers from the user. |
+| The user looked at the reels and found the drawn people childish. "Apart from that, everything looks great, perfect." | Their own words | People are now realistic pictures, bigger and easier to see (`daily/people.md`). This changes the look in the middle of the format test, so compare the reels with people and without people on 2 January. |
+| The reviewer marked the same three things on almost every film: a still first second, an ending that does not run into the start, small subtitles. | Eight films | The 3D object now stays above the last words and never covers one. The other two are next. |
+| A tall word with a tail ("Busy") cut into the line below it. | One film, seen on the phone view | The kit now leaves room under such words. |
+
 ### New format from 30 December
 The owner sent a reference reel and asked for that style in our own context. **The first try, in `video/promo/`, was turned down the same evening ("normal stuff") and is not to be posted. The new sample, `video/night/`, was approved; its rules are in `daily/README.md`.** What the first try had: big words, our own 3D object on every cut, three product screens, a tap and a result, an ending with one word to send. The aim is messages first, comments second, followers third. The plan to 31 January is in `config/growth-plan.md`.
 
@@ -122,10 +133,11 @@ Opened and read in full on 26 December 2026. These companies sell tools for soci
 - The first reel looked zoomed in and its words were cut on their phone. Words ran to 28 pixels from the edge, and tall phones cut about 100 off each side. Everything now stays in the middle 80%. See "Nothing may touch the edges" in daily/README.md.
 - The reviewer gave the approved sample higher marks than the new reels. The weak part was the opening: words on a blank page. Every reel now shows the owner's problem from the first frame.
 
-## 30 December, for tomorrow's ten
-The reviewer said the same things about almost every reel. Fix them in the style itself, before writing the new ones:
-- The end card stays still for four seconds or more. Bring the button sooner and end by about 18 seconds.
-- The lower part of the phone and browser screens is empty. Fill it, or make the screen shorter.
-- The 3D object mostly sits on a corner. Let it cause something in every scene.
-- The full first line can be read only at 1.5 seconds. Get there by 1 second.
-- "We build websites, mobile apps and AI automations" is too small on a phone.
+## 31 December, for the next ten
+Done today, from yesterday's list: the button comes sooner and films end by about 19 seconds, the screens are full, the 3D object presses the buttons itself, the first line can be read by about one second. New today: people are realistic pictures.
+
+Still to fix in the style itself:
+- The first second holds still. Let the thing in the opening keep moving.
+- The dark end card does not run into the light opening, so the loop jumps.
+- Subtitles are small on a phone.
+- The three screens in the middle look alike. Let one of them be a person doing the thing, now that people look real.
