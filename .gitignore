@@ -14,3 +14,7 @@ public/audio/explain-*.wav
 public/audio/promo-*.wav
 public/audio/night.wav
 __pycache__/
+
+# Real numbers and the copied library stay out of this public repository
+designs/boards/board.json
+designs/boards/three.*.js
