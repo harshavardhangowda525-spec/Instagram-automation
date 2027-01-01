@@ -1,4 +1,4 @@
-/* The numbers behind all five boards: cohorts of reels, each at the same age. Nothing is guessed: an empty cell says why it is empty. */
+/* The numbers behind the board: cohorts of reels, each at the same age. Nothing is guessed: an empty cell says why it is empty. */
 export const D = await (await fetch('./board.json')).json(), DAY = 864e5, IST = 198e5, AGES = [1, 2, 3, 4, 5, 6, 7];
 export const NAME = {both: 'Both', infinity: 'Infinity', orbit: 'Orbit'};
 export const MEASURE = {reach: ['People reached', 1], views: ['Views', 2], likes: ['Likes', 3], watched: ['Seconds watched', 4]};
@@ -12,7 +12,7 @@ export const BY = {
   who: ['Who it is for', (r) => r.who, (k) => k], kind: ['Opening', (r) => r.kind, (k) => KIND[k] ?? k],
   time: ['Time posted', (r) => TIME.findIndex(([h]) => ((r.at + IST) % DAY) / 36e5 < h), (k) => TIME[k][1]],
 };
-export const S = {b: 'both', by: 'day', m: 'reach', sel: null, age: 2};
+export const S = {b: 'both', by: 'day', m: 'reach', sel: null, rb: 'infinity', rk: 'daily', rd: null};
 export const mean = (a) => { const k = a.filter((x) => x !== null && x !== undefined); return k.length ? k.reduce((p, q) => p + q, 0) / k.length : null; }, total = (a) => { const k = a.filter((x) => x !== null); return k.length ? k.reduce((p, q) => p + q, 0) : null; };
 export const fmt = (v) => (v === null || v === undefined ? '–' : v >= 9.95 || v === 0 ? Math.round(v).toLocaleString('en-IN') : v.toFixed(1));
 export const last = (r, m = S.m) => r.r.at(-1)?.[MEASURE[m][1]] ?? null;

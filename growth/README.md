@@ -11,7 +11,7 @@ It decides what to make and learns from what happened. It is part of the daily r
 4. Write the ideas in `briefs/<date>.json`, then `node growth/cli.ts plan <date> judge`. It refuses faults, a second reader scores the rest blind, and it picks. To judge a rewritten idea again, take out its `marks`.
 5. Make the films from the picked ideas. The word in the brief is the word in the film and the caption. Never use a word twice, since it is what links a message to its reel.
 6. `node growth/cli.ts report daily <data.json> <yesterday> [seen.json]`, and on Monday `report weekly <data.json> <Sunday>`. `seen.json` may hold `worked`, `failed`, `why` and `test` for each brand, from watching the films. They are shown as opinion.
-7. Send `data/growth.json` to the analysis page as `growth.json`.
+7. Send `data/growth.json` to the analysis page as `growth.json`, then make and send `board.json` (`board/README.md`).
 
 ## When the owner tells us about a message
 `node growth/cli.ts lead infinity message 2 SHELF`, then the same with `enquiry`, `qualified`, `demo` or `customer` (with rupees last) as the person moves on. Counts only. Never write a name, a number or what they said. Profile visits and taps, read from the Instagram app: `node growth/cli.ts visits orbit 40 6 2`, with `-` for what is not known. Fetch `data/growth.json` first and send it back after.

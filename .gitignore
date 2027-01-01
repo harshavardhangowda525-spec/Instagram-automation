@@ -16,4 +16,4 @@ public/audio/night.wav
 __pycache__/
 
 # Real numbers stay out of this public repository
-designs/pro/board.json
+board/board.json
