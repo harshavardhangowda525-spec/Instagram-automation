@@ -50,14 +50,14 @@ const paperProblems = (project: Project, d: Draft) => {
   for (const s of steps) if (s.show === 'work' && s.text.some((t) => t.length > 14)) out.push('each service in "work" is at most 14 characters');
   return out;
 };
-const banned: [RegExp, string][] = [
+export const banned: [RegExp, string][] = [
   [/\d\s*%|\bper ?cent\b/i, 'a percentage (no saved source)'], [/\b\d[\d,]*\s*\+|\b\d[\d,.]*\s*(?:k|lakhs?|crores?|thousand|million|clients|customers|users|businesses|owners|shops|clinics)\b/i, 'a number of people or businesses'],
   [/\bout of \d|\b(?:studies|surveys?|research|statistics)\b/i, 'a statistic'], [/\btestimonials?\b|\breviews? (?:from|by|say)|\bour (?:clients|customers) (?:say|love|trust)|\btrusted by\b/i, 'a testimonial or client claim'],
   [/\bguarantee[ds]?\b|\b100\b|#\s?1\b|\bno\.? ?1\b|\bnumber one\b|\bbest in\b/i, 'a guarantee or "best" claim'], [/\bdiscount|\boffer ends|\blimited (?:time|slots|offer)|\bfree (?:website|domain|hosting|trial)|\bonly \d+ (?:left|slots)/i, 'a discount or false urgency'],
   [/\b(?:rank(?:s|ed|ing)?|top of google|first page)\b/i, 'a search-ranking promise'], [/\b(?:double|triple|2x|3x|10x|more sales|more bookings|more revenue)\b/i, 'a promised result'],
   [/can(?:'|’)?t (?:be found|find you)|cannot be found|invisible (?:on|to) google|not on google/i, 'a claim that a business without a website cannot be found'],
 ];
-const orbitBanned: [RegExp, string][] = [
+export const orbitBanned: [RegExp, string][] = [
   [/\bwhats ?app|\bsms\b|\bgoogle calendar|\brazorpay|\bgmail|\bmessenger\b|\boutlook\b|\bphone calls?\b/i, 'a channel Orbit does not have working yet'], [/\bavailable now|\bout now|\blive now|\bsign up\b|\bbuy\b|\btry it (?:now|today)|\bjoin the waitlist|\blaunch(?:es|ing)? (?:on|in|this|next)\b/i, 'something that suggests Orbit has launched or has a date'], [/₹|\bRs\.? ?\d/i, 'a price for Orbit'],
 ];
 /** Every problem found, in plain words. An empty list means the draft may be rendered. */

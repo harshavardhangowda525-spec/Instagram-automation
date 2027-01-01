@@ -1,0 +1,272 @@
+[
+ {
+  "brand": "infinity",
+  "keyword": "website for clinic",
+  "intent": "buy",
+  "audience": "dental",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "dental clinic website",
+  "intent": "buy",
+  "audience": "dental",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "clinic management software",
+  "intent": "compare",
+  "audience": "clinics",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "gym management software",
+  "intent": "compare",
+  "audience": "gyms",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "coaching institute CRM",
+  "intent": "compare",
+  "audience": "education",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "CRM for small business",
+  "intent": "compare",
+  "audience": "enterprises",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "billing software",
+  "intent": "compare",
+  "audience": "enterprises",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "custom software",
+  "intent": "buy",
+  "audience": "enterprises",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "business dashboard",
+  "intent": "compare",
+  "audience": "enterprises",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "website for small business",
+  "intent": "buy",
+  "audience": "small_shops",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "website developer in Bengaluru",
+  "intent": "buy",
+  "audience": "local_services",
+  "local": true,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "web development company Bengaluru",
+  "intent": "buy",
+  "audience": "enterprises",
+  "local": true,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "mobile app for business",
+  "intent": "buy",
+  "audience": "small_shops",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "WhatsApp automation",
+  "intent": "compare",
+  "audience": "small_shops",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "AI automation",
+  "intent": "learn",
+  "audience": "enterprises",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "local SEO",
+  "intent": "learn",
+  "audience": "local_services",
+  "local": true,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "appointment booking system",
+  "intent": "compare",
+  "audience": "dental",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "infinity",
+  "keyword": "physiotherapy clinic software",
+  "intent": "compare",
+  "audience": "physio",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "AI receptionist",
+  "intent": "compare",
+  "audience": "clinics",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "AI receptionist for clinics",
+  "intent": "buy",
+  "audience": "clinics",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "dental receptionist",
+  "intent": "learn",
+  "audience": "dental",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "appointment booking",
+  "intent": "compare",
+  "audience": "appointments",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "appointment reminders",
+  "intent": "compare",
+  "audience": "dental",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "customer support automation",
+  "intent": "compare",
+  "audience": "support",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "business automation",
+  "intent": "learn",
+  "audience": "followups",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "waiting list",
+  "intent": "learn",
+  "audience": "appointments",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "invoice reminders",
+  "intent": "compare",
+  "audience": "followups",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "salon booking",
+  "intent": "compare",
+  "audience": "appointments",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "follow up with leads",
+  "intent": "learn",
+  "audience": "followups",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ },
+ {
+  "brand": "orbit",
+  "keyword": "answer customer questions",
+  "intent": "learn",
+  "audience": "enquiries",
+  "local": false,
+  "basis": "Named in the owner’s brief or seen in this month’s search results",
+  "volume": null
+ }
+]

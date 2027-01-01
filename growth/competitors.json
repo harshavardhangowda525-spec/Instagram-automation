@@ -1,0 +1,214 @@
+{
+ "competitors": [
+  {
+   "id": "callmissed",
+   "name": "CallMissed",
+   "brand": "orbit",
+   "offers": [
+    "AI receptionist for clinics"
+   ],
+   "positioning": "First answer for calls that would be missed",
+   "topics": [
+    "Lost patient enquiries",
+    "Privacy consent",
+    "Costs in rupees"
+   ],
+   "formats": [
+    "Long guides"
+   ],
+   "engagement": null,
+   "url": "https://www.callmissed.com/solutions/healthcare",
+   "date": "2027-01-01",
+   "seen": "search",
+   "gap": "Long reading. Little that shows one real conversation."
+  },
+  {
+   "id": "pluxo",
+   "name": "Pluxo",
+   "brand": "orbit",
+   "offers": [
+    "AI front desk for Indian clinics"
+   ],
+   "positioning": "Live within 48 hours",
+   "topics": [
+    "Calling back no-shows"
+   ],
+   "formats": [
+    "Product page"
+   ],
+   "engagement": null,
+   "url": "https://peerlist.io/prabeshgoyal/project/pluxo--ai-front-desk-for-clinics-in-india",
+   "date": "2027-01-01",
+   "seen": "search",
+   "gap": "Sells speed. Does not show what happens when it is unsure."
+  },
+  {
+   "id": "carevoice",
+   "name": "CareVoice AI",
+   "brand": "orbit",
+   "offers": [
+    "Voice receptionist in Hindi and English"
+   ],
+   "positioning": "Big numbers about saved visits",
+   "topics": [
+    "Missed calls"
+   ],
+   "formats": [
+    "Demo call on the page"
+   ],
+   "engagement": null,
+   "url": "https://carevoice.duckdns.org/",
+   "date": "2027-01-01",
+   "seen": "search",
+   "gap": "The demo is good. The numbers have no source."
+  },
+  {
+   "id": "zenoti",
+   "name": "Zenoti",
+   "brand": "orbit",
+   "offers": [
+    "AI receptionist inside salon software"
+   ],
+   "positioning": "For bigger salon and spa groups",
+   "topics": [
+    "Missed calls turned into bookings"
+   ],
+   "formats": [
+    "Product page"
+   ],
+   "engagement": null,
+   "url": "https://zenoti.com/platform/ai-receptionist",
+   "date": "2027-01-01",
+   "seen": "search",
+   "gap": "Made for chains, not for a shop with two chairs."
+  },
+  {
+   "id": "agastyaone",
+   "name": "AgastyaOne",
+   "brand": "infinity",
+   "offers": [
+    "Dental websites",
+    "Dental CRM",
+    "Appointment booking"
+   ],
+   "positioning": "Digital partner for dental clinics",
+   "topics": [
+    "Clinic growth"
+   ],
+   "formats": [
+    "Directory profile"
+   ],
+   "engagement": null,
+   "url": "https://clutch.co/profile/agastyaone",
+   "date": "2027-01-01",
+   "seen": "search",
+   "gap": "The closest rival for dentists. No small free first step was seen."
+  },
+  {
+   "id": "digital24x7",
+   "name": "Digital 24x7",
+   "brand": "infinity",
+   "offers": [
+    "Websites",
+    "CRM",
+    "Billing software"
+   ],
+   "positioning": "A long list of services with prices",
+   "topics": [
+    "Price lists"
+   ],
+   "formats": [
+    "Marketplace listing"
+   ],
+   "engagement": null,
+   "url": "https://m.indiamart.com/digitalbengaluru/software-development-services.html",
+   "date": "2027-01-01",
+   "seen": "search",
+   "gap": "Lists services. Never explains which problem each one solves."
+  },
+  {
+   "id": "studiohappens",
+   "name": "Studio Happens",
+   "brand": "infinity",
+   "offers": [
+    "Custom software",
+    "Gym member platform"
+   ],
+   "positioning": "Shows price ranges for custom work",
+   "topics": [
+    "What software costs"
+   ],
+   "formats": [
+    "Website"
+   ],
+   "engagement": null,
+   "url": "https://studiohappens.vercel.app/services/software",
+   "date": "2027-01-01",
+   "seen": "search",
+   "gap": "Open about price. Not seen speaking to one trade at a time."
+  },
+  {
+   "id": "easygym",
+   "name": "Easy Gym Software",
+   "brand": "infinity",
+   "offers": [
+    "Ready-made gym software"
+   ],
+   "positioning": "One product for every gym",
+   "topics": [
+    "Renewals",
+    "Attendance"
+   ],
+   "formats": [
+    "Blog"
+   ],
+   "engagement": null,
+   "url": "https://easygymsoftware.com/india",
+   "date": "2027-01-01",
+   "seen": "search",
+   "gap": "Ready-made only. Gyms with their own way of working must change it."
+  }
+ ],
+ "report": {
+  "orbit": {
+   "discussing": [
+    "Missed calls",
+    "Hindi and English voices",
+    "Fast set-up"
+   ],
+   "interest": [
+    "Cost in rupees and patient privacy come up again and again in the guides. That shows what sellers think buyers ask. We could not see what buyers wrote."
+   ],
+   "underserved": [
+    "What the AI does when it does not know",
+    "How a person takes over",
+    "Very small shops"
+   ],
+   "different": [
+    "Show a whole conversation, including the hand-over",
+    "Say plainly what is not ready yet",
+    "No savings numbers without a source"
+   ]
+  },
+  "infinity": {
+   "discussing": [
+    "Long service lists",
+    "Price lists",
+    "CRM and billing together"
+   ],
+   "interest": [
+    "Price comes up in most listings"
+   ],
+   "underserved": [
+    "How to choose: what to ask before paying",
+    "Physiotherapists and coaching centres",
+    "What happens after the site is live"
+   ],
+   "different": [
+    "One trade and one problem per reel",
+    "A free first look at their website as the small first step",
+    "Explain the problem before the software"
+   ]
+  }
+ }
+}

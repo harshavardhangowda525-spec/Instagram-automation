@@ -1,0 +1,156 @@
+{
+ "weights": {
+  "relevance": 0.2,
+  "intent": 0.2,
+  "originality": 0.15,
+  "value": 0.15,
+  "share": 0.1,
+  "brand": 0.1,
+  "conversion": 0.1
+ },
+ "outcome": {
+  "shares": 0.3,
+  "saves": 0.2,
+  "comments": 0.25,
+  "watched": 0.15,
+  "reach": 0.1
+ },
+ "limits": {
+  "perBrand": 5,
+  "perAudience": 2,
+  "perCategory": 2,
+  "perObjective": 2,
+  "minScore": 65,
+  "minOriginality": 55,
+  "tooAlike": 0.7,
+  "minPosts": 5,
+  "minAgeDays": 3,
+  "step": 0.1,
+  "low": 0.7,
+  "high": 1.3,
+  "restDays": 7,
+  "leadsToSteer": 10
+ },
+ "locked": {
+  "case_study": "needs a real client who agreed in writing",
+  "testimonial": "needs a real customer’s own words and their yes",
+  "founder": "needs the owner on camera or their own voice"
+ },
+ "objectives": {
+  "infinity": {
+   "consultation": {
+    "say": "Ask for a talk about a website",
+    "funnel": "decision"
+   },
+   "crm_demo": {
+    "say": "Ask to see how a CRM would work for them",
+    "funnel": "decision"
+   },
+   "billing_demo": {
+    "say": "Ask to see how billing software would work for them",
+    "funnel": "decision"
+   },
+   "audit": {
+    "say": "Ask for a free website audit",
+    "funnel": "consideration"
+   },
+   "custom": {
+    "say": "Ask about software made for them",
+    "funnel": "consideration"
+   },
+   "automation": {
+    "say": "Ask about an automation, WhatsApp included",
+    "funnel": "consideration"
+   },
+   "app": {
+    "say": "Ask about a mobile app",
+    "funnel": "consideration"
+   }
+  },
+  "orbit": {
+   "demo": {
+    "say": "Ask to see the AI receptionist answer",
+    "funnel": "decision"
+   },
+   "booking": {
+    "say": "Ask to see the booking work",
+    "funnel": "consideration"
+   },
+   "assessment": {
+    "say": "Ask which daily jobs could be handed over",
+    "funnel": "consideration"
+   },
+   "early": {
+    "say": "Ask to hear first when it opens",
+    "funnel": "awareness"
+   }
+  }
+ },
+ "prefs": {
+  "infinity": {
+   "category": {
+    "educational": 1,
+    "problem": 1,
+    "demo": 1,
+    "case_study": 1,
+    "testimonial": 1,
+    "comparison": 1,
+    "founder": 1,
+    "insight": 1,
+    "promotional": 1,
+    "conversion": 1
+   },
+   "audience": {
+    "dental": 1,
+    "physio": 1,
+    "clinics": 1,
+    "gyms": 1,
+    "education": 1,
+    "small_shops": 1,
+    "local_services": 1,
+    "enterprises": 1
+   },
+   "hook": {
+    "problem": 1,
+    "curiosity": 1,
+    "contrarian": 1,
+    "educational": 1,
+    "demonstration": 1,
+    "emotional": 1,
+    "direct": 1
+   }
+  },
+  "orbit": {
+   "category": {
+    "educational": 1,
+    "problem": 1,
+    "demo": 1,
+    "case_study": 1,
+    "testimonial": 1,
+    "comparison": 1,
+    "founder": 1,
+    "insight": 1,
+    "promotional": 1,
+    "conversion": 1
+   },
+   "audience": {
+    "dental": 1,
+    "physio": 1,
+    "clinics": 1,
+    "appointments": 1,
+    "support": 1,
+    "enquiries": 1,
+    "followups": 1
+   },
+   "hook": {
+    "problem": 1,
+    "curiosity": 1,
+    "contrarian": 1,
+    "educational": 1,
+    "demonstration": 1,
+    "emotional": 1,
+    "direct": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "watch": [
+  {
+   "id": "clinics",
+   "query": "problems clinic owners India front desk appointments billing",
+   "every": 7,
+   "last": "2027-01-01"
+  },
+  {
+   "id": "gyms",
+   "query": "gym owners India membership renewal problems",
+   "every": 14,
+   "last": "2027-01-01"
+  },
+  {
+   "id": "education",
+   "query": "coaching institute admission enquiry follow up India",
+   "every": 14,
+   "last": "2027-01-01"
+  },
+  {
+   "id": "ai-desk",
+   "query": "AI receptionist India clinics new launch",
+   "every": 7,
+   "last": "2027-01-01"
+  },
+  {
+   "id": "agencies",
+   "query": "Bengaluru web development CRM billing software agency offer",
+   "every": 14,
+   "last": "2027-01-01"
+  },
+  {
+   "id": "whatsapp",
+   "query": "WhatsApp Business India pricing rule change",
+   "every": 7,
+   "last": "2027-01-01"
+  },
+  {
+   "id": "tax",
+   "query": "GST e-invoicing billing software change India",
+   "every": 14,
+   "last": "2027-01-01"
+  },
+  {
+   "id": "instagram",
+   "query": "Instagram reels change small business official",
+   "every": 7,
+   "last": "2027-01-01"
+  },
+  {
+   "id": "ai-tools",
+   "query": "AI automation small business India new",
+   "every": 7,
+   "last": null
+  },
+  {
+   "id": "bengaluru",
+   "query": "Bengaluru small business news grants events",
+   "every": 14,
+   "last": null
+  },
+  {
+   "id": "questions",
+   "query": "small business owner India asks website CRM cost question",
+   "every": 14,
+   "last": "2027-01-01"
+  },
+  {
+   "id": "salon",
+   "query": "salon owners India no show booking problem",
+   "every": 14,
+   "last": null
+  }
+ ],
+ "findings": [
+  {
+   "id": "wa-cost",
+   "topic": "WhatsApp now charges for automatic replies",
+   "brands": [
+    "infinity",
+    "orbit"
+   ],
+   "audience": "small_shops",
+   "kind": "development",
+   "says": "Reported: since 1 October 2026 the paid WhatsApp Business API charges for service messages in India after 1,000 free ones a month per number. The free phone app is a different thing. Meta’s own price page was not opened.",
+   "source": "Business Standard",
+   "url": "https://www.business-standard.com/world-news/whatsapp-business-pricing-changes-from-today-what-indian-firms-should-know-126100100165_1.html",
+   "date": "2027-01-01",
+   "seen": "search",
+   "vendor": false,
+   "hypothesis": "Owners with an automatic reply may be paying for chatter.",
+   "angle": "Count which automatic replies really help",
+   "relevance": 78,
+   "goodUntil": "2027-02-15"
+  },
+  {
+   "id": "wa-2027",
+   "topic": "New WhatsApp prices from 1 January 2027",
+   "brands": [
+    "infinity"
+   ],
+   "audience": "small_shops",
+   "kind": "development",
+   "says": "A reseller reports lower message prices for India from 1 January 2027 on the dollar price list.",
+   "source": "YCloud",
+   "url": "https://www.ycloud.com/blog/whatsapp-api-message-pricing-update-effective-january-1-2027.md",
+   "date": "2027-01-01",
+   "seen": "search",
+   "vendor": true,
+   "hypothesis": "Owners will ask if automation got cheaper.",
+   "angle": "Ask for the current price before building",
+   "relevance": 60,
+   "goodUntil": "2027-02-15"
+  },
+  {
+   "id": "gst-2027",
+   "topic": "E-invoicing reaches some purchases from January 2027",
+   "brands": [
+    "infinity"
+   ],
+   "audience": "enterprises",
+   "kind": "development",
+   "says": "Reported: e-invoicing extends to reverse-charge purchases and imported services from January 2027. The turnover limit does not change. No official notice was opened, and sources say to confirm it with GSTN.",
+   "source": "Carajput, a chartered accountants’ blog",
+   "url": "https://carajput.com/blog/gst-w-e-f-1-jan-2027-changes-in-e-invoicing-e-way-bill/",
+   "date": "2027-01-01",
+   "seen": "search",
+   "vendor": true,
+   "hypothesis": "Companies with old billing software will have to ask their accountant this month.",
+   "angle": "One question to ask your accountant about your billing software",
+   "relevance": 74,
+   "goodUntil": "2027-02-28"
+  },
+  {
+   "id": "dental-missed",
+   "topic": "Missed dental visits in India",
+   "brands": [
+    "infinity",
+    "orbit"
+   ],
+   "audience": "dental",
+   "kind": "owner_problem",
+   "says": "A study of a children’s dental clinic in Navi Mumbai is summarised as finding that about half of the patients missed appointments, and that a quarter relied on memory.",
+   "source": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6102432",
+   "date": "2027-01-01",
+   "seen": "search",
+   "vendor": false,
+   "hypothesis": "Clinics feel the empty chair but do not count it.",
+   "angle": "The chair nobody sat in, and what a reminder would have said",
+   "relevance": 88,
+   "goodUntil": "2027-07-01"
+  },
+  {
+   "id": "ai-desk-crowded",
+   "topic": "Many sellers offer an AI receptionist to Indian clinics",
+   "brands": [
+    "orbit"
+   ],
+   "audience": "clinics",
+   "kind": "competitor",
+   "says": "Several sellers offer voice and chat receptionists in Hindi and English, with big claims about calls saved and no independent source.",
+   "source": "Search results: CallMissed, Pluxo, CareVoice, Zenoti",
+   "url": "https://www.callmissed.com/blog/ai-receptionist-clinics-stop-losing-patient-enquiries",
+   "date": "2027-01-01",
+   "seen": "search",
+   "vendor": true,
+   "hypothesis": "Owners hear the same promise from everyone and trust none.",
+   "angle": "Show what it does when it does not know the answer",
+   "relevance": 84,
+   "goodUntil": "2027-03-01"
+  },
+  {
+   "id": "gym-renewals",
+   "topic": "Gym renewals slip by unnoticed",
+   "brands": [
+    "infinity"
+   ],
+   "audience": "gyms",
+   "kind": "owner_problem",
+   "says": "Gym software sellers say most Indian gyms have no set way to follow up when a membership ends.",
+   "source": "Goclixy",
+   "url": "https://saas.goclixy.com/blog/gym-membership-renewals-checkin-tracking-india",
+   "date": "2027-01-01",
+   "seen": "search",
+   "vendor": true,
+   "hypothesis": "January joiners are the ones who lapse in spring.",
+   "angle": "The member who left without anybody noticing",
+   "relevance": 80,
+   "goodUntil": "2027-04-01"
+  },
+  {
+   "id": "physio-between",
+   "topic": "What patients do between sessions",
+   "brands": [
+    "infinity",
+    "orbit"
+   ],
+   "audience": "physio",
+   "kind": "gap",
+   "says": "A physiotherapy software seller says clinics cannot see whether patients did their exercises at home, and that booking software does not cover it.",
+   "source": "Physitrack",
+   "url": "https://www.physitrack.com/en-gb/insights/home-exercise-adherence-gap-india",
+   "date": "2027-01-01",
+   "seen": "search",
+   "vendor": true,
+   "hypothesis": "Few agencies talk to physiotherapists about this.",
+   "angle": "Session 4 of 10, and then silence",
+   "relevance": 79,
+   "goodUntil": "2027-07-01"
+  },
+  {
+   "id": "coaching-followup",
+   "topic": "Admission enquiries need quick follow-up",
+   "brands": [
+    "infinity"
+   ],
+   "audience": "education",
+   "kind": "buying_signal",
+   "says": "Many coaching CRMs are sold on fast follow-up. No independent number for response time was found.",
+   "source": "Classpro and others",
+   "url": "https://classpro.in/features/enquiry-and-leads.html",
+   "date": "2027-01-01",
+   "seen": "search",
+   "vendor": true,
+   "hypothesis": "Institutes are already looking for this before the spring admissions.",
+   "angle": "Forty enquiries, and the one you forgot",
+   "relevance": 81,
+   "goodUntil": "2027-05-01"
+  },
+  {
+   "id": "clinic-register",
+   "topic": "How small clinics run today",
+   "brands": [
+    "infinity",
+    "orbit"
+   ],
+   "audience": "clinics",
+   "kind": "question",
+   "says": "A guide says most Indian clinics run on a register, the receptionist’s memory, a prescription pad and a WhatsApp inbox.",
+   "source": "DocIndia",
+   "url": "https://www.docindia.org/guides/what-is-practice-management-software/",
+   "date": "2027-01-01",
+   "seen": "search",
+   "vendor": true,
+   "hypothesis": "Owners will recognise the four places.",
+   "angle": "Four places for one patient",
+   "relevance": 83,
+   "goodUntil": "2027-07-01"
+  },
+  {
+   "id": "crm-prices",
+   "topic": "Bengaluru agencies list CRM and billing at very different prices",
+   "brands": [
+    "infinity"
+   ],
+   "audience": "enterprises",
+   "kind": "local",
+   "says": "Listings show CRM from ₹5,000 a year to ₹35,000 a month. Some may be placeholder prices.",
+   "source": "IndiaMART",
+   "url": "https://m.indiamart.com/synclovis-systems/crm-software.html",
+   "date": "2027-01-01",
+   "seen": "search",
+   "vendor": true,
+   "hypothesis": "Buyers cannot tell what they are paying for.",
+   "angle": "Three questions to ask before you pay for a CRM",
+   "relevance": 82,
+   "goodUntil": "2027-04-01"
+  },
+  {
+   "id": "sends-matter",
+   "topic": "Sends reach strangers",
+   "brands": [
+    "infinity",
+    "orbit"
+   ],
+   "audience": "small_shops",
+   "kind": "social",
+   "says": "Instagram’s head says recent, original posts are favoured and small accounts are tried on strangers.",
+   "source": "Social Media Today",
+   "url": "https://www.socialmediatoday.com/news/instagram-chief-shares-algorithm-insights-and-posting-tips/831326/",
+   "date": "2027-01-01",
+   "seen": "opened",
+   "vendor": false,
+   "hypothesis": "A scene an owner recognises is sent to another owner.",
+   "angle": "Write for two people",
+   "relevance": 75,
+   "goodUntil": "2027-03-01"
+  },
+  {
+   "id": "one-word",
+   "topic": "One word for each post",
+   "brands": [
+    "infinity",
+    "orbit"
+   ],
+   "audience": "small_shops",
+   "kind": "social",
+   "says": "Use one word per post, ask in the first lines, name one specific problem, and answer fast. Posts that only sell did worst.",
+   "source": "Metricool",
+   "url": "https://metricool.com/instagram-lead-generation/",
+   "date": "2026-12-30",
+   "seen": "opened",
+   "vendor": true,
+   "hypothesis": "One word per reel also shows which reel brought the message.",
+   "angle": "Each reel has its own word",
+   "relevance": 85,
+   "goodUntil": "2027-06-01"
+  },
+  {
+   "id": "comment-question",
+   "topic": "Questions bring comments",
+   "brands": [
+    "infinity",
+    "orbit"
+   ],
+   "audience": "small_shops",
+   "kind": "discussion",
+   "says": "In 24 million posts a question went with about 37% more comments.",
+   "source": "Metricool",
+   "url": "https://metricool.com/press-release-instagram-study-2026/",
+   "date": "2026-12-28",
+   "seen": "opened",
+   "vendor": true,
+   "hypothesis": "An easy question about the owner’s own day is answered most.",
+   "angle": "End the caption with one easy question",
+   "relevance": 70,
+   "goodUntil": "2027-06-01"
+  }
+ ]
+}

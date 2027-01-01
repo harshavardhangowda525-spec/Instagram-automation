@@ -1,0 +1,24 @@
+{
+ "changes": [],
+ "proposals": [],
+ "decisions": [
+  {
+   "date": "2027-01-01",
+   "brand": "infinity",
+   "what": "Judge reels by enquiries first. Views come last.",
+   "why": "The owner asked for it on 1 January 2027."
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "orbit",
+   "what": "Judge reels by demo requests first. Views come last.",
+   "why": "The owner asked for it on 1 January 2027."
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "infinity",
+   "what": "At most two reels a day for one audience, food shops included.",
+   "why": "Food reels are seen most, but clinics, gyms and schools are the buyers the owner named. Both get tested."
+  }
+ ]
+}

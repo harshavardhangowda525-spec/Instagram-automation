@@ -1,0 +1,482 @@
+[
+ {
+  "id": "dental",
+  "name": "Dental clinics",
+  "brands": [
+   "infinity",
+   "orbit"
+  ],
+  "problems": [
+   "Patients miss visits and the chair stays empty",
+   "Nobody calls people back when their six-month cleaning is due",
+   "The phone rings while the front desk is with a patient"
+  ],
+  "workflows": [
+   "Appointment book or a shared sheet",
+   "Reminders typed one by one"
+  ],
+  "motives": [
+   "A full day without extra staff",
+   "Looking as careful online as in the chair"
+  ],
+  "objections": [
+   "My receptionist already does this",
+   "Patients prefer to talk to a person"
+  ],
+  "barriers": [
+   "Moving old records",
+   "Staff time to learn"
+  ],
+  "signals": [
+   "Asks about reminders, online booking or a clinic website",
+   "Says the desk misses calls"
+  ],
+  "solutions": {
+   "infinity": [
+    "Clinic website",
+    "Appointment management",
+    "Patient CRM",
+    "Billing software"
+   ],
+   "orbit": [
+    "Aria answers website chat and books",
+    "Nudge reminds",
+    "Ledger makes invoices"
+   ]
+  },
+  "basis": [
+   "dental-missed",
+   "ai-desk-crowded"
+  ]
+ },
+ {
+  "id": "physio",
+  "name": "Physiotherapy clinics",
+  "brands": [
+   "infinity",
+   "orbit"
+  ],
+  "problems": [
+   "Patients stop after a few sessions and nobody notices",
+   "Session packages are counted on paper"
+  ],
+  "workflows": [
+   "Register for sessions",
+   "Exercise sheets sent from a personal phone"
+  ],
+  "motives": [
+   "More people finishing their treatment",
+   "Less counting"
+  ],
+  "objections": [
+   "We are too small for software",
+   "Patients will not use an app"
+  ],
+  "barriers": [
+   "Price, for a one-room clinic"
+  ],
+  "signals": [
+   "Asks how to track sessions or packages"
+  ],
+  "solutions": {
+   "infinity": [
+    "Clinic website",
+    "Session and package tracker",
+    "Mobile app"
+   ],
+   "orbit": [
+    "Booking in website chat",
+    "Nudge follows up"
+   ]
+  },
+  "basis": [
+   "physio-between"
+  ]
+ },
+ {
+  "id": "clinics",
+  "name": "Clinics, hospitals and healthcare",
+  "brands": [
+   "infinity",
+   "orbit"
+  ],
+  "problems": [
+   "The same questions all day: timings, fees, which doctor",
+   "Billing, register and messages live in three places"
+  ],
+  "workflows": [
+   "Register, memory and a message inbox"
+  ],
+  "motives": [
+   "A calm front desk",
+   "Fewer mistakes"
+  ],
+  "objections": [
+   "Is patient data safe?",
+   "Doctors will not change how they work"
+  ],
+  "barriers": [
+   "Privacy rules",
+   "Several people must agree to buy"
+  ],
+  "signals": [
+   "Asks about privacy, several doctors or several branches"
+  ],
+  "solutions": {
+   "infinity": [
+    "Website",
+    "Dashboard",
+    "CRM",
+    "Billing software"
+   ],
+   "orbit": [
+    "Aria answers the usual questions and hands over to a person"
+   ]
+  },
+  "basis": [
+   "clinic-register",
+   "ai-desk-crowded"
+  ]
+ },
+ {
+  "id": "gyms",
+  "name": "Gyms and fitness centres",
+  "brands": [
+   "infinity"
+  ],
+  "problems": [
+   "Memberships run out and nobody follows up",
+   "Trial visitors never hear back"
+  ],
+  "workflows": [
+   "A sheet with end dates",
+   "Reminders from memory"
+  ],
+  "motives": [
+   "Members who stay",
+   "Knowing who has not paid"
+  ],
+  "objections": [
+   "We know all our members",
+   "Another monthly fee"
+  ],
+  "barriers": [
+   "Trainers change often"
+  ],
+  "signals": [
+   "Asks about renewals, attendance or fees due"
+  ],
+  "solutions": {
+   "infinity": [
+    "Member app",
+    "Renewal reminders",
+    "Billing software",
+    "Dashboard"
+   ]
+  },
+  "basis": [
+   "gym-renewals"
+  ]
+ },
+ {
+  "id": "education",
+  "name": "Schools, coaching and training centres",
+  "brands": [
+   "infinity"
+  ],
+  "problems": [
+   "Admission enquiries arrive in five places and are answered late",
+   "Fees are chased by hand"
+  ],
+  "workflows": [
+   "Enquiry notebook",
+   "Calls after class"
+  ],
+  "motives": [
+   "Every enquiry followed up",
+   "Parents who feel informed"
+  ],
+  "objections": [
+   "Admissions come by word of mouth",
+   "Staff already call everyone"
+  ],
+  "barriers": [
+   "Busy only in admission season"
+  ],
+  "signals": [
+   "Asks about enquiry lists, fees or a parent app"
+  ],
+  "solutions": {
+   "infinity": [
+    "Website with an enquiry form",
+    "Admission CRM",
+    "Fee and billing software",
+    "Parent app"
+   ]
+  },
+  "basis": [
+   "coaching-followup"
+  ]
+ },
+ {
+  "id": "small_shops",
+  "name": "Small shops, bakeries, cafes and food makers",
+  "brands": [
+   "infinity"
+  ],
+  "problems": [
+   "Orders get lost between chats, calls and paper",
+   "Nobody knows what is left or who has paid"
+  ],
+  "workflows": [
+   "Notebook, chat and memory"
+  ],
+  "motives": [
+   "No wasted food or lost order",
+   "Evenings free"
+  ],
+  "objections": [
+   "My customers just call",
+   "I cannot spend much"
+  ],
+  "barriers": [
+   "Budget",
+   "Time to set it up"
+  ],
+  "signals": [
+   "Describes an order that went wrong",
+   "Asks the price of a website"
+  ],
+  "solutions": {
+   "infinity": [
+    "Website",
+    "Ordering app",
+    "Billing software",
+    "AI order reading"
+   ]
+  },
+  "basis": [
+   "ours-food",
+   "wa-cost"
+  ]
+ },
+ {
+  "id": "local_services",
+  "name": "Local service providers",
+  "brands": [
+   "infinity"
+  ],
+  "problems": [
+   "Customers cannot tell if they cover the area or what it costs",
+   "Jobs are kept in chat"
+  ],
+  "workflows": [
+   "Phone number on a board",
+   "Jobs in a chat group"
+  ],
+  "motives": [
+   "More calls from nearby",
+   "Fewer wasted trips"
+  ],
+  "objections": [
+   "All my work is by reference"
+  ],
+  "barriers": [
+   "Little time at a desk"
+  ],
+  "signals": [
+   "Asks about appearing in local search or a one-page site"
+  ],
+  "solutions": {
+   "infinity": [
+    "Website",
+    "Local SEO",
+    "Job tracker app"
+   ]
+  },
+  "basis": []
+ },
+ {
+  "id": "enterprises",
+  "name": "Growing companies",
+  "brands": [
+   "infinity"
+  ],
+  "problems": [
+   "Sales, billing and stock do not agree",
+   "The owner waits until month end to know the numbers"
+  ],
+  "workflows": [
+   "Several sheets joined by hand"
+  ],
+  "motives": [
+   "One true number",
+   "Growing without adding office staff"
+  ],
+  "objections": [
+   "We already have software",
+   "Switching is risky"
+  ],
+  "barriers": [
+   "Old data",
+   "Several teams"
+  ],
+  "signals": [
+   "Asks about linking systems, dashboards or custom software"
+  ],
+  "solutions": {
+   "infinity": [
+    "Dashboard",
+    "CRM",
+    "Billing software",
+    "Custom software",
+    "AI integration"
+   ]
+  },
+  "basis": [
+   "gst-2027",
+   "crm-prices"
+  ]
+ },
+ {
+  "id": "appointments",
+  "name": "Salons, studios and other appointment businesses",
+  "brands": [
+   "orbit"
+  ],
+  "problems": [
+   "Double bookings and gaps in the same day",
+   "Cancelled times stay empty"
+  ],
+  "workflows": [
+   "Diary at the counter"
+  ],
+  "motives": [
+   "Full days",
+   "Fewer calls in the middle of work"
+  ],
+  "objections": [
+   "My regulars like to talk to me"
+  ],
+  "barriers": [
+   "Habit: the paper diary"
+  ],
+  "signals": [
+   "Asks about waiting lists or no-shows"
+  ],
+  "solutions": {
+   "orbit": [
+    "Aria books and keeps a waiting list",
+    "Nudge reminds",
+    "Double bookings are stopped"
+   ]
+  },
+  "basis": []
+ },
+ {
+  "id": "support",
+  "name": "Teams that answer customers all day",
+  "brands": [
+   "orbit"
+  ],
+  "problems": [
+   "The same ten questions take the day",
+   "Nobody knows which chat still needs an answer"
+  ],
+  "workflows": [
+   "One shared inbox"
+  ],
+  "motives": [
+   "Fast first answers",
+   "People free for the hard cases"
+  ],
+  "objections": [
+   "Bots make customers angry"
+  ],
+  "barriers": [
+   "Trust in the answers"
+  ],
+  "signals": [
+   "Asks what happens when the AI does not know"
+  ],
+  "solutions": {
+   "orbit": [
+    "Aria answers and hands over to a person",
+    "A daily summary"
+   ]
+  },
+  "basis": [
+   "wa-cost"
+  ]
+ },
+ {
+  "id": "enquiries",
+  "name": "Businesses with many repeated enquiries",
+  "brands": [
+   "orbit"
+  ],
+  "problems": [
+   "Price, timing and address asked again and again",
+   "Enquiries at night wait until morning"
+  ],
+  "workflows": [
+   "Typing the same answer"
+  ],
+  "motives": [
+   "Nobody left waiting"
+  ],
+  "objections": [
+   "It will sound like a robot"
+  ],
+  "barriers": [
+   "Writing down the answers once"
+  ],
+  "signals": [
+   "Asks if it can answer at night"
+  ],
+  "solutions": {
+   "orbit": [
+    "Aria answers website chat at any hour"
+   ]
+  },
+  "basis": [
+   "ai-desk-crowded"
+  ]
+ },
+ {
+  "id": "followups",
+  "name": "Companies that need regular follow-ups",
+  "brands": [
+   "orbit"
+  ],
+  "problems": [
+   "New enquiries go cold",
+   "Invoices stay unpaid because asking is awkward"
+  ],
+  "workflows": [
+   "A list nobody opens"
+  ],
+  "motives": [
+   "Money in on time",
+   "No lost enquiry"
+  ],
+  "objections": [
+   "I do not want to annoy people"
+  ],
+  "barriers": [
+   "Knowing when to stop"
+  ],
+  "signals": [
+   "Asks how often it reminds and how to stop it"
+  ],
+  "solutions": {
+   "orbit": [
+    "Nudge follows up",
+    "Ledger reminds about overdue invoices"
+   ]
+  },
+  "basis": [
+   "dental-missed"
+  ]
+ }
+]

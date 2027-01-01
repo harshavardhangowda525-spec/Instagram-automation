@@ -5,7 +5,7 @@
   "description": "Reel maker for Infinity Web and Apps and Orbit.",
   "type": "module",
   "scripts": {
-    "test": "node --test \"agent/*.test.ts\"",
+    "test": "node --test \"agent/*.test.ts\" \"growth/*.test.ts\"",
     "studio": "remotion studio",
     "reel": "node scripts/render.ts",
     "audio": "node scripts/audio.ts",
