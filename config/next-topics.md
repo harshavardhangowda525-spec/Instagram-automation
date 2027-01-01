@@ -9,10 +9,10 @@ Three about food shops, two about other owners, so the comparison stays fair.
 
 | Service | Topic |
 |---|---|
-| Website | Your best photos are in the phone gallery. Nobody can see them |
-| AI automation | Twelve cake orders, one advance missing. Which one paid? |
-| Mobile app | The tiffin customer is away for four days. Who told the kitchen? |
-| Website | A new shop opened next door. Theirs shows up when people search |
+| Website | The wedding hall: "Is 14 February free?" asked twenty times |
+| Mobile app | The society pool, one key and forty families |
+| AI automation | The same product photo needs a price, a size and a line of text. Two hundred times |
+| Website | The dosa place changed its price. The old one is still online |
 | AI automation | The delivery is late and ten people ask where it is |
 
 ## Orbit, first set again
@@ -20,8 +20,9 @@ Check each one in the Orbit repo before writing. Show only what works there.
 
 | Agent | Topic |
 |---|---|
-| Orbit | You are on leave tomorrow. Tell it once |
-| Khata | A bill photo, and the amounts are read for you |
+| Orbit | One question, one answer: what did we earn this week? |
+| Khata | A supplier's bill, and the amounts are read for you |
+| Aria | "Can I come half an hour later?" |
 | Nudge | The night before: who is coming tomorrow? |
 | Ledger | Bill made at the counter, paid from a link |
 | Vox | The phone rings while the shop is full. Planned only: "Coming by the end of January" |

@@ -70,6 +70,16 @@ A conclusion needs at least five reels on each side, on the same account, each c
 | The reviewer marked the same three things on almost every film: a still first second, an ending that does not run into the start, small subtitles. | Eight films | The 3D object now stays above the last words and never covers one. The other two are next. |
 | A tall word with a tail ("Busy") cut into the line below it. | One film, seen on the phone view | The kit now leaves room under such words. |
 
+### Read on 1 January, about the reels of 30 and 31 December
+| What we saw | How sure | What we do |
+|---|---|---|
+| "Can you read this menu?" is still first of its day. The two copies of "Your shop sleeps", the double thali, the free table and "where is your shop" sit in the middle, close to the paper explainers. | Six reels, two days | The new style is not worse. Judge it on 2 January as planned. |
+| The fixed copy of "Your shop sleeps", sent out at 22:45, was hardly seen. The first copy, at noon, was. | One pair | A second copy of the same film does badly, or the hour does. Never post one twice. |
+| Reels of 31 December have almost no numbers yet. | - | Nothing decided from them. |
+| Orbit is still seen by almost nobody. | Seven days | Not the topic and not the style. It needs real followers. |
+
+**The length test is decided: short stays.** On Infinity, ten short and ten long reels were seen about equally. The short ones were watched for longer, about five seconds against four. Orbit's numbers are too small to count. So every reel stays under about 20 seconds, and length is no longer tested.
+
 ### New format from 30 December
 The owner sent a reference reel and asked for that style in our own context. **The first try, in `video/promo/`, was turned down the same evening ("normal stuff") and is not to be posted. The new sample, `video/night/`, was approved; its rules are in `daily/README.md`.** What the first try had: big words, our own 3D object on every cut, three product screens, a tap and a result, an ending with one word to send. The aim is messages first, comments second, followers third. The plan to 31 January is in `config/growth-plan.md`.
 
@@ -128,6 +138,10 @@ Opened and read in full on 26 December 2026. These companies sell tools for soci
 | [Metricool, Instagram in 2026](https://metricool.com/important-instagram-statistics/), read 31 December | Accounts under 10,000 followers are the likeliest to grow. The first hours shape a post, and asking for a comment can triple comments. | One easy question in every caption. The user should answer comments quickly. |
 | [Buffer on small creators](https://buffer.com/resources/creator-growth-playbook/), read 31 December | Showing up over many weeks, and replying to comments, go with more engagement. | Keep the rhythm. Replies stay with the user. |
 | [Buffer on growing](https://buffer.com/resources/grow-on-instagram/), read 31 December | Joint posts show on both accounts. Keywords in the profile name help search. | A joint post needs the user's yes on the other account, so it is only an idea to offer. |
+
+| [Mosseri's videos, in Social Media Today](https://www.socialmediatoday.com/news/instagram-chief-shares-algorithm-insights-and-posting-tips/831326/), read 1 January | Original and recent posts are favoured. Small accounts are shown to strangers to see how they respond. Look at how people respond, not at total views. | Keep making everything new. Judge by watch time, sends and comments first. |
+| [Buffer on trial reels](https://buffer.com/resources/instagram-trial-reels/), read 1 January | A trial reel goes to strangers first. A business account needs 200 followers for it. They reach fewer people than normal reels. | Not for us yet. |
+| [Metricool, Reels guide](https://metricool.com/instagram-reels-guide/), read 1 January | Watch time first, then sends, then likes. People send what is funny or true, and save steps and lists. Ten reposts in 30 days can take an account out of recommendations. | Small true scenes that make an owner think of a friend. Never repost. |
 
 ## 30 December, seen by the user
 - The first reel looked zoomed in and its words were cut on their phone. Words ran to 28 pixels from the edge, and tall phones cut about 100 off each side. Everything now stays in the middle 80%. See "Nothing may touch the edges" in daily/README.md.

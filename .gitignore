@@ -13,3 +13,4 @@ designs/cohorts/three.*.js
 public/audio/explain-*.wav
 public/audio/promo-*.wav
 public/audio/night.wav
+__pycache__/

@@ -11,7 +11,7 @@ export type Tale = {
   root?: number;
 };
 export const END = {website: {name: 'Infinity Web and Apps.', big: ['Infinity', 'Web and Apps'], does: ['Websites', 'Mobile apps', 'AI automations'], ask: 'Want this for your business? We build it.', line: ['We build websites, mobile', 'apps and AI automations.'], msg: (w: string) => `Message us ${w}.`, button: (w: string) => `Message “${w}” to start`},
-  orbit: {name: 'Orbit. Your AI team.', big: ['Orbit', 'Your AI team'], does: ['Answers customers', 'Takes bookings', 'Sends reminders', 'Keeps the books'], ask: 'Want this for your business? Coming soon.', line: ['Coming soon.', 'Follow @orbit_ai_bingo'], msg: (w: string) => `Message ${w}, and hear first.`, button: (w: string) => `Message “${w}”, hear first`}} as const;
+  orbit: {name: 'Orbit. Your AI team.', big: ['Orbit', 'Your AI team'], does: ['Answers customers', 'Takes bookings', 'Sends reminders', 'Keeps the books'], ask: 'Want this for your business? Coming soon.', line: ['Not launched yet.', 'Coming soon.'], msg: (w: string) => `Message ${w}, and hear first.`, button: (w: string) => `Message “${w}”, hear first`}} as const;
 export const lines = (f: Tale) => { const e = END[f.project]; return [f.hook.say, f.wall.say, f.turn.say, ...f.sheets.map((s) => s.say), f.pay.say, e.name, f.soon?.say ?? e.ask, e.msg(f.word)]; };
 export type Voice = {seconds: number; words: number[]; speak: string}[];
 const plain = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}₹]/gu, '');

@@ -9,6 +9,13 @@ The user asked for realistic people, never cartoon ones (31 December 2026).
 - New people are only needed when a story needs someone these eight cannot play. Then add a line to `WHO` in `daily/people/people.py` (at the end, so the others keep their faces) and follow the steps at its top. Cut each picture out with `node cut.cjs <in>:<out>` in a folder where `@imgly/background-removal-node` is installed, then run `daily/people/trim.py`. Do not render a film at the same time.
 - What did not work on 31 December: the Figma image maker turned every request into a drawing, and the Vercel one needs a card on the account.
 
+## The things
+
+Since 1 January 2027 the things in a story are realistic pictures too, because flat drawings looked cheap beside realistic people. They are in `public/things/` and were made the same way with `daily/people/things.py`: redcake, chococake, pinecake, emptystand, tiffin, tap, curtains, chair. None of them is a real shop's product. Draw them with `Thing` in `video/tale/Pictures01.tsx`.
+
+- White plates on a pale ground can vanish when they are cut out. Look at every cut-out on a bright colour before using it.
+- Make three or four new ones when a story needs them. Reuse the old ones otherwise.
+
 ## Before a render, look for these
 
 - No drawn faces anywhere, also not in small places: `Art n="hair"` and `<Chair who>` still draw a cartoon face. Use `Face` or `Person` instead.
