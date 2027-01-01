@@ -75,10 +75,16 @@ A conclusion needs at least five reels on each side, on the same account, each c
 |---|---|---|
 | "Can you read this menu?" is still first of its day. The two copies of "Your shop sleeps", the double thali, the free table and "where is your shop" sit in the middle, close to the paper explainers. | Six reels, two days | The new style is not worse. Judge it on 2 January as planned. |
 | The fixed copy of "Your shop sleeps", sent out at 22:45, was hardly seen. The first copy, at noon, was. | One pair | A second copy of the same film does badly, or the hour does. Never post one twice. |
-| Reels of 31 December have almost no numbers yet. | - | Nothing decided from them. |
+| Of the ten reels of 31 December, only the lunch rush travelled. The New Year wishes, the old website year and the gym in January were seen by almost nobody. | Ten reels, one day | A date is not a reason to look. A food shop with a problem you can see is. At least three food stories a day for Infinity. |
 | Orbit is still seen by almost nobody. | Seven days | Not the topic and not the style. It needs real followers. |
 
 **The length test is decided: short stays.** On Infinity, ten short and ten long reels were seen about equally. The short ones were watched for longer, about five seconds against four. Orbit's numbers are too small to count. So every reel stays under about 20 seconds, and length is no longer tested.
+
+**What today's reviews taught us**
+- The first line must hold the whole problem: who, and what it costs. "He is away. His lunch isn't." was unclear; "He is away. You cooked anyway." was not.
+- In the coloured second scene, keep things above and below the words. Five or six things are enough. Eight pile up on the headline.
+- If the words name a number or a colour, the picture must show exactly that: four lunches, one cancelled chair, a truly royal blue curtain.
+- The machine pauses when it waits. Upload and schedule each film the moment it passes, before looking at the next one.
 
 ### New format from 30 December
 The owner sent a reference reel and asked for that style in our own context. **The first try, in `video/promo/`, was turned down the same evening ("normal stuff") and is not to be posted. The new sample, `video/night/`, was approved; its rules are in `daily/README.md`.** What the first try had: big words, our own 3D object on every cut, three product screens, a tap and a result, an ending with one word to send. The aim is messages first, comments second, followers third. The plan to 31 January is in `config/growth-plan.md`.
