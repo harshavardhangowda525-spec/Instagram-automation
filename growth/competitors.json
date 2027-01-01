@@ -5,22 +5,27 @@
    "name": "CallMissed",
    "brand": "orbit",
    "offers": [
-    "AI receptionist for clinics"
+    "AI agents on phone and WhatsApp for hospitals and clinics",
+    "Booking",
+    "Reminders",
+    "Follow-up after a visit"
    ],
-   "positioning": "First answer for calls that would be missed",
+   "positioning": "Handles bookings, reminders and patient questions on the phone and WhatsApp, and says where the agent stops",
    "topics": [
-    "Lost patient enquiries",
-    "Privacy consent",
-    "Costs in rupees"
+    "Booking in Indian languages",
+    "Reminders",
+    "Where the agent stops"
    ],
    "formats": [
-    "Long guides"
+    "Industry page",
+    "Long guides",
+    "Demo booking"
    ],
    "engagement": null,
    "url": "https://www.callmissed.com/solutions/healthcare",
    "date": "2027-01-01",
-   "seen": "search",
-   "gap": "Long reading. Little that shows one real conversation."
+   "seen": "opened",
+   "gap": "Already explains its limits in writing. Speaks to hospitals and groups, less to a shop with one chair."
   },
   {
    "id": "pluxo",
@@ -180,9 +185,9 @@
     "Cost in rupees and patient privacy come up again and again in the guides. That shows what sellers think buyers ask. We could not see what buyers wrote."
    ],
    "underserved": [
-    "What the AI does when it does not know",
-    "How a person takes over",
-    "Very small shops"
+    "Seeing the hand-over to a person, not only reading about it",
+    "Very small shops and salons",
+    "How an owner can test any AI before trusting it"
    ],
    "different": [
     "Show a whole conversation, including the hand-over",
