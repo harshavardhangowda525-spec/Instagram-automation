@@ -1,9 +1,9 @@
 # The analytics board
 
-One page with cohort analysis at its centre, the design called Analyst. It lives in two places with the same files: the live address on Cloudflare, `instagram-board.infinitywebandapps.workers.dev`, behind the owner's password, and the private "Instagram cohort analysis" artifact.
+The dashboard of both accounts: an overview, cohorts, reels, the day, leads, reports and notes, each at its own address such as `/#cohorts`. It lives in two places with the same files: the live address on Cloudflare, `instagram-board.infinitywebandapps.workers.dev`, behind the owner's password, and the private "Instagram cohort analysis" artifact.
 
 - `data.ts` makes `board.json`, the only file with numbers: `node board/data.ts <data.json> <growth.json>`. It is never committed.
-- `engine.js` works out cohorts. Growth is always measured on the same reels, and an empty cell says why it is empty. `parts.js`, `reports.js` and `app.js` draw the page.
+- `engine.js` works out cohorts. Growth is always measured on the same reels, and an empty cell says why it is empty. `app.js` and `style.css` draw the pages. The question box works out five answers from the numbers. It is not an AI.
 - `worker.js` is the server and the lock. `send.sh` sends files to it.
 
 ## Each day: send the new numbers
