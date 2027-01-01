@@ -53,14 +53,14 @@ const prefs = z.record(z.string(), z.number());
 export const strategySchema = z.object({
   weights: z.record(z.enum(COMPONENTS), z.number().min(0).max(1)).refine((w) => Math.abs(Object.values(w).reduce((a, b) => a + b, 0) - 1) < 1e-6, 'the weights must add up to 1'),
   outcome: z.object({shares: z.number(), saves: z.number(), comments: z.number(), watched: z.number(), reach: z.number()}),
-  limits: z.object({perBrand: z.number().int(), perAudience: z.number().int(), perCategory: z.number().int(), perObjective: z.number().int(), minScore: z.number(), minOriginality: z.number(), tooAlike: z.number(), minPosts: z.number().int(), minAgeDays: z.number(), step: z.number(), low: z.number(), high: z.number(), restDays: z.number(), leadsToSteer: z.number().int()}),
+  limits: z.object({perBrand: z.number().int(), perAudience: z.number().int(), perCategory: z.number().int(), perObjective: z.number().int(), minScore: z.number(), minOriginality: z.number(), tooAlike: z.number(), minPosts: z.number().int(), minAgeDays: z.number(), /** Below this many people on the middle post, the reaction says nothing about the story. */ minReach: z.number(), step: z.number(), low: z.number(), high: z.number(), restDays: z.number(), leadsToSteer: z.number().int()}),
   locked: z.record(z.string(), text), objectives: z.record(brand, z.record(z.string(), z.object({say: text, funnel: z.enum(FUNNEL)}))),
   prefs: z.record(brand, z.object({category: prefs, audience: prefs, hook: prefs})),
 });
 export type Strategy = z.infer<typeof strategySchema>;
 export const changeSchema = z.object({id: text, date: day, brand, dimension: z.enum(DIMENSIONS), key: text, before: z.number(), after: z.number(), by: z.enum(['engine', 'owner']), reason: text, expected: text, outcome: z.enum(['better', 'worse', 'unclear']).nullable(), learning: text.nullable(), next: text});
 export type Change = z.infer<typeof changeSchema>;
-export const logSchema = z.object({changes: z.array(changeSchema), proposals: z.array(z.object({date: day, what: text, why: text, answer: z.enum(['waiting', 'yes', 'no'])})), decisions: z.array(z.object({date: day, brand, what: text, why: text}))});
+export const logSchema = z.object({changes: z.array(changeSchema), proposals: z.array(z.object({date: day, brand, what: text, why: text, answer: z.enum(['waiting', 'yes', 'no'])})), decisions: z.array(z.object({date: day, brand, what: text, why: text}))});
 export type Log = z.infer<typeof logSchema>;
 export const keywordSchema = z.object({brand, keyword: text, intent: z.enum(['buy', 'compare', 'learn']), audience: text, local: z.boolean(), basis: text, /** Nobody here can read search volumes, so this stays empty until a real source gives one. */ volume: z.number().nullable()});
 export type Keyword = z.infer<typeof keywordSchema>;

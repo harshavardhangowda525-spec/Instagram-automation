@@ -21,3 +21,7 @@ aside{display:grid;gap:12px}aside h2{margin:0;font-size:24px}aside .big{font:300
 
 #side{align-self:center}.bar .seg#mode{margin-left:0}#fresh{flex:none;color:var(--mid);font-size:15px;padding-top:12px}#reels small{display:block;color:var(--mid);font-size:13.5px}#reels span{overflow-wrap:anywhere}#log li{display:block}#slots span{overflow-wrap:anywhere}#flat{align-content:start}#flat td{padding:0 6px}#none{min-height:240px;display:grid;align-content:center}
 #scene:has(#flat:not([hidden])){height:auto}#scene #flat:not([hidden]){position:static}
+
+#growth h2{margin:0 auto 0 0}#growth h3{font:600 17px/1.3 Hanken;margin:0 0 6px}#gr{display:grid;gap:30px;margin-top:22px}.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:22px 26px;margin:0}.nums dt{color:var(--mid);font-size:15px}.nums dd{margin:0;font:300 34px/1.15 Hanken;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.nums .no dd{font-size:21px;line-height:39px;letter-spacing:0;color:var(--mid)}.nums p{font-size:14px;color:var(--mid)}
+.six,.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 34px}.six p,.lists li{overflow-wrap:anywhere;max-width:62ch}.lists ul{margin:0;padding-left:18px;display:grid;gap:6px}#gr thead th{padding-right:10px}#gr td{height:36px}
+@media(max-width:620px){.nums{grid-template-columns:1fr 1fr;gap:18px 16px}.nums dd{font-size:30px}}

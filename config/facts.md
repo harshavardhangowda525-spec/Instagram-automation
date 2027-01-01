@@ -14,13 +14,17 @@ Anything not on this page must not be claimed.
   - Khata, accounts: reads a photo of a bill, notes expenses and sales, makes the month's report.
   - Spark, offers and social posts: planned only. Always label "coming soon", never show it working.
 - Working in the app today: answering and booking in website chat, stopping double bookings, reminders, a person taking over a chat, a daily summary, scanning bills, invoices, a counter QR code.
-- Do not show or mention WhatsApp, Instagram, SMS, phone calls, Google Calendar or payments as working.
+- Built, seen in Orbit's own `docs/PHASE2.md` on 1 January: bookings respect what is already in the owner's calendar. Say "your calendar".
+- Do not show or mention WhatsApp, Instagram, SMS, phone calls or payments as working.
 - Call to action: Follow @orbit_ai_bingo.
 
 ## Infinity Web and Apps services
 - It makes websites, AI automations and mobile apps for businesses. Vary the service from reel to reel.
 - Only websites have a price. Never give a price for automations or apps; ask people to message.
 - Explain what an automation or app could do, with an example marked as an example. Never imply a past client or a result.
+- The owner named more services on 1 January 2027: CRM, billing software, custom software, AI integration, WhatsApp automation, appointment management, business dashboards and local SEO. Same rules: no price, no past client, no result. For local SEO never promise a place in the results.
+- A free website audit may be offered, as the owner named it as an example of what to ask for. Say "free website audit", and only that we look and tell them what we see.
+- A case study, a testimonial or a founder reel waits until the owner gives real material and the customer's yes.
 - Any other service needs the owner's word before it goes in a reel.
 
 ## Website offer (project "website")

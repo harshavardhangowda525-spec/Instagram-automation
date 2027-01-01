@@ -25,6 +25,7 @@
   "tooAlike": 0.7,
   "minPosts": 5,
   "minAgeDays": 3,
+  "minReach": 30,
   "step": 0.1,
   "low": 0.7,
   "high": 1.3,

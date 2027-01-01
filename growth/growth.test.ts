@@ -60,7 +60,7 @@ test('10. a steady difference moves a preference by one small step, rests, is ch
 });
 test('10b. one lucky post, a small group or plain noise changes nothing', () => {
   const reels = Array.from({length: 24}, (_, n) => reel(n, {}, n === 3 ? {shares: 900, comments: 400, reach: 90_000} : {shares: n * 7 % 5, comments: n * 5 % 4})), tags = Object.fromEntries(reels.map((r, n) => [r.id, tag(n % 2 ? 'demo' : 'problem')])); assert.equal(adjust(even, noLog, signals(posts(reels, tags, even), even), today, 'response').changes.length, 0);
-  assert.ok(luck([0.5, 0.6, 0.4, 0.5, 0.5], [0.5, 0.4, 0.6, 0.5, 0.5]) > 0.5); const few = signals(posts(reels.slice(0, 8), tags, even), even); assert.ok(few.every((f) => f.verdict === 'few'));
+  assert.ok(luck([0.5, 0.6, 0.4, 0.5, 0.5], [0.5, 0.4, 0.6, 0.5, 0.5]) > 0.5); const few = signals(posts(reels.slice(0, 8), tags, even), even); assert.ok(few.every((f) => f.verdict === 'few')); assert.ok(signals(many('demo').map((p) => ({...p, judged: {...p.judged!, reach: 3}})), even).every((f) => f.verdict === 'few'));
 });
 test('11. the two brands never share a number', () => {
   const a = posts([reel(0), reel(1, {project: 'orbit'}, {reach: 999})], {}, even), d = {posts: a, leads: [{date: '2026-12-20', brand: 'orbit' as const, word: 'W1', stage: 'qualified' as const, count: 3, value: null}], visits: [], strategy: even, log: noLog, signals: [], research, competitors: files.competitors().competitors, audiences};

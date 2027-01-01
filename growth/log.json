@@ -1,6 +1,14 @@
 {
  "changes": [],
- "proposals": [],
+ "proposals": [
+  {
+   "date": "2027-01-01",
+   "brand": "orbit",
+   "what": "Check in the Instagram app if Orbit may be recommended to strangers: Settings, then Account Status.",
+   "why": "Orbit reels are hardly shown, whatever the story. Only the owner can see this page.",
+   "answer": "waiting"
+  }
+ ],
  "decisions": [
   {
    "date": "2027-01-01",
@@ -19,6 +27,12 @@
    "brand": "infinity",
    "what": "At most two reels a day for one audience, food shops included.",
    "why": "Food reels are seen most, but clinics, gyms and schools are the buyers the owner named. Both get tested."
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "orbit",
+   "what": "Do not learn from how people respond to Orbit reels until more people are shown them.",
+   "why": "The middle Orbit reel is shown to far too few people. Any pattern in that is noise."
   }
  ]
 }

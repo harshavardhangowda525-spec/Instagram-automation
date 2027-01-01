@@ -1,5 +1,5 @@
 /** Learns from results, slowly and inside fixed limits. It may only move the preferences in strategy.json. Weights, limits, locks, code, accounts and posting stay with the owner. */
-import {DAY, type Post} from './measure.ts';
+import {DAY, median, type Post} from './measure.ts';
 import {type Brand, BRANDS, type Change, DIMENSIONS, type Log, type Strategy} from './types.ts';
 
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
@@ -14,10 +14,11 @@ const certain = (found: Signal[]): Signal[] => { const tried = found.filter((g) 
 export type Signal = {brand: Brand; dimension: (typeof DIMENSIONS)[number]; key: string; n: number; others: number; gap: number; luck: number; verdict: 'up' | 'down' | 'watch' | 'few'};
 /** Real enquiries decide as soon as there are enough of them. Until then the only thing to go on is how people respond, which is a stand-in and is called one. */
 export const basis = (all: Post[], brand: Brand, s: Strategy): 'enquiries' | 'response' => (all.filter((p) => p.brand === brand).reduce((a, p) => a + p.leads, 0) >= s.limits.leadsToSteer ? 'enquiries' : 'response');
+export const seenEnough = (all: Post[], brand: Brand, s: Strategy) => (median(all.filter((p) => p.brand === brand).flatMap((p) => p.judged?.reach ?? [])) ?? 0) >= s.limits.minReach;
 export const signals = (all: Post[], s: Strategy): Signal[] => certain(BRANDS.flatMap((brand) => {
-  const use = basis(all, brand, s), mine = all.filter((p) => p.brand === brand && p.tag && p.judged && p.standing !== null), value = (p: Post) => (use === 'enquiries' ? p.leads : p.standing!);
+  const use = basis(all, brand, s), blind = use === 'response' && !seenEnough(all, brand, s), mine = all.filter((p) => p.brand === brand && p.tag && p.judged && p.standing !== null), value = (p: Post) => (use === 'enquiries' ? p.leads : p.standing!);
   return DIMENSIONS.flatMap((dimension) => [...new Set(mine.map((p) => p.tag![dimension]))].map((key): Signal => {
-    const a = mine.filter((p) => p.tag![dimension] === key).map(value), b = mine.filter((p) => p.tag![dimension] !== key).map(value); if (a.length < s.limits.minPosts || b.length < s.limits.minPosts) return {brand, dimension, key, n: a.length, others: b.length, gap: a.length && b.length ? mean(a) - mean(b) : 0, luck: 1, verdict: 'few'};
+    const a = mine.filter((p) => p.tag![dimension] === key).map(value), b = mine.filter((p) => p.tag![dimension] !== key).map(value); if (blind || a.length < s.limits.minPosts || b.length < s.limits.minPosts) return {brand, dimension, key, n: a.length, others: b.length, gap: a.length && b.length ? mean(a) - mean(b) : 0, luck: 1, verdict: 'few'};
     const gap = mean(a) - mean(b), chance = luck(a, b); return {brand, dimension, key, n: a.length, others: b.length, gap, luck: chance, verdict: 'watch'};
   }));
 })).sort((x, y) => x.luck - y.luck || Math.abs(y.gap) - Math.abs(x.gap));

@@ -7,6 +7,7 @@ Makes Instagram reels for Infinity Web & Apps and Orbit as coded motion graphics
 | Path | What it is |
 |---|---|
 | `agent/` | Writing, honesty rules, review, planning and posting code |
+| `growth/` | The growth engine: research, audiences, competitors, scoring of ideas, learning and reports. It cannot post |
 | `daily/` | The daily run: setup, making, checking, and the steps to follow |
 | `video/explain/` | The explainer reels. Every film made so far is in `films.ts` |
 | `scripts/voice.ts` | The spoken voices: narrator, customer and Aria. Free (Kokoro, Apache 2.0) |
