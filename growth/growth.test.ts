@@ -31,11 +31,11 @@ test('3. competitors give gaps of our own, kept apart for each brand', () => {
 });
 test('4. an idea needs a known objective, proof stays locked, and the best mix is chosen', () => {
   assert.match(faults(idea({objective: 'likes'}), ctx).join(), /unknown objective/); assert.match(faults(idea({category: 'testimonial'}), ctx).join(), /real customer/); assert.equal(score(marked('a', 80), even), 80); assert.equal(strategySchema.safeParse({...S, weights: {...S.weights, intent: 0.9}}).success, false);
-  const r = choose([marked('weak', 50), marked('old', 90, {marks: {...all(COMPONENTS, 90), originality: 20}})], even, today); assert.equal(r.picked.length, 0); assert.deepEqual(r.left.map((l) => l.why), ['not new enough', 'scored 50, under 65']);
+  const r = choose([marked('weak', 50), marked('old', 90, {marks: {...all(COMPONENTS, 90), originality: 20}})], even, today); assert.equal(r.picked.length, 0); assert.deepEqual(r.left.map((l) => l.why), ['not new enough', 'scored 50.0, under 65']);
 });
 test('5. hooks must differ, and a clear honest one beats a clever unclear one', () => {
   const h = idea().hooks; assert.match(faults(idea({hooks: [...h, {type: 'problem', text: 'The chair is ready. The patient is not coming.'}]}), ctx).join(), /two hooks say the same/); assert.match(faults(idea({hooks: h.map((x) => ({...x, type: 'problem'}))}), ctx).join(), /four kinds/);
-  const good = {...h[0], marks: all(HOOK_MARKS, 7)}, trick = {...h[1], marks: {...all(HOOK_MARKS, 10), honest: 3}}; assert.ok(hookScore(good) > hookScore(trick)); assert.equal(bestHook(idea({hooks: [trick, good, ...h.slice(2)]}), even), 1);
+  const good = {...h[0], marks: all(HOOK_MARKS, 7)}, trick = {...h[1], marks: {...all(HOOK_MARKS, 10), honest: 3}}; assert.ok(hookScore(good) > hookScore(trick)); assert.equal(bestHook(idea({hooks: [trick, good, ...h.slice(2)]}), even), 1); assert.equal(bestHook(idea({hooks: [good, {...good, text: 'Who sat here at four?'}, ...h.slice(2)]}), even, [good.text]), 1);
 });
 test('6. the ask fits: one word, never used before, and traced by its own campaign', () => {
   assert.match(faults(idea({word: 'FRESH'}), ctx).join(), /used before/); assert.match(faults(idea({word: 'SMILE'}), ctx).join(), /does not ask for the word/); assert.equal(campaignId('orbit', '2027-01-02', 'CHAIR'), 'ORB-20270102-CHAIR'); assert.equal(new URL(trackedLink('https://example.com/?a=1', 'IWA-20270102-CHAIR')).searchParams.get('utm_campaign'), 'iwa-20270102-chair');

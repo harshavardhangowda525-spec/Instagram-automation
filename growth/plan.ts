@@ -8,6 +8,8 @@ export const words = (s: string) => new Set(s.toLowerCase().replace(/[’']/g, '
 export const alike = (a: string, b: string) => { const x = words(a), y = words(b); if (!x.size || !y.size) return 0; let n = 0; for (const w of x) if (y.has(w)) n++; return n / Math.min(x.size, y.size) * (n > 1 ? 1 : 0.5); };
 export const fresh = (all: Finding[], today: string) => all.filter((f) => f.goodUntil >= today);
 
+export const twin = (hook: string, past: string[], s: Strategy) => past.find((p) => alike(p, hook) >= s.limits.tooAlike);
+
 /** What is wrong with one idea, in plain words. Empty means it may be scored. */
 export const faults = (i: Idea, c: {strategy: Strategy; audiences: Audience[]; research: Finding[]; keywords: Keyword[]; past: string[]; words?: string[]; today: string}): string[] => {
   const out: string[] = [], aud = c.audiences.find((a) => a.id === i.audience), all = [...i.hooks.map((h) => h.text), ...i.script, i.caption].join('\n');
@@ -26,7 +28,7 @@ export const faults = (i: Idea, c: {strategy: Strategy; audiences: Audience[]; r
   if (!/example/i.test(i.caption)) out.push('the caption must say that the people and the shop are examples');
   for (const r of i.research) { const f = c.research.find((x) => x.id === r); if (!f) out.push(`no finding called "${r}"`); else if (f.goodUntil < c.today) out.push(`the finding "${r}" is out of date`); }
   if (c.words?.includes(i.word)) out.push(`the word ${i.word} was used before, so a message could not be traced to one reel`);
-  const twin = c.past.find((p) => alike(p, i.hooks[i.hook]?.text ?? '') >= c.strategy.limits.tooAlike); if (twin) out.push(`too close to one already made: "${twin}"`);
+  if (!i.hooks.some((h) => !twin(h.text, c.past, c.strategy))) out.push(`every hook is too close to one already made: "${twin(i.hooks[0].text, c.past, c.strategy)}"`);
   return [...new Set([...out, ...seo(i, c.keywords)])];
 };
 /** Search words belong in the caption once, and a place only where the buyer is local. */
@@ -41,7 +43,8 @@ export const seo = (i: Idea, known: Keyword[]): string[] => {
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
 /** A hook that is not clear, or does not match the film, cannot be saved by being curious. */
 export const hookScore = (h: Hook, pref = 1) => { if (!h.marks) return 0; const m = h.marks, low = Math.min(m.clarity, m.honest); return (low < 6 ? low / 2 : mean(HOOK_MARKS.map((k) => m[k]))) * pref; };
-export const bestHook = (i: Idea, s: Strategy) => i.hooks.map((h, n) => [n, hookScore(h, s.prefs[i.brand].hook[h.type] ?? 1)]).sort((a, b) => b[1] - a[1])[0][0];
+/** Never one that is close to a reel already made. */
+export const bestHook = (i: Idea, s: Strategy, past: string[] = []) => i.hooks.map((h, n) => [n, twin(h.text, past, s) ? -1 : hookScore(h, s.prefs[i.brand].hook[h.type] ?? 1)]).sort((a, b) => b[1] - a[1])[0][0];
 /** The plain score out of 100. What we learned is kept apart from it, so both can be seen. */
 export const score = (i: Idea, s: Strategy) => (i.marks ? COMPONENTS.reduce((a, k) => a + s.weights[k] * i.marks![k], 0) : 0);
 export const learned = (i: Idea, s: Strategy) => (s.prefs[i.brand].category[i.category] ?? 1) * (s.prefs[i.brand].audience[i.audience] ?? 1);
@@ -56,7 +59,7 @@ export const choose = (ideas: Idea[], s: Strategy, date: string): Choice => {
   for (const brand of BRANDS) {
     const mine: Idea[] = [], sorted = ideas.filter((i) => i.brand === brand).map((i) => ({...i, score: score(i, s)})).sort((a, b) => b.score * learned(b, s) - a.score * learned(a, s)), count = (k: 'audience' | 'category' | 'objective', v: string) => mine.filter((m) => m[k] === v).length;
     for (const i of sorted) {
-      const same = mine.find((m) => alike(m.hooks[m.hook].text, i.hooks[i.hook].text) >= l.tooAlike), why = i.score < l.minScore ? `scored ${Math.round(i.score)}, under ${l.minScore}` : (i.marks?.originality ?? 0) < l.minOriginality ? 'not new enough' : mine.length >= l.perBrand ? 'the day is full' : count('audience', i.audience) >= l.perAudience ? `enough for ${i.audience} today` : count('category', i.category) >= l.perCategory ? `enough ${i.category} today` : count('objective', i.objective) >= l.perObjective ? `"${i.objective}" is asked often enough today` : same ? `too close to ${same.id}` : [...picked, ...mine].some((m) => m.word === i.word) ? `the word ${i.word} is taken` : null;
+      const same = mine.find((m) => alike(m.hooks[m.hook].text, i.hooks[i.hook].text) >= l.tooAlike), why = i.score < l.minScore ? `scored ${i.score.toFixed(1)}, under ${l.minScore}` : (i.marks?.originality ?? 0) < l.minOriginality ? 'not new enough' : mine.length >= l.perBrand ? 'the day is full' : count('audience', i.audience) >= l.perAudience ? `enough for ${i.audience} today` : count('category', i.category) >= l.perCategory ? `enough ${i.category} today` : count('objective', i.objective) >= l.perObjective ? `"${i.objective}" is asked often enough today` : same ? `too close to ${same.id}` : [...picked, ...mine].some((m) => m.word === i.word) ? `the word ${i.word} is taken` : null;
       if (why) left.push({id: i.id, brand, score: Math.round(i.score), why}); else mine.push({...i, score: Math.round(i.score * 10) / 10, campaign: campaignId(brand, date, i.word)});
     }
     picked.push(...mine);

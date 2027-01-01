@@ -327,6 +327,25 @@
    "angle": "End the caption with one easy question",
    "relevance": 70,
    "goodUntil": "2027-06-01"
+  },
+  {
+   "id": "ours-food",
+   "topic": "Food shops with a visible problem are seen most on our account",
+   "brands": [
+    "infinity"
+   ],
+   "audience": "small_shops",
+   "kind": "discussion",
+   "says": "Our own results to 1 January: the reels seen most on Infinity show a food shop and a problem you can see. Reels about dates were seen least.",
+   "source": "Our own lessons file",
+   "url": "https://github.com/harshavardhangowda525-spec/Instagram-automation/blob/claude/sweet-goodall-i50tuc/config/lessons.md",
+   "date": "2027-01-01",
+   "seen": "opened",
+   "vendor": false,
+   "hypothesis": "Food stops the thumb. It may bring views and not buyers.",
+   "angle": "One food reel a day, and watch if it brings messages",
+   "relevance": 80,
+   "goodUntil": "2027-02-01"
   }
  ]
 }

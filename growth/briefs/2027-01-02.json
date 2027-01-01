@@ -1,0 +1,1894 @@
+{
+ "ideas": [
+  {
+   "id": "threeQuestions",
+   "brand": "infinity",
+   "audience": "enterprises",
+   "objective": "crm_demo",
+   "topic": "What to ask before paying for a CRM",
+   "category": "educational",
+   "service": "CRM",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "educational",
+     "text": "Three questions before you pay for a CRM",
+     "marks": {
+      "clarity": 8,
+      "relevance": 10,
+      "curiosity": 6,
+      "specificity": 7,
+      "audience": 7,
+      "natural": 8,
+      "honest": 10
+     }
+    },
+    {
+     "type": "contrarian",
+     "text": "Do not buy a CRM this month. Ask this first",
+     "marks": {
+      "clarity": 8,
+      "relevance": 8,
+      "curiosity": 8,
+      "specificity": 6,
+      "audience": 7,
+      "natural": 8,
+      "honest": 7
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Who in your team will really open the CRM?",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 6,
+      "specificity": 6,
+      "audience": 7,
+      "natural": 9,
+      "honest": 8
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "The CRM was bought. Nobody opened it again",
+     "marks": {
+      "clarity": 8,
+      "relevance": 7,
+      "curiosity": 6,
+      "specificity": 5,
+      "audience": 6,
+      "natural": 8,
+      "honest": 7
+     }
+    },
+    {
+     "type": "problem",
+     "text": "Five thousand or thirty-five thousand? Same word, CRM",
+     "marks": {
+      "clarity": 5,
+      "relevance": 4,
+      "curiosity": 7,
+      "specificity": 8,
+      "audience": 5,
+      "natural": 5,
+      "honest": 3
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "A CRM is worth it only if your team will use it, your data can leave, and it fits how you already sell.",
+   "script": [
+    "They all say CRM. What are you paying for?",
+    "Ask one. Who will type in it every day?",
+    "Ask two. Can I take my customer list out?",
+    "Ask three. Will it follow the way we already sell?",
+    "Now you know what to buy. Or what to have made."
+   ],
+   "visual": "Three price tags on one shop table. Each question turns a tag over and shows what is behind it",
+   "caption": "Three questions to ask before you pay for a CRM for small business: who will type in it, can you take your list out, and does it follow the way you already sell? The company here is an example. Save this for the next sales call. Want to see how a CRM could work for you? Message us the word ASKFIRST. Which of the three would your team fail?",
+   "cta": "Message us the word ASKFIRST",
+   "word": "ASKFIRST",
+   "keywords": [
+    "CRM for small business"
+   ],
+   "hashtags": [
+    "#crm",
+    "#smallbusinessindia"
+   ],
+   "funnel": "consideration",
+   "expected": "Saves, and messages from owners who are comparing",
+   "research": [
+    "crm-prices"
+   ],
+   "marks": {
+    "relevance": 66,
+    "intent": 80,
+    "originality": 67,
+    "value": 82,
+    "share": 71,
+    "brand": 56,
+    "conversion": 61
+   },
+   "score": 70.4,
+   "campaign": "IWA-20270102-ASKFIRST",
+   "why": "Strongest is real buying advice that helps an owner even if they never buy from this company; weakest is the brand link, since the three questions serve any CRM seller and the price hook is never answered in the video."
+  },
+  {
+   "id": "auditLook",
+   "brand": "infinity",
+   "audience": "clinics",
+   "objective": "audit",
+   "topic": "Look at a clinic website like a worried patient",
+   "category": "demo",
+   "service": "Website",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "demonstration",
+     "text": "Let us open a clinic website like a patient would",
+     "marks": {
+      "clarity": 8,
+      "relevance": 10,
+      "curiosity": 6,
+      "specificity": 7,
+      "audience": 8,
+      "natural": 7,
+      "honest": 10
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Doctor, when did you last open your own website?",
+     "marks": {
+      "clarity": 9,
+      "relevance": 8,
+      "curiosity": 7,
+      "specificity": 7,
+      "audience": 10,
+      "natural": 9,
+      "honest": 8
+     }
+    },
+    {
+     "type": "problem",
+     "text": "She has a fever. She cannot find your timings",
+     "marks": {
+      "clarity": 8,
+      "relevance": 8,
+      "curiosity": 7,
+      "specificity": 7,
+      "audience": 7,
+      "natural": 8,
+      "honest": 7
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "Your website has a patient too. It is you",
+     "marks": {
+      "clarity": 3,
+      "relevance": 4,
+      "curiosity": 5,
+      "specificity": 3,
+      "audience": 5,
+      "natural": 3,
+      "honest": 4
+     }
+    },
+    {
+     "type": "educational",
+     "text": "Four things a patient looks for in ten seconds",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 8,
+      "audience": 7,
+      "natural": 7,
+      "honest": 8
+     }
+    }
+   ],
+   "hook": 1,
+   "message": "A patient looks for four things: are you open, which doctor, where, and how to book.",
+   "script": [
+    "Her son has a fever. She opens your website.",
+    "Are you open now? She scrolls. And scrolls.",
+    "Which doctor is in today? It does not say.",
+    "Here is the same page with the answers on top.",
+    "Open now. Dr Rao until eight. Tap to book.",
+    "We can look at yours the same way, for free."
+   ],
+   "visual": "One phone in a worried parent’s hand. The clinic page is rebuilt block by block under her thumb",
+   "caption": "A website for clinic patients has one job: answer a worried person fast. Open now? Which doctor? Where? How do I book? The clinic here is an example. We will look at your website the same way and tell you what we see. It is a free website audit. Message us the word CHECKUP. What do patients ask you most on the phone?",
+   "cta": "Message us the word CHECKUP",
+   "word": "CHECKUP",
+   "keywords": [
+    "website for clinic"
+   ],
+   "hashtags": [
+    "#clinicmanagement",
+    "#doctorsofindia"
+   ],
+   "funnel": "consideration",
+   "expected": "Messages asking for a look at their own site",
+   "research": [
+    "clinic-register",
+    "one-word"
+   ],
+   "marks": {
+    "relevance": 71,
+    "intent": 64,
+    "originality": 55,
+    "value": 73,
+    "share": 57,
+    "brand": 70,
+    "conversion": 83
+   },
+   "score": 67.2,
+   "campaign": "IWA-20270102-CHECKUP",
+   "why": "Strongest is the free audit, a small next step that follows straight from the story; weakest is originality, because checking your own website as a customer is close to earlier openings and is a common agency post."
+  },
+  {
+   "id": "sessionFour",
+   "brand": "infinity",
+   "audience": "physio",
+   "objective": "custom",
+   "topic": "The patient who stops at session four",
+   "category": "problem",
+   "service": "Session and package tracker",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "problem",
+     "text": "Session four of ten. Then she stopped coming",
+     "marks": {
+      "clarity": 8,
+      "relevance": 10,
+      "curiosity": 8,
+      "specificity": 9,
+      "audience": 8,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "emotional",
+     "text": "She was getting better. Then she stopped coming",
+     "marks": {
+      "clarity": 9,
+      "relevance": 8,
+      "curiosity": 8,
+      "specificity": 5,
+      "audience": 6,
+      "natural": 9,
+      "honest": 8
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Who in your clinic stopped at session four?",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 8,
+      "audience": 9,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "Ten sessions paid. Six never used",
+     "marks": {
+      "clarity": 8,
+      "relevance": 8,
+      "curiosity": 6,
+      "specificity": 8,
+      "audience": 6,
+      "natural": 7,
+      "honest": 9
+     }
+    },
+    {
+     "type": "contrarian",
+     "text": "Your patient did not get well. She got busy",
+     "marks": {
+      "clarity": 7,
+      "relevance": 7,
+      "curiosity": 7,
+      "specificity": 4,
+      "audience": 7,
+      "natural": 7,
+      "honest": 5
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "Someone should notice the gap while it is still a small one.",
+   "script": [
+    "Ten sessions. She came to four.",
+    "Nobody noticed. The register was closed.",
+    "Now each patient is a row of ten dots.",
+    "A gap shows up after one missed week.",
+    "Call her, or send one kind message.",
+    "Session five. She is back on the mat."
+   ],
+   "visual": "Ten wall tiles light up one after another as she walks. At tile five the light stops",
+   "caption": "A patient pays for ten sessions and quietly stops at four. In a busy week nobody sees it. Physiotherapy clinic software can show the gap while it is small. The clinic here is an example. We can make one that fits the way you count sessions. Message us the word SESSION. How do you notice today?",
+   "cta": "Message us the word SESSION",
+   "word": "SESSION",
+   "keywords": [
+    "physiotherapy clinic software"
+   ],
+   "hashtags": [
+    "#physiotherapist",
+    "#physiotherapyclinic"
+   ],
+   "funnel": "consideration",
+   "expected": "Few views, but from the right people. Saves",
+   "research": [
+    "physio-between"
+   ],
+   "marks": {
+    "relevance": 84,
+    "intent": 74,
+    "originality": 78,
+    "value": 58,
+    "share": 69,
+    "brand": 73,
+    "conversion": 67
+   },
+   "score": 72.9,
+   "campaign": "IWA-20270102-SESSION",
+   "why": "Strongest is a precise, costly problem that physiotherapists know well, shown with a clear row of ten dots; weakest is the value without buying, as the viewer gets little method beyond calling after a missed week."
+  },
+  {
+   "id": "fortyEnquiries",
+   "brand": "infinity",
+   "audience": "education",
+   "objective": "crm_demo",
+   "topic": "The one column missing from every admission notebook",
+   "category": "educational",
+   "service": "Admission CRM",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "curiosity",
+     "text": "Your admission notebook is missing one column",
+     "marks": {
+      "clarity": 8,
+      "relevance": 10,
+      "curiosity": 9,
+      "specificity": 8,
+      "audience": 9,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "educational",
+     "text": "Draw one line in your admission notebook today",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 8,
+      "audience": 9,
+      "natural": 7,
+      "honest": 10
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Which parent did you promise to call back today?",
+     "marks": {
+      "clarity": 9,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 7,
+      "audience": 8,
+      "natural": 9,
+      "honest": 8
+     }
+    },
+    {
+     "type": "contrarian",
+     "text": "Do not buy admission software yet. Draw a line",
+     "marks": {
+      "clarity": 7,
+      "relevance": 8,
+      "curiosity": 7,
+      "specificity": 7,
+      "audience": 9,
+      "natural": 6,
+      "honest": 8
+     }
+    },
+    {
+     "type": "emotional",
+     "text": "He had already told his friends he was joining",
+     "marks": {
+      "clarity": 5,
+      "relevance": 4,
+      "curiosity": 6,
+      "specificity": 4,
+      "audience": 2,
+      "natural": 7,
+      "honest": 3
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "Add one column to the enquiry notebook today: call again on. That alone saves most of them, and software does it when the notebook is full.",
+   "script": [
+    "Look at your admission notebook. Name. Phone. Class.",
+    "One column is missing. Can you see it?",
+    "Call again on. A date beside every name.",
+    "Without it, we will call you means nobody will.",
+    "Draw the line today. It costs nothing.",
+    "When forty names are too many, let a list do it.",
+    "Every morning: these five parents, today."
+   ],
+   "visual": "A notebook page where each line is a small student. One walks off the page",
+   "caption": "Name, phone, class. Most admission notebooks stop there. Add one column today: call again on. It costs nothing, and nobody gets forgotten. When the notebook is too full, a coaching institute CRM can give you the day’s calls each morning. The institute here is an example. Want to see how? Message us the word ADMIT. What is the last column in your notebook?",
+   "cta": "Message us the word ADMIT",
+   "word": "ADMIT",
+   "keywords": [
+    "coaching institute CRM"
+   ],
+   "hashtags": [
+    "#coachinginstitute",
+    "#admissions2027"
+   ],
+   "funnel": "decision",
+   "expected": "Messages from institutes getting ready for spring",
+   "research": [
+    "coaching-followup"
+   ],
+   "marks": {
+    "relevance": 80,
+    "intent": 57,
+    "originality": 71,
+    "value": 82,
+    "share": 70,
+    "brand": 52,
+    "conversion": 61
+   },
+   "why": "Strongest is a free fix an owner can make in the notebook today for a costly, frequent problem; weakest is that the fix works so well on paper that the need for this company's CRM feels distant.",
+   "score": 68.6,
+   "campaign": "IWA-20270102-ADMIT"
+  },
+  {
+   "id": "marchMember",
+   "brand": "infinity",
+   "audience": "gyms",
+   "objective": "app",
+   "topic": "The member whose plan ended quietly",
+   "category": "problem",
+   "service": "Renewal reminders in a member app",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "problem",
+     "text": "His plan ended on Monday. He still trains. Nobody knows",
+     "marks": {
+      "clarity": 8,
+      "relevance": 10,
+      "curiosity": 8,
+      "specificity": 8,
+      "audience": 8,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Whose membership ended this week? Can you say now?",
+     "marks": {
+      "clarity": 9,
+      "relevance": 10,
+      "curiosity": 7,
+      "specificity": 8,
+      "audience": 8,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "The busiest man in this gym has not paid since Monday",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 9,
+      "specificity": 9,
+      "audience": 9,
+      "natural": 8,
+      "honest": 7
+     }
+    },
+    {
+     "type": "educational",
+     "text": "One list every gym owner should see each morning",
+     "marks": {
+      "clarity": 9,
+      "relevance": 9,
+      "curiosity": 6,
+      "specificity": 6,
+      "audience": 10,
+      "natural": 7,
+      "honest": 8
+     }
+    },
+    {
+     "type": "emotional",
+     "text": "He wanted to pay. Nobody asked him",
+     "marks": {
+      "clarity": 8,
+      "relevance": 7,
+      "curiosity": 7,
+      "specificity": 4,
+      "audience": 4,
+      "natural": 9,
+      "honest": 7
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "A list of plans ending this week, and a friendly message before the day.",
+   "script": [
+    "Same bench. Same time. Every day.",
+    "His plan ended on Monday. Nobody told him.",
+    "You would ask. If you knew.",
+    "This week’s endings, in one list.",
+    "Three days before, he gets a friendly message.",
+    "He taps, he renews, and he is back on the bench."
+   ],
+   "visual": "A man lifts while a small date over his head turns from green to grey",
+   "caption": "He trains every day. His plan ended on Monday, and nobody noticed, not even him. Gym management software can show whose plan ends this week and send a friendly message first. The gym here is an example. Want this for your members? Message us the word RENEW. How do you keep track now?",
+   "cta": "Message us the word RENEW",
+   "word": "RENEW",
+   "keywords": [
+    "gym management software"
+   ],
+   "hashtags": [
+    "#gymowner",
+    "#fitnessstudio"
+   ],
+   "funnel": "decision",
+   "expected": "Messages from gym owners",
+   "research": [
+    "gym-renewals"
+   ],
+   "marks": {
+    "relevance": 86,
+    "intent": 79,
+    "originality": 61,
+    "value": 51,
+    "share": 65,
+    "brand": 68,
+    "conversion": 72
+   },
+   "score": 70.3,
+   "campaign": "IWA-20270102-RENEW",
+   "why": "Strongest is the relevance, a weekly money leak told through one regular who trains unpaid; weakest is the value without buying, since the only lesson is to keep a list of plans that are ending."
+  },
+  {
+   "id": "dosaPrice",
+   "brand": "infinity",
+   "audience": "small_shops",
+   "objective": "consultation",
+   "topic": "The old price is still online",
+   "category": "problem",
+   "service": "Website",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "problem",
+     "text": "The board says seventy. Your website says fifty",
+     "marks": {
+      "clarity": 9,
+      "relevance": 10,
+      "curiosity": 7,
+      "specificity": 9,
+      "audience": 7,
+      "natural": 9,
+      "honest": 10
+     }
+    },
+    {
+     "type": "emotional",
+     "text": "He counted his coins for the old price",
+     "marks": {
+      "clarity": 7,
+      "relevance": 7,
+      "curiosity": 7,
+      "specificity": 6,
+      "audience": 5,
+      "natural": 7,
+      "honest": 5
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Is yesterday’s price still on your website?",
+     "marks": {
+      "clarity": 9,
+      "relevance": 9,
+      "curiosity": 5,
+      "specificity": 6,
+      "audience": 7,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "One dosa. Two prices. One angry customer",
+     "marks": {
+      "clarity": 9,
+      "relevance": 8,
+      "curiosity": 7,
+      "specificity": 8,
+      "audience": 8,
+      "natural": 8,
+      "honest": 5
+     }
+    },
+    {
+     "type": "demonstration",
+     "text": "Change the price once. Watch it change everywhere",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 5,
+      "specificity": 5,
+      "audience": 5,
+      "natural": 6,
+      "honest": 8
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "One place for the price, and every screen follows.",
+   "script": [
+    "The board says seventy rupees.",
+    "His phone says fifty. Your own website.",
+    "You smile. You take the fifty.",
+    "Now you change it once, on your phone.",
+    "Website, menu, counter screen. All seventy.",
+    "Nobody argues. The dosa is hot."
+   ],
+   "visual": "A steaming dosa between two price boards that disagree, steam covers one and it changes",
+   "caption": "You changed the board. The old price is still online, and the customer is right to ask. On a good website for small business owners you change a price once and it shows everywhere. The dosa place and its prices are an example. Want one like this? Message us the word PRICE. What changes most often in your shop?",
+   "cta": "Message us the word PRICE",
+   "word": "PRICE",
+   "keywords": [
+    "website for small business"
+   ],
+   "hashtags": [
+    "#restaurantowner",
+    "#smallbusinessindia"
+   ],
+   "funnel": "decision",
+   "expected": "Most views of the day, food is seen most",
+   "research": [
+    "ours-food"
+   ],
+   "marks": {
+    "relevance": 63,
+    "intent": 57,
+    "originality": 36,
+    "value": 46,
+    "share": 62,
+    "brand": 59,
+    "conversion": 64
+   },
+   "why": "Strongest is the simple, funny seventy against fifty scene that anyone understands at once; weakest is originality, because two earlier openings already told the story of a changed price still showing the old one."
+  },
+  {
+   "id": "monthEnd",
+   "brand": "infinity",
+   "audience": "enterprises",
+   "objective": "custom",
+   "topic": "A five minute check for shops with three sheets",
+   "category": "educational",
+   "service": "Business dashboard",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "educational",
+     "text": "Pick one product tonight. Count it three times",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 8,
+      "specificity": 8,
+      "audience": 6,
+      "natural": 7,
+      "honest": 8
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Does your stock sheet match your shelf? Go and look",
+     "marks": {
+      "clarity": 9,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 8,
+      "audience": 8,
+      "natural": 9,
+      "honest": 9
+     }
+    },
+    {
+     "type": "problem",
+     "text": "The sheet says nine. The shelf says six",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 8,
+      "specificity": 9,
+      "audience": 7,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "contrarian",
+     "text": "You do not need another report. You need one number",
+     "marks": {
+      "clarity": 7,
+      "relevance": 5,
+      "curiosity": 6,
+      "specificity": 4,
+      "audience": 4,
+      "natural": 7,
+      "honest": 5
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "Three sheets. One of them is lying",
+     "marks": {
+      "clarity": 7,
+      "relevance": 8,
+      "curiosity": 8,
+      "specificity": 6,
+      "audience": 5,
+      "natural": 8,
+      "honest": 7
+     }
+    }
+   ],
+   "hook": 1,
+   "message": "Pick one product tonight and check it in all three places. If they differ, the sheets need joining.",
+   "script": [
+    "A five minute test for tonight. Pick one product.",
+    "What does the sales sheet say? Twelve sold.",
+    "What does the stock sheet say? Nine left.",
+    "Now go and count the shelf. Six.",
+    "Three places, three answers. Every order is a guess.",
+    "Join them once, and one screen says six.",
+    "Did yours match? Then you do not need us."
+   ],
+   "visual": "Three big paper sheets argue, each stamping its own number, then fold into one screen",
+   "caption": "A five minute test for tonight. Pick one product. Check the sales sheet, the stock sheet, and then count the shelf. Do all three match? Then you do not need us. If not, a business dashboard can join them, so everyone reads the same number. The company and the numbers are an example. Message us the word TOTALS and tell us which two did not match.",
+   "cta": "Message us the word TOTALS",
+   "word": "TOTALS",
+   "keywords": [
+    "business dashboard"
+   ],
+   "hashtags": [
+    "#businessowner",
+    "#dashboard"
+   ],
+   "funnel": "consideration",
+   "expected": "Messages from bigger companies",
+   "research": [
+    "crm-prices"
+   ],
+   "marks": {
+    "relevance": 74,
+    "intent": 66,
+    "originality": 67,
+    "value": 73,
+    "share": 61,
+    "brand": 58,
+    "conversion": 69
+   },
+   "why": "Strongest is a five minute test whose failed result leads straight to the message and the dashboard; weakest is that it only fits companies holding stock, and mismatched sheets are a familiar software seller's subject."
+  },
+  {
+   "id": "accountantAsk",
+   "brand": "infinity",
+   "audience": "enterprises",
+   "objective": "billing_demo",
+   "topic": "One question for your accountant this month",
+   "category": "insight",
+   "service": "Billing software",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "educational",
+     "text": "Ask your accountant this one question in January",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 8,
+      "specificity": 6,
+      "audience": 6,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Do you pay for software from abroad? Ask this",
+     "marks": {
+      "clarity": 7,
+      "relevance": 7,
+      "curiosity": 7,
+      "specificity": 8,
+      "audience": 6,
+      "natural": 7,
+      "honest": 7
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "A GST change is being talked about. Few shops know",
+     "marks": {
+      "clarity": 6,
+      "relevance": 8,
+      "curiosity": 7,
+      "specificity": 5,
+      "audience": 7,
+      "natural": 5,
+      "honest": 5
+     }
+    },
+    {
+     "type": "problem",
+     "text": "Your billing software is old. January might test it",
+     "marks": {
+      "clarity": 6,
+      "relevance": 6,
+      "curiosity": 5,
+      "specificity": 5,
+      "audience": 6,
+      "natural": 5,
+      "honest": 5
+     }
+    },
+    {
+     "type": "contrarian",
+     "text": "Do not buy new billing software yet. Ask first",
+     "marks": {
+      "clarity": 8,
+      "relevance": 8,
+      "curiosity": 7,
+      "specificity": 6,
+      "audience": 7,
+      "natural": 8,
+      "honest": 9
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "E-invoicing is reported to reach some purchases this month. Ask your accountant if it touches you before you buy anything.",
+   "script": [
+    "There is talk of a GST change this month.",
+    "For some things you buy, not only what you sell.",
+    "So do not panic. And do not buy anything yet.",
+    "Ask your accountant: does this touch us?",
+    "If yes, ask: can our billing software do it?",
+    "If it cannot, then talk to us."
+   ],
+   "visual": "A calendar page, one clear question written large, and a calm accountant nodding",
+   "caption": "It is reported that from January 2027 GST e-invoicing also covers some purchases, such as services from abroad. We are not tax advisers, and the official notice decides. So ask your accountant first: does this touch us, and can our billing software do it? The company shown is an example. If it cannot, message us the word INVOICE.",
+   "cta": "Message us the word INVOICE",
+   "word": "INVOICE",
+   "keywords": [
+    "billing software"
+   ],
+   "hashtags": [
+    "#gst",
+    "#billingsoftware"
+   ],
+   "funnel": "awareness",
+   "expected": "Saves and sends between owners",
+   "research": [
+    "gst-2027"
+   ],
+   "marks": {
+    "relevance": 57,
+    "intent": 52,
+    "originality": 76,
+    "value": 73,
+    "share": 70,
+    "brand": 45,
+    "conversion": 49
+   },
+   "why": "Telling owners not to buy yet and giving them a question for their accountant is useful and easy to forward, but the change is only reported, may touch few of them, and sends the next step to the accountant instead of the company."
+  },
+  {
+   "id": "dontKnow",
+   "brand": "orbit",
+   "audience": "clinics",
+   "objective": "demo",
+   "topic": "Three things to ask any AI before it talks to your patients",
+   "category": "educational",
+   "service": "Aria",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "educational",
+     "text": "Test an AI with these three questions first",
+     "marks": {
+      "clarity": 7,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 7,
+      "audience": 3,
+      "natural": 7,
+      "honest": 9
+     }
+    },
+    {
+     "type": "contrarian",
+     "text": "The best answer an AI can give: I do not know",
+     "marks": {
+      "clarity": 7,
+      "relevance": 8,
+      "curiosity": 8,
+      "specificity": 6,
+      "audience": 3,
+      "natural": 7,
+      "honest": 7
+     }
+    },
+    {
+     "type": "demonstration",
+     "text": "Ask the AI about two tablets. Watch it stop",
+     "marks": {
+      "clarity": 5,
+      "relevance": 8,
+      "curiosity": 8,
+      "specificity": 8,
+      "audience": 5,
+      "natural": 6,
+      "honest": 8
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Would you let an AI talk to your patients? Test it",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 8,
+      "specificity": 7,
+      "audience": 9,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "problem",
+     "text": "Every AI sounds sure. That is the problem",
+     "marks": {
+      "clarity": 8,
+      "relevance": 7,
+      "curiosity": 7,
+      "specificity": 4,
+      "audience": 2,
+      "natural": 9,
+      "honest": 6
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "Test any AI receptionist with three questions: one it knows, one it cannot know, and one where you ask for a person.",
+   "script": [
+    "Before an AI talks to your patients, test it.",
+    "Ask something it knows. Are you open on Sunday?",
+    "Ask something it must not answer. Can I mix these tablets?",
+    "A bad one guesses. Aria stops, and says so.",
+    "Now ask for a person. It should not argue.",
+    "Three questions. Try them on any AI, ours too."
+   ],
+   "visual": "A chat where two answers fly in fast, then the third bubble stays empty and a real hand takes the phone",
+   "caption": "Test any AI receptionist before your patients do. Ask one thing it knows, one thing it must not answer, and then ask for a person. If it guesses or argues, do not use it. In this example clinic Aria, from Orbit, stops at the medical question and calls a person. Orbit is coming soon. Message us the word UNSURE and try the three questions on it first. What would you ask it?",
+   "cta": "Message us the word UNSURE",
+   "word": "UNSURE",
+   "keywords": [
+    "AI receptionist"
+   ],
+   "hashtags": [
+    "#aireceptionist",
+    "#clinicmanagement"
+   ],
+   "funnel": "consideration",
+   "expected": "Comments, because people disagree about this",
+   "research": [
+    "ai-desk-crowded",
+    "comment-question"
+   ],
+   "marks": {
+    "relevance": 59,
+    "intent": 46,
+    "originality": 79,
+    "value": 75,
+    "share": 66,
+    "brand": 71,
+    "conversion": 56
+   },
+   "why": "Strongest is the rare honesty of a test that also judges the seller's own product; weakest is that few small clinics are choosing an AI receptionist yet, and this one is not open to buy."
+  },
+  {
+   "id": "emptyChair",
+   "brand": "orbit",
+   "audience": "dental",
+   "objective": "booking",
+   "topic": "The reminder that frees the chair in time",
+   "category": "problem",
+   "service": "Nudge",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "problem",
+     "text": "The chair is ready. The patient forgot",
+     "marks": {
+      "clarity": 9,
+      "relevance": 9,
+      "curiosity": 6,
+      "specificity": 7,
+      "audience": 8,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "emotional",
+     "text": "You came in early for a patient who forgot",
+     "marks": {
+      "clarity": 8,
+      "relevance": 8,
+      "curiosity": 6,
+      "specificity": 7,
+      "audience": 8,
+      "natural": 8,
+      "honest": 7
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Who sat in your four o’clock chair today?",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 8,
+      "audience": 7,
+      "natural": 8,
+      "honest": 8
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "Four o’clock. The light is on. The chair is empty",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 9,
+      "audience": 6,
+      "natural": 7,
+      "honest": 9
+     }
+    },
+    {
+     "type": "demonstration",
+     "text": "Watch a reminder fill a dentist’s chair",
+     "marks": {
+      "clarity": 7,
+      "relevance": 8,
+      "curiosity": 6,
+      "specificity": 7,
+      "audience": 9,
+      "natural": 5,
+      "honest": 6
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "Ask the day before, and the time can go to somebody else.",
+   "script": [
+    "Four o’clock. The light is on.",
+    "The chair is empty. He forgot.",
+    "The day before, Nudge asks: still coming?",
+    "He writes: sorry, can we do Friday?",
+    "Friday it is. And four o’clock is open again.",
+    "Someone with a toothache takes it."
+   ],
+   "visual": "A dentist’s chair under one lamp. A small bell rings the day before and the chair turns to a new person",
+   "caption": "A forgotten visit costs the dentist an hour and costs somebody with a toothache their turn. Appointment reminders ask the day before, while there is still time to change. The clinic here is an example. Nudge is part of Orbit. Coming soon. Message us the word RECLINE and hear first. Do you remind patients, or hope?",
+   "cta": "Message us the word RECLINE",
+   "word": "RECLINE",
+   "keywords": [
+    "appointment reminders"
+   ],
+   "hashtags": [
+    "#dentistindia",
+    "#dentalclinic"
+   ],
+   "funnel": "consideration",
+   "expected": "Saves from dentists",
+   "research": [
+    "dental-missed"
+   ],
+   "marks": {
+    "relevance": 86,
+    "intent": 70,
+    "originality": 39,
+    "value": 48,
+    "share": 51,
+    "brand": 64,
+    "conversion": 62
+   },
+   "why": "Missed visits are a frequent and expensive problem that dentists recognise at once, but reminders for no-shows are the most common booking software post and earlier openings already cover empty chairs and forgotten visits."
+  },
+  {
+   "id": "calendarClash",
+   "brand": "orbit",
+   "audience": "appointments",
+   "objective": "booking",
+   "topic": "Your own calendar blocks the time",
+   "category": "demo",
+   "service": "Aria",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "problem",
+     "text": "You are at the school play. She booked you for five",
+     "marks": {
+      "clarity": 7,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 9,
+      "audience": 6,
+      "natural": 7,
+      "honest": 8
+     }
+    },
+    {
+     "type": "emotional",
+     "text": "You promised your daughter five o’clock",
+     "marks": {
+      "clarity": 9,
+      "relevance": 8,
+      "curiosity": 8,
+      "specificity": 8,
+      "audience": 4,
+      "natural": 9,
+      "honest": 7
+     }
+    },
+    {
+     "type": "demonstration",
+     "text": "Put the school play in your calendar. Watch this",
+     "marks": {
+      "clarity": 7,
+      "relevance": 8,
+      "curiosity": 6,
+      "specificity": 7,
+      "audience": 4,
+      "natural": 6,
+      "honest": 8
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Does your booking page know about your life?",
+     "marks": {
+      "clarity": 7,
+      "relevance": 8,
+      "curiosity": 7,
+      "specificity": 5,
+      "audience": 7,
+      "natural": 7,
+      "honest": 8
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "She wanted five o’clock. The page said no by itself",
+     "marks": {
+      "clarity": 6,
+      "relevance": 8,
+      "curiosity": 6,
+      "specificity": 7,
+      "audience": 6,
+      "natural": 5,
+      "honest": 8
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "What is already in your calendar cannot be booked.",
+   "script": [
+    "School play. Friday, five o’clock.",
+    "It is in your calendar. Not in your diary.",
+    "So a customer books Friday at five.",
+    "Orbit looks at your calendar first.",
+    "Five is gone. She sees four and six.",
+    "She picks six. You are in the front row."
+   ],
+   "visual": "A paper crown from the school play drops onto the five o’clock slot and covers it",
+   "caption": "Your life is in your calendar. Your customers are in the diary. They meet at the worst time. Orbit checks your calendar before it offers a time, so appointment booking leaves your own plans alone. The salon here is an example. Coming soon. Message us the word BUSY and see it first. What did work make you miss?",
+   "cta": "Message us the word BUSY",
+   "word": "BUSY",
+   "keywords": [
+    "appointment booking"
+   ],
+   "hashtags": [
+    "#salonowner",
+    "#appointmentbooking"
+   ],
+   "funnel": "consideration",
+   "expected": "Sends, because it is about family",
+   "research": [
+    "sends-matter"
+   ],
+   "marks": {
+    "relevance": 56,
+    "intent": 50,
+    "originality": 72,
+    "value": 37,
+    "share": 58,
+    "brand": 60,
+    "conversion": 54
+   },
+   "why": "The school play gives a plain calendar feature a warm and new family angle, but many small salon owners keep no digital calendar, so the clash is rarer than double bookings and teaches little."
+  },
+  {
+   "id": "coldEnquiry",
+   "brand": "orbit",
+   "audience": "followups",
+   "objective": "assessment",
+   "topic": "The enquiry that went quiet",
+   "category": "problem",
+   "service": "Nudge",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "problem",
+     "text": "She asked the price. You answered. Then silence",
+     "marks": {
+      "clarity": 9,
+      "relevance": 10,
+      "curiosity": 8,
+      "specificity": 7,
+      "audience": 8,
+      "natural": 9,
+      "honest": 9
+     }
+    },
+    {
+     "type": "direct",
+     "text": "How many people asked last week and went quiet?",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 7,
+      "audience": 7,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "emotional",
+     "text": "You wrote back. She never did. So you let it go",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 6,
+      "specificity": 6,
+      "audience": 6,
+      "natural": 9,
+      "honest": 9
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "One small message, two days later",
+     "marks": {
+      "clarity": 7,
+      "relevance": 7,
+      "curiosity": 6,
+      "specificity": 6,
+      "audience": 3,
+      "natural": 7,
+      "honest": 8
+     }
+    },
+    {
+     "type": "contrarian",
+     "text": "Silence is not a no. Most owners treat it as one",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 8,
+      "specificity": 5,
+      "audience": 8,
+      "natural": 8,
+      "honest": 7
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "One kind follow-up, and it stops as soon as she answers or books.",
+   "script": [
+    "She asked. You answered. Then nothing.",
+    "You do not want to be a bother.",
+    "So the chat slides down. And down.",
+    "Two days later Nudge sends one kind line.",
+    "She writes: oh yes! Is Saturday free?",
+    "She books. And the reminders stop by themselves."
+   ],
+   "visual": "A chat bubble sinks through a pile of others like a stone, then a small light pulls it back up",
+   "caption": "She was not saying no. She was busy. To follow up with leads, one kind message after two days is often enough, and it should stop as soon as she answers. The shop here is an example. Nudge is part of Orbit. Coming soon. Message us the word QUIET and hear first. How long do you wait before you write again?",
+   "cta": "Message us the word QUIET",
+   "word": "QUIET",
+   "keywords": [
+    "follow up with leads"
+   ],
+   "hashtags": [
+    "#smallbusinessowner",
+    "#salestips"
+   ],
+   "funnel": "consideration",
+   "expected": "Comments on how long to wait",
+   "research": [
+    "comment-question"
+   ],
+   "marks": {
+    "relevance": 84,
+    "intent": 68,
+    "originality": 55,
+    "value": 65,
+    "share": 61,
+    "brand": 62,
+    "conversion": 65
+   },
+   "score": 67.2,
+   "campaign": "ORB-20270102-QUIET",
+   "why": "Almost every owner knows the silence after giving a price, and one kind message after two days is advice they can use today, but lead follow-up is a well-worn software topic and the product is not open yet."
+  },
+  {
+   "id": "tenQuestions",
+   "brand": "orbit",
+   "audience": "support",
+   "objective": "assessment",
+   "topic": "Ten questions a day, two lists",
+   "category": "comparison",
+   "service": "Aria",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "educational",
+     "text": "Sort your customer questions into two lists",
+     "marks": {
+      "clarity": 7,
+      "relevance": 9,
+      "curiosity": 5,
+      "specificity": 6,
+      "audience": 5,
+      "natural": 7,
+      "honest": 9
+     }
+    },
+    {
+     "type": "demonstration",
+     "text": "Ten questions. Watch which ones need you",
+     "marks": {
+      "clarity": 7,
+      "relevance": 8,
+      "curiosity": 6,
+      "specificity": 6,
+      "audience": 4,
+      "natural": 6,
+      "honest": 8
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Which question did you answer ten times today?",
+     "marks": {
+      "clarity": 9,
+      "relevance": 9,
+      "curiosity": 6,
+      "specificity": 7,
+      "audience": 7,
+      "natural": 9,
+      "honest": 8
+     }
+    },
+    {
+     "type": "contrarian",
+     "text": "Do not hand your customers to an AI. Hand over a list",
+     "marks": {
+      "clarity": 6,
+      "relevance": 9,
+      "curiosity": 6,
+      "specificity": 6,
+      "audience": 6,
+      "natural": 6,
+      "honest": 9
+     }
+    },
+    {
+     "type": "problem",
+     "text": "Your best person spent today typing the address",
+     "marks": {
+      "clarity": 7,
+      "relevance": 8,
+      "curiosity": 8,
+      "specificity": 8,
+      "audience": 7,
+      "natural": 8,
+      "honest": 6
+     }
+    }
+   ],
+   "hook": 2,
+   "message": "Sort ten questions into two lists. Aria answers the left one on your website. The right one stays with you.",
+   "script": [
+    "Write down ten questions from today.",
+    "Are you open? Where are you? How much?",
+    "Same answer every time. Left list.",
+    "My order came broken. I am upset. Right list.",
+    "The left list goes to Aria, word for word, as you wrote it.",
+    "It answers those on your website, and calls you for the rest.",
+    "Seven for Aria. Three for you."
+   ],
+   "visual": "Ten cards fly in and are slapped onto two boards. The left fills fast, the right holds three",
+   "caption": "Do this on paper today. Write down ten questions customers asked. Same answer every time? Left list. Needs a person? Right list. In this example the left list goes to Aria, the front desk in Orbit, in your own words, to answer customer questions on your website. The right list comes to you. Coming soon. Message us the word SORTED and hear first. What is at the top of your left list?",
+   "cta": "Message us the word SORTED",
+   "word": "SORTED",
+   "keywords": [
+    "answer customer questions"
+   ],
+   "hashtags": [
+    "#customerservice",
+    "#smallbusinesstips"
+   ],
+   "funnel": "awareness",
+   "expected": "Saves and comments",
+   "research": [
+    "ai-desk-crowded",
+    "comment-question"
+   ],
+   "marks": {
+    "relevance": 77,
+    "intent": 54,
+    "originality": 55,
+    "value": 68,
+    "share": 57,
+    "brand": 69,
+    "conversion": 59
+   },
+   "why": "Strongest is a simple sorting exercise that shows exactly what Aria takes and what stays with the owner; weakest is that repeated customer questions are already well covered in the earlier openings and by every chatbot seller."
+  },
+  {
+   "id": "elevenPm",
+   "brand": "orbit",
+   "audience": "enquiries",
+   "objective": "demo",
+   "topic": "One question at eleven at night, in Kannada",
+   "category": "demo",
+   "service": "Aria",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "demonstration",
+     "text": "Eleven at night. She asks in Kannada. Watch",
+     "marks": {
+      "clarity": 8,
+      "relevance": 10,
+      "curiosity": 7,
+      "specificity": 9,
+      "audience": 6,
+      "natural": 7,
+      "honest": 9
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Who answers your customers at eleven at night?",
+     "marks": {
+      "clarity": 9,
+      "relevance": 9,
+      "curiosity": 5,
+      "specificity": 7,
+      "audience": 8,
+      "natural": 9,
+      "honest": 9
+     }
+    },
+    {
+     "type": "emotional",
+     "text": "She waited two days to ask. Then she asked you",
+     "marks": {
+      "clarity": 5,
+      "relevance": 4,
+      "curiosity": 6,
+      "specificity": 5,
+      "audience": 5,
+      "natural": 6,
+      "honest": 4
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "The shop is dark. Someone is typing inside it",
+     "marks": {
+      "clarity": 6,
+      "relevance": 8,
+      "curiosity": 8,
+      "specificity": 6,
+      "audience": 7,
+      "natural": 5,
+      "honest": 7
+     }
+    },
+    {
+     "type": "problem",
+     "text": "She asked at eleven. By morning she had forgotten you",
+     "marks": {
+      "clarity": 8,
+      "relevance": 7,
+      "curiosity": 6,
+      "specificity": 7,
+      "audience": 7,
+      "natural": 7,
+      "honest": 5
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "An answer at night, in her language, with a time she can take.",
+   "script": [
+    "Eleven at night. The shutter is down.",
+    "She writes in Kannada. Is there a slot tomorrow?",
+    "Aria answers in Kannada. Ten or twelve?",
+    "She picks ten and puts the phone away.",
+    "In the morning you see one line.",
+    "Ten o’clock, Lakshmi. Already booked."
+   ],
+   "visual": "A dark shop front. Only the phone on the counter glows, and Kannada letters light the walls",
+   "caption": "She finally has a quiet minute at eleven at night. In this example Aria, the AI receptionist inside Orbit, answers in Kannada on the shop’s website and books her in. Coming soon. Message us the word NIGHT and see it first. In which language do your customers write to you?",
+   "cta": "Message us the word NIGHT",
+   "word": "NIGHT",
+   "keywords": [
+    "AI receptionist"
+   ],
+   "hashtags": [
+    "#kannada",
+    "#aireceptionist"
+   ],
+   "funnel": "decision",
+   "expected": "Messages, and comments about languages",
+   "research": [
+    "ai-desk-crowded"
+   ],
+   "marks": {
+    "relevance": 77,
+    "intent": 71,
+    "originality": 27,
+    "value": 36,
+    "share": 43,
+    "brand": 70,
+    "conversion": 66
+   },
+   "why": "Strongest is a clear product demo where a Kannada question at night becomes a booking by morning; weakest is originality, since the earlier openings already cover the sleeping shop, eleven at night and the local-language customer several times."
+  },
+  {
+   "id": "voxBusy",
+   "brand": "orbit",
+   "audience": "dental",
+   "objective": "early",
+   "topic": "The phone rings while you are drilling",
+   "category": "demo",
+   "service": "Vox",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "demonstration",
+     "text": "The phone rings. Your hands are in a mouth",
+     "marks": {
+      "clarity": 8,
+      "relevance": 10,
+      "curiosity": 8,
+      "specificity": 9,
+      "audience": 9,
+      "natural": 8,
+      "honest": 9
+     }
+    },
+    {
+     "type": "problem",
+     "text": "Gloves on. Drill on. Phone ringing",
+     "marks": {
+      "clarity": 8,
+      "relevance": 9,
+      "curiosity": 7,
+      "specificity": 8,
+      "audience": 8,
+      "natural": 7,
+      "honest": 9
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Who picks up when both your hands are busy?",
+     "marks": {
+      "clarity": 9,
+      "relevance": 8,
+      "curiosity": 5,
+      "specificity": 5,
+      "audience": 5,
+      "natural": 9,
+      "honest": 9
+     }
+    },
+    {
+     "type": "emotional",
+     "text": "He called because it hurt. It just rang",
+     "marks": {
+      "clarity": 6,
+      "relevance": 8,
+      "curiosity": 7,
+      "specificity": 6,
+      "audience": 5,
+      "natural": 7,
+      "honest": 8
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "Ring. Drill. Ring. Listen to what happens next",
+     "marks": {
+      "clarity": 5,
+      "relevance": 7,
+      "curiosity": 7,
+      "specificity": 5,
+      "audience": 6,
+      "natural": 4,
+      "honest": 6
+     }
+    }
+   ],
+   "hook": 1,
+   "message": "Vox will answer the phone, find a free time, and pass the caller to a person who asks for one.",
+   "script": [
+    "Gloves on. Drill on. Phone ringing.",
+    "He has a toothache. It rings and rings.",
+    "Vox will pick up, and say who it is.",
+    "It looks for a free time. Six today?",
+    "He says yes. Or asks for a person, and gets one.",
+    "Coming by the end of January."
+   ],
+   "visual": "Split sound: the drill and the ring fight, then both stop as a calm voice wave fills the frame",
+   "caption": "Your hands are in a mouth and the phone is ringing. Vox is the voice in Orbit. It will answer, say who it is, find a free time and pass the caller to a person who asks for one. The dental receptionist stays for everything else. Coming by the end of January. This clinic is an example. Message us the word DRILL and hear it first.",
+   "cta": "Message us the word DRILL",
+   "word": "DRILL",
+   "keywords": [
+    "dental receptionist"
+   ],
+   "hashtags": [
+    "#dentistlife",
+    "#dentalclinic"
+   ],
+   "funnel": "awareness",
+   "expected": "People waiting for Vox",
+   "research": [
+    "dental-missed",
+    "ai-desk-crowded"
+   ],
+   "marks": {
+    "relevance": 83,
+    "intent": 76,
+    "originality": 61,
+    "value": 33,
+    "share": 59,
+    "brand": 73,
+    "conversion": 72
+   },
+   "score": 66.3,
+   "campaign": "ORB-20270102-DRILL",
+   "why": "Strongest is a vivid scene a dentist recognises at once, tied to a lost patient and a dated launch; weakest is value, because a viewer who does not buy learns nothing to use, and the busy-hands phone call has been used before."
+  },
+  {
+   "id": "awkwardAsk",
+   "brand": "orbit",
+   "audience": "followups",
+   "objective": "early",
+   "topic": "Asking a friend for money",
+   "category": "problem",
+   "service": "Ledger",
+   "format": "reel",
+   "hooks": [
+    {
+     "type": "emotional",
+     "text": "He is your friend. And he has not paid you",
+     "marks": {
+      "clarity": 9,
+      "relevance": 10,
+      "curiosity": 8,
+      "specificity": 7,
+      "audience": 7,
+      "natural": 9,
+      "honest": 9
+     }
+    },
+    {
+     "type": "direct",
+     "text": "Who owes you money that you are too shy to ask for?",
+     "marks": {
+      "clarity": 7,
+      "relevance": 10,
+      "curiosity": 7,
+      "specificity": 7,
+      "audience": 8,
+      "natural": 7,
+      "honest": 9
+     }
+    },
+    {
+     "type": "problem",
+     "text": "The work was done in November. The bill was not paid",
+     "marks": {
+      "clarity": 8,
+      "relevance": 8,
+      "curiosity": 4,
+      "specificity": 7,
+      "audience": 7,
+      "natural": 6,
+      "honest": 9
+     }
+    },
+    {
+     "type": "curiosity",
+     "text": "The message you wrote five times and never sent",
+     "marks": {
+      "clarity": 7,
+      "relevance": 8,
+      "curiosity": 8,
+      "specificity": 7,
+      "audience": 5,
+      "natural": 8,
+      "honest": 8
+     }
+    },
+    {
+     "type": "contrarian",
+     "text": "Do not ask him for the money. Let the invoice ask",
+     "marks": {
+      "clarity": 7,
+      "relevance": 9,
+      "curiosity": 6,
+      "specificity": 6,
+      "audience": 7,
+      "natural": 6,
+      "honest": 7
+     }
+    }
+   ],
+   "hook": 0,
+   "message": "A polite reminder from the system is easier for both of you.",
+   "script": [
+    "He is a friend. He owes you since November.",
+    "You type it. You delete it.",
+    "You type it again. Too rude.",
+    "Ledger sends the reminder. Polite. On the date.",
+    "He writes: sorry! I forgot. Doing it today.",
+    "You are still friends."
+   ],
+   "visual": "A message typed and deleted in huge letters, until a neat invoice slides in and says it kindly",
+   "caption": "You did the work. He is a friend. So you say nothing, and it gets heavier each week. Invoice reminders that go out on the date say it kindly, so that you do not have to. These two are an example. Ledger is part of Orbit. Coming soon. Message us the word AWKWARD and hear first. Is it harder to ask a friend or a stranger?",
+   "cta": "Message us the word AWKWARD",
+   "word": "AWKWARD",
+   "keywords": [
+    "invoice reminders"
+   ],
+   "hashtags": [
+    "#freelancerindia",
+    "#smallbusinessowner"
+   ],
+   "funnel": "awareness",
+   "expected": "Comments and sends. Everyone knows this one",
+   "research": [
+    "comment-question"
+   ],
+   "marks": {
+    "relevance": 86,
+    "intent": 67,
+    "originality": 69,
+    "value": 47,
+    "share": 80,
+    "brand": 61,
+    "conversion": 64
+   },
+   "score": 68.5,
+   "campaign": "ORB-20270102-AWKWARD",
+   "why": "Strongest is the true and rarely spoken shame of asking a friend for money, which owners would send to each other; weakest is value, because it gives no wording or timing to copy, and unpaid bills already appear in the earlier openings."
+  }
+ ],
+ "chosen": [
+  "sessionFour",
+  "threeQuestions",
+  "marchMember",
+  "fortyEnquiries",
+  "auditLook",
+  "awkwardAsk",
+  "coldEnquiry",
+  "voxBusy"
+ ],
+ "left": [
+  {
+   "id": "monthEnd",
+   "brand": "infinity",
+   "score": 68,
+   "why": "enough educational today"
+  },
+  {
+   "id": "accountantAsk",
+   "brand": "infinity",
+   "score": 61,
+   "why": "scored 60.6, under 65"
+  },
+  {
+   "id": "dosaPrice",
+   "brand": "infinity",
+   "score": 55,
+   "why": "scored 54.8, under 65"
+  },
+  {
+   "id": "dontKnow",
+   "brand": "orbit",
+   "score": 63,
+   "why": "scored 63.4, under 65"
+  },
+  {
+   "id": "tenQuestions",
+   "brand": "orbit",
+   "score": 63,
+   "why": "scored 63.2, under 65"
+  },
+  {
+   "id": "emptyChair",
+   "brand": "orbit",
+   "score": 62,
+   "why": "scored 62.0, under 65"
+  },
+  {
+   "id": "elevenPm",
+   "brand": "orbit",
+   "score": 57,
+   "why": "scored 56.9, under 65"
+  },
+  {
+   "id": "calendarClash",
+   "brand": "orbit",
+   "score": 55,
+   "why": "scored 54.7, under 65"
+  }
+ ]
+}

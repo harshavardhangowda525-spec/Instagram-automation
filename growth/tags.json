@@ -1,639 +1,695 @@
 {
-"6b2bb637a941307de4d90290": {
-"category": "educational",
-"audience": "small_shops",
-"hook": "educational",
-"text": "Every new customer asks four questions"
-},
-"6b2bb65519dbaca213c607a3": {
-"category": "demo",
-"audience": "appointments",
-"hook": "curiosity",
-"text": "A front desk that never goes home"
-},
-"6b2bc1151d44d11463646124": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "direct",
-"text": "Typing the same answers all day?"
-},
-"6b2bc2a7eabbcce40bd2c048": {
-"category": "demo",
-"audience": "appointments",
-"hook": "demonstration",
-"text": "One shop owner, morning to night"
-},
-"6b2bc2aa4433b48641e94c21": {
-"category": "educational",
-"audience": "small_shops",
-"hook": "problem",
-"text": "Four things that close your website"
-},
-"6b2bc4cf4433b48641ea2ab7": {
-"category": "educational",
-"audience": "enquiries",
-"hook": "direct",
-"text": "Would you let an AI talk to your customers?"
-},
-"6b2bc4d2ddcefce61a010dd9": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "curiosity",
-"text": "A customer told a friend about you"
-},
-"6b2bc6012bffa8fa055cda0f": {
-"category": "demo",
-"audience": "enquiries",
-"hook": "problem",
-"text": "9 at night, and a customer writes"
-},
-"6b2bc6a7cdc497646c7de1df": {
-"category": "educational",
-"audience": "small_shops",
-"hook": "direct",
-"text": "You have Instagram. Why a website?"
-},
-"6b2bc6eccdc497646c7e0380": {
-"category": "comparison",
-"audience": "appointments",
-"hook": "curiosity",
-"text": "Four things a notebook can never do"
-},
-"6b2cb5d1a67e7d5caa73a27b": {
-"category": "educational",
-"audience": "enterprises",
-"hook": "direct",
-"text": "Stop doing these by hand"
-},
-"6b2cb5d4fbf01ead73f339c8": {
-"category": "demo",
-"audience": "enquiries",
-"hook": "demonstration",
-"text": "Every job in your shop, its own AI agent"
-},
-"6b2cb5d7a67e7d5caa73a368": {
-"category": "comparison",
-"audience": "small_shops",
-"hook": "educational",
-"text": "App or website? Four questions first"
-},
-"6b2cb74cf3f624c49fc046e0": {
-"category": "problem",
-"audience": "followups",
-"hook": "problem",
-"text": "The bill in your pocket"
-},
-"6b2cb5daf4651c6202da3769": {
-"category": "problem",
-"audience": "local_services",
-"hook": "problem",
-"text": "A customer asked for your price on Monday"
-},
-"6b2cb5ddfbf01ead73f339e1": {
-"category": "problem",
-"audience": "appointments",
-"hook": "direct",
-"text": "They booked. Will they remember to come?"
-},
-"6b2cb74ff3f624c49fc046f4": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "Your regulars start from zero every week"
-},
-"6b2cb579a67e7d5caa738206": {
-"category": "problem",
-"audience": "followups",
-"hook": "problem",
-"text": "You forgot to ask for the money"
-},
-"6b2cb5dff3f624c49fbfa976": {
-"category": "educational",
-"audience": "small_shops",
-"hook": "educational",
-"text": "Before you get a website, get these four"
-},
-"6b2cb5e1a67e7d5caa73a4c3": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "Your phone rings and your hands are full"
-},
-"6b2de60e3b7750b7ea657a00": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "One order. And you typed it four times."
-},
-"6b2de5121444d0e1aa22d55f": {
-"category": "demo",
-"audience": "appointments",
-"hook": "direct",
-"text": "Eight in the morning. Do you know what your day looks like?"
-},
-"6b2de890b153ef714d029e3c": {
-"category": "educational",
-"audience": "enterprises",
-"hook": "problem",
-"text": "Your app opens. And your customer does not know where to tap."
-},
-"6b2de8952b0a871074a9ac5f": {
-"category": "educational",
-"audience": "support",
-"hook": "curiosity",
-"text": "A customer asks one question. What does your AI check before it answers?"
-},
-"6b2de618b153ef714d021af7": {
-"category": "educational",
-"audience": "small_shops",
-"hook": "educational",
-"text": "Show your website to a stranger for ten seconds. Then take it back."
-},
-"6b2dee803b7750b7ea679d44": {
-"category": "problem",
-"audience": "followups",
-"hook": "problem",
-"text": "Money came in all month. So where did it go?"
-},
-"6b2dee422b0a871074ab0be5": {
-"category": "educational",
-"audience": "enterprises",
-"hook": "contrarian",
-"text": "Do not automate that job. Not yet."
-},
-"6b2dee673b7750b7ea679ae5": {
-"category": "problem",
-"audience": "followups",
-"hook": "emotional",
-"text": "She asked about your dance classes. Then she went quiet."
-},
-"6b2de7ec1444d0e1aa2365c2": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "Boss, what is my shift? Boss, are we out of rice? Boss, can I take Sunday off?"
-},
-"6b2de7f11444d0e1aa2365e1": {
-"category": "problem",
-"audience": "followups",
-"hook": "problem",
-"text": "The festival is tomorrow. And your offer is still in your head."
-},
-"6b2f67189150bd720a9243d5": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "Your five o'clock just cancelled. Now that hour is empty."
-},
-"6b2f614cb240e18b87d1da7f": {
-"category": "problem",
-"audience": "followups",
-"hook": "direct",
-"text": "The year ends on Thursday. Did you make money in December?"
-},
-"6b2f6a0a1190b2fe84eb70a9": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "Five taps to order a coffee. Your customer gave up at three."
-},
-"6b2f62f3b240e18b87d26a39": {
-"category": "problem",
-"audience": "appointments",
-"hook": "emotional",
-"text": "Five weeks ago she loved this haircut. Who reminds her to come back?"
-},
-"6b2f6a0d1190b2fe84eb7118": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "Your shop is shut. And you are still adding up the day."
-},
-"6b2f6a10b240e18b87d51601": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "The work is done. She is out of the door. And the bill?"
-},
-"6b2f6a112b0a87107426430b": {
-"category": "educational",
-"audience": "small_shops",
-"hook": "contrarian",
-"text": "Planning ten pages for your website? Start with three."
-},
-"6b2f6a13b240e18b87d51608": {
-"category": "educational",
-"audience": "support",
-"hook": "direct",
-"text": "Would you let AI message all your customers? Not without asking you."
-},
-"6b2f6a16b240e18b87d51634": {
-"category": "comparison",
-"audience": "small_shops",
-"hook": "direct",
-"text": "Same cake. Two photos. Which one would you order?"
-},
-"6b2f6a19b240e18b87d51846": {
-"category": "demo",
-"audience": "appointments",
-"hook": "problem",
-"text": "Shop closed. But the phone is ringing. She wants to change tomorrow's visit."
-},
-"6b30a583eecc05c0d3d3d731": {
-"category": "educational",
-"audience": "small_shops",
-"hook": "contrarian",
-"text": "Do not write \"Welcome\" at the top of your website. It says nothing."
-},
-"6b30a5873b7750b7ea514013": {
-"category": "problem",
-"audience": "followups",
-"hook": "direct",
-"text": "Who still owes you money? If the answer is in your chats, your notebook and a bag of bills"
-},
-"6b30a58a7c55a0d3257b5c56": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "\"Are you open on the first?\" You will answer that all week."
-},
-"6b30a58b3b7750b7ea5141d5": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "The holidays end. The chairs go empty. Now what?"
-},
-"6b30a58d7c55a0d3257b5ca9": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "contrarian",
-"text": "Do not print another stamp card. She lost the last one."
-},
-"6b30a58f6a8dfd2bf78c5279": {
-"category": "demo",
-"audience": "enquiries",
-"hook": "problem",
-"text": "She writes in Kannada. You type in English. So she waits."
-},
-"6b30a591eecc05c0d3d3dab1": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "You changed one price. Four places still show the old one."
-},
-"6b30a5937c55a0d3257b5dfb": {
-"category": "problem",
-"audience": "followups",
-"hook": "direct",
-"text": "Where are all the December bills? In a shoebox. And your accountant wants them."
-},
-"6b30a595eecc05c0d3d3dabd": {
-"category": "educational",
-"audience": "small_shops",
-"hook": "direct",
-"text": "Search for your own shop on your phone. Right now. What comes up?"
-},
-"6b30a59608ffecf39ec9a82b": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "She is twenty minutes late. And your next customer is at five."
-},
-"6b321013db0813d082b32d37": {
-"category": "comparison",
-"audience": "small_shops",
-"hook": "direct",
-"text": "One bakery shows the price. One says \"ask us\". Which one would you pick?"
-},
-"6b3210195e47106afe4f8072": {
-"category": "comparison",
-"audience": "appointments",
-"hook": "direct",
-"text": "Two reminders for the same visit. Which one would you answer, A or B? Tell us in the comme"
-},
-"6b320f18f9cc51f51ebc50a6": {
-"category": "educational",
-"audience": "enterprises",
-"hook": "contrarian",
-"text": "Do not spend tonight on copy and paste."
-},
-"6b321f6971989f398807b7b8": {
-"category": "problem",
-"audience": "followups",
-"hook": "problem",
-"text": "She wants a GST bill. You are looking for a calculator."
-},
-"6b32110d5d02b9003d980181": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "She said eggless. You baked it with egg. Now what?"
-},
-"6b320fc35e47106afe4f466e": {
-"category": "problem",
-"audience": "followups",
-"hook": "direct",
-"text": "How much cash came in today? If you have to guess, this one is for you."
-},
-"6b321f6d566862e1b5b6727b": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "\"Can you send some photos?\" So you scroll. And scroll. And scroll."
-},
-"6b3212c61ba997d51630997d": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "The phone rings. She speaks Kannada. Your helper does not."
-},
-"6b320ff4292e10551fbf44be": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "\"Is my order ready?\" That is the tenth call today."
-},
-"6b321f2f71989f398807a0b5": {
-"category": "demo",
-"audience": "appointments",
-"hook": "demonstration",
-"text": "Your prices are on the wall. Take one photo of them."
-},
-"6b3358e55a6ad1030a2abeb5": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "No flour this morning. Nobody sent the order."
-},
-"6b3358842e0f5d2fa05eaa99": {
-"category": "comparison",
-"audience": "enquiries",
-"hook": "direct",
-"text": "\"How much is a haircut?\" Two shops reply. Which one would you book?"
-},
-"6b335ac9f01cea63a0df240f": {
-"category": "comparison",
-"audience": "small_shops",
-"hook": "direct",
-"text": "Two shops. Two contact pages. Which one would you message?"
-},
-"6b335adb2e0f5d2fa05f90b1": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "You are closed this Friday. But three people are booked."
-},
-"6b335ade13c76ae062276b87": {
-"category": "problem",
-"audience": "education",
-"hook": "problem",
-"text": "The class moved to six. You told only half of them."
-},
-"6b3358e613c76ae0622679de": {
-"category": "problem",
-"audience": "followups",
-"hook": "problem",
-"text": "The rent is due today. You remembered just now."
-},
-"6b335b182e0f5d2fa05fb973": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "Your best customer had a birthday yesterday. You remembered today."
-},
-"6b3358e85a6ad1030a2abfa7": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "Saturday, three o'clock. And nobody is booked."
-},
-"6b335ae07ea0379e22220660": {
-"category": "demo",
-"audience": "small_shops",
-"hook": "problem",
-"text": "Eleven at night. Someone opens your website. You are asleep."
-},
-"6b335ae228d8733306ee39bd": {
-"category": "demo",
-"audience": "enquiries",
-"hook": "problem",
-"text": "Late at night, she asks in Hindi. Your shop is closed."
-},
-"6b34a0b3f825697b229e5981": {
-"category": "demo",
-"audience": "small_shops",
-"hook": "curiosity",
-"text": "Your shop sleeps. Your customers don't.",
-"word": "OPEN"
-},
-"6b34d1e1f825697b22b1ef8f": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "Two people booked for six o'clock. Only one seat.",
-"word": "ARIA"
-},
-"6b34bef557756705bfac03b4": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "direct",
-"text": "Can people read your menu on their phone?",
-"word": "MENU"
-},
-"6b34d31cee76f8b08e684d2b": {
-"category": "problem",
-"audience": "followups",
-"hook": "direct",
-"text": "Did you add this bill already?",
-"word": "KHATA"
-},
-"6b34d31ff825697b22b27435": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "Your table was free, but the customer had already left.",
-"word": "TABLE"
-},
-"6b34d321ee76f8b08e684ea4": {
-"category": "problem",
-"audience": "enquiries",
-"hook": "problem",
-"text": "You changed your prices, but people still get the old one.",
-"word": "ORBIT"
-},
-"6b34d4ceee76f8b08e69042a": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "She ordered one thali. You made two, because she sent the message twice.",
-"word": "ORDER"
-},
-"6b34d323ee76f8b08e684f26": {
-"category": "problem",
-"audience": "followups",
-"hook": "direct",
-"text": "You did the work. But who has paid you?",
-"word": "LEDGER"
-},
-"6b34d5e183506ddadd332a4f": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "\"Hello? Where is your shop?\" If you get this call every day, message MAP and we will build",
-"word": "MAP"
-},
-"6b34d325f825697b22b274c0": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "Your hands are full and the phone is ringing.",
-"word": "VOX"
-},
-"6b34e3f10ddb17bb3ecd8869": {
-"category": "demo",
-"audience": "small_shops",
-"hook": "curiosity",
-"text": "Your shop sleeps. Your customers don't.",
-"word": "OPEN"
-},
-"6b35b99c5871fb99d59feb3e": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "200 new year wishes on your phone. One of them was an order, and you missed it.",
-"word": "SORT"
-},
-"6b35c1222d966fc1e3f46b6d": {
-"category": "problem",
-"audience": "followups",
-"hook": "direct",
-"text": "December was busy. But did you make a profit?",
-"word": "PROFIT"
-},
-"6b35e36b066df54c82e37294": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "One o'clock, and everybody shouts their order at once.",
-"word": "LUNCH"
-},
-"6b35e3e7066df54c82e3a39d": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "A happy customer goes home, and you get no review. Because nobody asked.",
-"word": "NUDGE"
-},
-"6b35e3eb066df54c82e3a438": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "curiosity",
-"text": "Tomorrow is 2027. Your website still says 2023.",
-"word": "FRESH"
-},
-"6b35c0d65871fb99d5a24276": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "What do I post today? Type, delete, type, delete.",
-"word": "SPARK"
-},
-"6b35ff32bb0f54f22db9465a": {
-"category": "problem",
-"audience": "gyms",
-"hook": "emotional",
-"text": "They join your gym in January. By February they are gone, and nobody noticed.",
-"word": "GYM"
-},
-"6b35ff6e066df54c82ee2f57": {
-"category": "problem",
-"audience": "followups",
-"hook": "emotional",
-"text": "The shop is shut, but your head is still open. How much came in? Who missed their visit?",
-"word": "TODAY"
-},
-"6b35ff5d0ddb17bb3e48e7a1": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "She asked on Sunday. You replied on Tuesday. By then, she had asked someone else.",
-"word": "REPLY"
-},
-"6b35ff60bb0f54f22db9531e": {
-"category": "problem",
-"audience": "support",
-"hook": "emotional",
-"text": "She's angry. Don't send her a robot.",
-"word": "HUMAN"
-},
-"6b374b8957624d7ef798e3db": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "curiosity",
-"text": "He is away. You cooked anyway.",
-"word": "PAUSE"
-},
-"IWA-20270101-TAP": {
-"category": "problem",
-"audience": "local_services",
-"hook": "direct",
-"text": "Tap your own number. Nothing?",
-"word": "TAP"
-},
-"ORB-20270101-CALL": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "Missed call. Who was it?",
-"word": "CALL"
-},
-"IWA-20270101-SHELF": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "She drove across town. Sold out.",
-"word": "SHELF"
-},
-"ORB-20270101-LEAVE": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "Priya is on leave. Who tells them?",
-"word": "LEAVE"
-},
-"IWA-20270101-PAID": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "Twelve cake orders. One didn’t pay.",
-"word": "PAID"
-},
-"ORB-20270101-LIST": {
-"category": "problem",
-"audience": "appointments",
-"hook": "problem",
-"text": "Saturday is full. You send her away.",
-"word": "LIST"
-},
-"IWA-20270101-VOICE": {
-"category": "problem",
-"audience": "small_shops",
-"hook": "problem",
-"text": "Three minute voice note. Now what?",
-"word": "VOICE"
-},
-"ORB-20270101-SMILE": {
-"category": "problem",
-"audience": "dental",
-"hook": "emotional",
-"text": "See you in six months. Nobody came.",
-"word": "SMILE"
-},
-"ORB-20270101-TOTAL": {
-"category": "problem",
-"audience": "followups",
-"hook": "direct",
-"text": "Fifty payments. Written one by one?",
-"word": "TOTAL"
-}
+ "6b2bb637a941307de4d90290": {
+  "category": "educational",
+  "audience": "small_shops",
+  "hook": "educational",
+  "text": "Every new customer asks four questions"
+ },
+ "6b2bb65519dbaca213c607a3": {
+  "category": "demo",
+  "audience": "appointments",
+  "hook": "curiosity",
+  "text": "A front desk that never goes home"
+ },
+ "6b2bc1151d44d11463646124": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "direct",
+  "text": "Typing the same answers all day?"
+ },
+ "6b2bc2a7eabbcce40bd2c048": {
+  "category": "demo",
+  "audience": "appointments",
+  "hook": "demonstration",
+  "text": "One shop owner, morning to night"
+ },
+ "6b2bc2aa4433b48641e94c21": {
+  "category": "educational",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "Four things that close your website"
+ },
+ "6b2bc4cf4433b48641ea2ab7": {
+  "category": "educational",
+  "audience": "enquiries",
+  "hook": "direct",
+  "text": "Would you let an AI talk to your customers?"
+ },
+ "6b2bc4d2ddcefce61a010dd9": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "curiosity",
+  "text": "A customer told a friend about you"
+ },
+ "6b2bc6012bffa8fa055cda0f": {
+  "category": "demo",
+  "audience": "enquiries",
+  "hook": "problem",
+  "text": "9 at night, and a customer writes"
+ },
+ "6b2bc6a7cdc497646c7de1df": {
+  "category": "educational",
+  "audience": "small_shops",
+  "hook": "direct",
+  "text": "You have Instagram. Why a website?"
+ },
+ "6b2bc6eccdc497646c7e0380": {
+  "category": "comparison",
+  "audience": "appointments",
+  "hook": "curiosity",
+  "text": "Four things a notebook can never do"
+ },
+ "6b2cb5d1a67e7d5caa73a27b": {
+  "category": "educational",
+  "audience": "enterprises",
+  "hook": "direct",
+  "text": "Stop doing these by hand"
+ },
+ "6b2cb5d4fbf01ead73f339c8": {
+  "category": "demo",
+  "audience": "enquiries",
+  "hook": "demonstration",
+  "text": "Every job in your shop, its own AI agent"
+ },
+ "6b2cb5d7a67e7d5caa73a368": {
+  "category": "comparison",
+  "audience": "small_shops",
+  "hook": "educational",
+  "text": "App or website? Four questions first"
+ },
+ "6b2cb74cf3f624c49fc046e0": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "problem",
+  "text": "The bill in your pocket"
+ },
+ "6b2cb5daf4651c6202da3769": {
+  "category": "problem",
+  "audience": "local_services",
+  "hook": "problem",
+  "text": "A customer asked for your price on Monday"
+ },
+ "6b2cb5ddfbf01ead73f339e1": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "direct",
+  "text": "They booked. Will they remember to come?"
+ },
+ "6b2cb74ff3f624c49fc046f4": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "Your regulars start from zero every week"
+ },
+ "6b2cb579a67e7d5caa738206": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "problem",
+  "text": "You forgot to ask for the money"
+ },
+ "6b2cb5dff3f624c49fbfa976": {
+  "category": "educational",
+  "audience": "small_shops",
+  "hook": "educational",
+  "text": "Before you get a website, get these four"
+ },
+ "6b2cb5e1a67e7d5caa73a4c3": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "Your phone rings and your hands are full"
+ },
+ "6b2de60e3b7750b7ea657a00": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "One order. And you typed it four times."
+ },
+ "6b2de5121444d0e1aa22d55f": {
+  "category": "demo",
+  "audience": "appointments",
+  "hook": "direct",
+  "text": "Eight in the morning. Do you know what your day looks like?"
+ },
+ "6b2de890b153ef714d029e3c": {
+  "category": "educational",
+  "audience": "enterprises",
+  "hook": "problem",
+  "text": "Your app opens. And your customer does not know where to tap."
+ },
+ "6b2de8952b0a871074a9ac5f": {
+  "category": "educational",
+  "audience": "support",
+  "hook": "curiosity",
+  "text": "A customer asks one question. What does your AI check before it answers?"
+ },
+ "6b2de618b153ef714d021af7": {
+  "category": "educational",
+  "audience": "small_shops",
+  "hook": "educational",
+  "text": "Show your website to a stranger for ten seconds. Then take it back."
+ },
+ "6b2dee803b7750b7ea679d44": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "problem",
+  "text": "Money came in all month. So where did it go?"
+ },
+ "6b2dee422b0a871074ab0be5": {
+  "category": "educational",
+  "audience": "enterprises",
+  "hook": "contrarian",
+  "text": "Do not automate that job. Not yet."
+ },
+ "6b2dee673b7750b7ea679ae5": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "emotional",
+  "text": "She asked about your dance classes. Then she went quiet."
+ },
+ "6b2de7ec1444d0e1aa2365c2": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "Boss, what is my shift? Boss, are we out of rice? Boss, can I take Sunday off?"
+ },
+ "6b2de7f11444d0e1aa2365e1": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "problem",
+  "text": "The festival is tomorrow. And your offer is still in your head."
+ },
+ "6b2f67189150bd720a9243d5": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "Your five o'clock just cancelled. Now that hour is empty."
+ },
+ "6b2f614cb240e18b87d1da7f": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "direct",
+  "text": "The year ends on Thursday. Did you make money in December?"
+ },
+ "6b2f6a0a1190b2fe84eb70a9": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "Five taps to order a coffee. Your customer gave up at three."
+ },
+ "6b2f62f3b240e18b87d26a39": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "emotional",
+  "text": "Five weeks ago she loved this haircut. Who reminds her to come back?"
+ },
+ "6b2f6a0d1190b2fe84eb7118": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "Your shop is shut. And you are still adding up the day."
+ },
+ "6b2f6a10b240e18b87d51601": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "The work is done. She is out of the door. And the bill?"
+ },
+ "6b2f6a112b0a87107426430b": {
+  "category": "educational",
+  "audience": "small_shops",
+  "hook": "contrarian",
+  "text": "Planning ten pages for your website? Start with three."
+ },
+ "6b2f6a13b240e18b87d51608": {
+  "category": "educational",
+  "audience": "support",
+  "hook": "direct",
+  "text": "Would you let AI message all your customers? Not without asking you."
+ },
+ "6b2f6a16b240e18b87d51634": {
+  "category": "comparison",
+  "audience": "small_shops",
+  "hook": "direct",
+  "text": "Same cake. Two photos. Which one would you order?"
+ },
+ "6b2f6a19b240e18b87d51846": {
+  "category": "demo",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "Shop closed. But the phone is ringing. She wants to change tomorrow's visit."
+ },
+ "6b30a583eecc05c0d3d3d731": {
+  "category": "educational",
+  "audience": "small_shops",
+  "hook": "contrarian",
+  "text": "Do not write \"Welcome\" at the top of your website. It says nothing."
+ },
+ "6b30a5873b7750b7ea514013": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "direct",
+  "text": "Who still owes you money? If the answer is in your chats, your notebook and a bag of bills"
+ },
+ "6b30a58a7c55a0d3257b5c56": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "\"Are you open on the first?\" You will answer that all week."
+ },
+ "6b30a58b3b7750b7ea5141d5": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "The holidays end. The chairs go empty. Now what?"
+ },
+ "6b30a58d7c55a0d3257b5ca9": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "contrarian",
+  "text": "Do not print another stamp card. She lost the last one."
+ },
+ "6b30a58f6a8dfd2bf78c5279": {
+  "category": "demo",
+  "audience": "enquiries",
+  "hook": "problem",
+  "text": "She writes in Kannada. You type in English. So she waits."
+ },
+ "6b30a591eecc05c0d3d3dab1": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "You changed one price. Four places still show the old one."
+ },
+ "6b30a5937c55a0d3257b5dfb": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "direct",
+  "text": "Where are all the December bills? In a shoebox. And your accountant wants them."
+ },
+ "6b30a595eecc05c0d3d3dabd": {
+  "category": "educational",
+  "audience": "small_shops",
+  "hook": "direct",
+  "text": "Search for your own shop on your phone. Right now. What comes up?"
+ },
+ "6b30a59608ffecf39ec9a82b": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "She is twenty minutes late. And your next customer is at five."
+ },
+ "6b321013db0813d082b32d37": {
+  "category": "comparison",
+  "audience": "small_shops",
+  "hook": "direct",
+  "text": "One bakery shows the price. One says \"ask us\". Which one would you pick?"
+ },
+ "6b3210195e47106afe4f8072": {
+  "category": "comparison",
+  "audience": "appointments",
+  "hook": "direct",
+  "text": "Two reminders for the same visit. Which one would you answer, A or B? Tell us in the comme"
+ },
+ "6b320f18f9cc51f51ebc50a6": {
+  "category": "educational",
+  "audience": "enterprises",
+  "hook": "contrarian",
+  "text": "Do not spend tonight on copy and paste."
+ },
+ "6b321f6971989f398807b7b8": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "problem",
+  "text": "She wants a GST bill. You are looking for a calculator."
+ },
+ "6b32110d5d02b9003d980181": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "She said eggless. You baked it with egg. Now what?"
+ },
+ "6b320fc35e47106afe4f466e": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "direct",
+  "text": "How much cash came in today? If you have to guess, this one is for you."
+ },
+ "6b321f6d566862e1b5b6727b": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "\"Can you send some photos?\" So you scroll. And scroll. And scroll."
+ },
+ "6b3212c61ba997d51630997d": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "The phone rings. She speaks Kannada. Your helper does not."
+ },
+ "6b320ff4292e10551fbf44be": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "\"Is my order ready?\" That is the tenth call today."
+ },
+ "6b321f2f71989f398807a0b5": {
+  "category": "demo",
+  "audience": "appointments",
+  "hook": "demonstration",
+  "text": "Your prices are on the wall. Take one photo of them."
+ },
+ "6b3358e55a6ad1030a2abeb5": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "No flour this morning. Nobody sent the order."
+ },
+ "6b3358842e0f5d2fa05eaa99": {
+  "category": "comparison",
+  "audience": "enquiries",
+  "hook": "direct",
+  "text": "\"How much is a haircut?\" Two shops reply. Which one would you book?"
+ },
+ "6b335ac9f01cea63a0df240f": {
+  "category": "comparison",
+  "audience": "small_shops",
+  "hook": "direct",
+  "text": "Two shops. Two contact pages. Which one would you message?"
+ },
+ "6b335adb2e0f5d2fa05f90b1": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "You are closed this Friday. But three people are booked."
+ },
+ "6b335ade13c76ae062276b87": {
+  "category": "problem",
+  "audience": "education",
+  "hook": "problem",
+  "text": "The class moved to six. You told only half of them."
+ },
+ "6b3358e613c76ae0622679de": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "problem",
+  "text": "The rent is due today. You remembered just now."
+ },
+ "6b335b182e0f5d2fa05fb973": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "Your best customer had a birthday yesterday. You remembered today."
+ },
+ "6b3358e85a6ad1030a2abfa7": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "Saturday, three o'clock. And nobody is booked."
+ },
+ "6b335ae07ea0379e22220660": {
+  "category": "demo",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "Eleven at night. Someone opens your website. You are asleep."
+ },
+ "6b335ae228d8733306ee39bd": {
+  "category": "demo",
+  "audience": "enquiries",
+  "hook": "problem",
+  "text": "Late at night, she asks in Hindi. Your shop is closed."
+ },
+ "6b34a0b3f825697b229e5981": {
+  "category": "demo",
+  "audience": "small_shops",
+  "hook": "curiosity",
+  "text": "Your shop sleeps. Your customers don't.",
+  "word": "OPEN"
+ },
+ "6b34d1e1f825697b22b1ef8f": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "Two people booked for six o'clock. Only one seat.",
+  "word": "ARIA"
+ },
+ "6b34bef557756705bfac03b4": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "direct",
+  "text": "Can people read your menu on their phone?",
+  "word": "MENU"
+ },
+ "6b34d31cee76f8b08e684d2b": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "direct",
+  "text": "Did you add this bill already?",
+  "word": "KHATA"
+ },
+ "6b34d31ff825697b22b27435": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "Your table was free, but the customer had already left.",
+  "word": "TABLE"
+ },
+ "6b34d321ee76f8b08e684ea4": {
+  "category": "problem",
+  "audience": "enquiries",
+  "hook": "problem",
+  "text": "You changed your prices, but people still get the old one.",
+  "word": "ORBIT"
+ },
+ "6b34d4ceee76f8b08e69042a": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "She ordered one thali. You made two, because she sent the message twice.",
+  "word": "ORDER"
+ },
+ "6b34d323ee76f8b08e684f26": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "direct",
+  "text": "You did the work. But who has paid you?",
+  "word": "LEDGER"
+ },
+ "6b34d5e183506ddadd332a4f": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "\"Hello? Where is your shop?\" If you get this call every day, message MAP and we will build",
+  "word": "MAP"
+ },
+ "6b34d325f825697b22b274c0": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "Your hands are full and the phone is ringing.",
+  "word": "VOX"
+ },
+ "6b34e3f10ddb17bb3ecd8869": {
+  "category": "demo",
+  "audience": "small_shops",
+  "hook": "curiosity",
+  "text": "Your shop sleeps. Your customers don't.",
+  "word": "OPEN"
+ },
+ "6b35b99c5871fb99d59feb3e": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "200 new year wishes on your phone. One of them was an order, and you missed it.",
+  "word": "SORT"
+ },
+ "6b35c1222d966fc1e3f46b6d": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "direct",
+  "text": "December was busy. But did you make a profit?",
+  "word": "PROFIT"
+ },
+ "6b35e36b066df54c82e37294": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "One o'clock, and everybody shouts their order at once.",
+  "word": "LUNCH"
+ },
+ "6b35e3e7066df54c82e3a39d": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "A happy customer goes home, and you get no review. Because nobody asked.",
+  "word": "NUDGE"
+ },
+ "6b35e3eb066df54c82e3a438": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "curiosity",
+  "text": "Tomorrow is 2027. Your website still says 2023.",
+  "word": "FRESH"
+ },
+ "6b35c0d65871fb99d5a24276": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "What do I post today? Type, delete, type, delete.",
+  "word": "SPARK"
+ },
+ "6b35ff32bb0f54f22db9465a": {
+  "category": "problem",
+  "audience": "gyms",
+  "hook": "emotional",
+  "text": "They join your gym in January. By February they are gone, and nobody noticed.",
+  "word": "GYM"
+ },
+ "6b35ff6e066df54c82ee2f57": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "emotional",
+  "text": "The shop is shut, but your head is still open. How much came in? Who missed their visit?",
+  "word": "TODAY"
+ },
+ "6b35ff5d0ddb17bb3e48e7a1": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "She asked on Sunday. You replied on Tuesday. By then, she had asked someone else.",
+  "word": "REPLY"
+ },
+ "6b35ff60bb0f54f22db9531e": {
+  "category": "problem",
+  "audience": "support",
+  "hook": "emotional",
+  "text": "She's angry. Don't send her a robot.",
+  "word": "HUMAN"
+ },
+ "6b374b8957624d7ef798e3db": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "curiosity",
+  "text": "He is away. You cooked anyway.",
+  "word": "PAUSE"
+ },
+ "IWA-20270101-TAP": {
+  "category": "problem",
+  "audience": "local_services",
+  "hook": "direct",
+  "text": "Tap your own number. Nothing?",
+  "word": "TAP"
+ },
+ "ORB-20270101-CALL": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "Missed call. Who was it?",
+  "word": "CALL"
+ },
+ "IWA-20270101-SHELF": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "She drove across town. Sold out.",
+  "word": "SHELF"
+ },
+ "ORB-20270101-LEAVE": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "Priya is on leave. Who tells them?",
+  "word": "LEAVE"
+ },
+ "IWA-20270101-PAID": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "Twelve cake orders. One didn’t pay.",
+  "word": "PAID"
+ },
+ "ORB-20270101-LIST": {
+  "category": "problem",
+  "audience": "appointments",
+  "hook": "problem",
+  "text": "Saturday is full. You send her away.",
+  "word": "LIST"
+ },
+ "IWA-20270101-VOICE": {
+  "category": "problem",
+  "audience": "small_shops",
+  "hook": "problem",
+  "text": "Three minute voice note. Now what?",
+  "word": "VOICE"
+ },
+ "ORB-20270101-SMILE": {
+  "category": "problem",
+  "audience": "dental",
+  "hook": "emotional",
+  "text": "See you in six months. Nobody came.",
+  "word": "SMILE"
+ },
+ "ORB-20270101-TOTAL": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "direct",
+  "text": "Fifty payments. Written one by one?",
+  "word": "TOTAL"
+ },
+ "IWA-20270102-SESSION": {
+  "category": "problem",
+  "audience": "physio",
+  "hook": "problem",
+  "text": "Session four of ten. Then she stopped coming",
+  "word": "SESSION"
+ },
+ "IWA-20270102-ASKFIRST": {
+  "category": "educational",
+  "audience": "enterprises",
+  "hook": "educational",
+  "text": "Three questions before you pay for a CRM",
+  "word": "ASKFIRST"
+ },
+ "IWA-20270102-RENEW": {
+  "category": "problem",
+  "audience": "gyms",
+  "hook": "problem",
+  "text": "His plan ended on Monday. He still trains. Nobody knows",
+  "word": "RENEW"
+ },
+ "IWA-20270102-ADMIT": {
+  "category": "educational",
+  "audience": "education",
+  "hook": "curiosity",
+  "text": "Your admission notebook is missing one column",
+  "word": "ADMIT"
+ },
+ "IWA-20270102-CHECKUP": {
+  "category": "demo",
+  "audience": "clinics",
+  "hook": "direct",
+  "text": "Doctor, when did you last open your own website?",
+  "word": "CHECKUP"
+ },
+ "ORB-20270102-AWKWARD": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "emotional",
+  "text": "He is your friend. And he has not paid you",
+  "word": "AWKWARD"
+ },
+ "ORB-20270102-QUIET": {
+  "category": "problem",
+  "audience": "followups",
+  "hook": "problem",
+  "text": "She asked the price. You answered. Then silence",
+  "word": "QUIET"
+ },
+ "ORB-20270102-DRILL": {
+  "category": "demo",
+  "audience": "dental",
+  "hook": "problem",
+  "text": "Gloves on. Drill on. Phone ringing",
+  "word": "DRILL"
+ }
 }
